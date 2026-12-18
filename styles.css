@@ -650,16 +650,16 @@ dialog.sheet-lb { background: rgb(25 18 42 / .96); color: #fff; }
   .nav-menu { display: grid; }
 
   .hero { min-height: 560px; }
-  .hero-video { object-position: 63% 50%; }
+  .hero-video { object-position: 50% 50%; }
   .hero-scrim { background: linear-gradient(to top, rgb(25 18 42 / .92) 0%, rgb(25 18 42 / .66) 30%, rgb(25 18 42 / 0) 62%); }
   .hero-in { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-bottom: calc(var(--tab-h) + 30px + env(safe-area-inset-bottom)); }
-  .hero h1 { font-size: clamp(2.5rem, 11.4vw, 3.4rem); }
-  .hero h1 .h-line { white-space: normal; }
-  .hero-lede { margin-top: 16px; font-size: 1rem; }
-  .hero-cta { margin-top: 22px; display: grid; gap: 10px; }
+  .hero h1 { font-size: clamp(1.9rem, 9vw, 3.2rem); }
+  .hero-lede { margin-top: 12px; font-size: .98rem; line-height: 1.5; }
+  .hero-cta { margin-top: 20px; display: grid; gap: 10px; }
   .hero-cta .btn { width: 100%; }
-  .hero-side { justify-content: space-between; padding-bottom: 0; }
-  .hero-fact { font-size: .82rem; }
+  .hero-side { position: absolute; right: var(--pad); bottom: 100%; margin-bottom: 14px; padding: 0; }
+  .hero-fact { display: none; }
+  .hero-toggle { width: 40px; height: 40px; }
 
   .head-split, .studio-head { grid-template-columns: minmax(0, 1fr); }
   .head p { margin-top: 16px; }
