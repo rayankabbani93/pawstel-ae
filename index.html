@@ -3,21 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pawstel · Pastel, waterproof, personalized dog and cat gear in the UAE</title>
-<meta name="description" content="Pastel, waterproof, non-toxic collars, leashes and harnesses, personalized with your pet's name in letter charms. Free UAE delivery in 3 to 5 business days.">
-<meta name="theme-color" content="#FFFBF7">
-<meta property="og:title" content="Pawstel · Pastel, waterproof, personalized pet gear">
+<title>Pawstel | Waterproof, personalized collars for dogs and cats in the UAE</title>
+<meta name="description" content="Pastel, waterproof collars, leashes and harnesses, personalized with your pet's name in letter charms. Design a collar in 3D and order on WhatsApp. Free UAE delivery in 3 to 5 business days.">
+<meta name="theme-color" content="#241B35">
+<meta property="og:title" content="Pawstel | Waterproof, personalized pet gear">
 <meta property="og:description" content="Design your pet's collar in 3D and order on WhatsApp. Free UAE delivery.">
 <meta property="og:image" content="assets/brand/hero-poster.jpg">
 <link rel="icon" href="assets/brand/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=Fredoka:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/brand/hero-poster.jpg" fetchpriority="high">
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
   <defs>
@@ -48,29 +49,25 @@
   </defs>
 </svg>
 
-<a class="skip" href="#main">Skip to content</a>
-
-<p class="ribbon">Free UAE Delivery on All Orders (3–5 Business Days) <span aria-hidden="true">·</span> Waterproof, Non-Toxic &amp; Personalized</p>
-
-<header class="site-head" id="siteHead">
-  <div class="wrap head-in">
-    <button class="icon-btn only-mobile" type="button" id="menuBtn" aria-label="Open menu" aria-haspopup="dialog"><svg class="ic"><use href="#i-menu"/></svg></button>
-    <a class="brand" href="#top" aria-label="Pawstel home"><img src="assets/brand/logo.png" alt="Pawstel" width="1390" height="462" translate="no"></a>
-    <nav class="main-nav only-desktop" aria-label="Main">
-      <a href="#shop">Shop</a>
+<!-- ============ HEADER ============ -->
+<header class="nav" id="siteHead">
+  <div class="nav-in">
+    <a class="nav-logo" href="#top" aria-label="Pawstel home"><img src="assets/brand/logo.png" alt="Pawstel" width="1390" height="462"></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#shop" data-cat-link="all">Shop</a>
       <a href="#shop" data-cat-link="bundles">Bundles</a>
-      <a href="#waterproof">Waterproof</a>
-      <a href="#personalize">Personalize</a>
+      <a href="#quality">Quality</a>
+      <a href="#studio">3D Studio</a>
       <a href="#size-guide">Size Guide</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <div class="head-actions">
-      <a class="pill-studio only-desktop" href="#studio"><svg class="ic"><use href="#i-cube"/></svg>3D Collar Studio</a>
-      <button class="bag-btn" type="button" data-open-bag aria-haspopup="dialog">
-        <svg class="ic"><use href="#i-bag"/></svg><span class="only-desktop">Bag</span>
+    <div class="nav-tools">
+      <button class="nav-bag" type="button" data-open-bag aria-haspopup="dialog">
+        <svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg><span class="nav-bag-label">Bag</span>
         <span class="count" data-bag-count aria-hidden="true" hidden>0</span>
         <span class="sr" data-bag-sr>Bag, 0 items</span>
       </button>
+      <button class="nav-menu" id="menuBtn" type="button" aria-haspopup="dialog" aria-label="Open menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
   </div>
 </header>
@@ -78,289 +75,349 @@
 <main id="main">
 
 <!-- ============ HERO ============ -->
-<section class="hero" id="top">
-  <div class="wrap hero-grid">
+<section class="hero" id="top" aria-labelledby="heroTitle">
+  <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto" poster="assets/brand/hero-poster.jpg" aria-hidden="true" tabindex="-1">
+    <source src="assets/brand/hero.mp4" type="video/mp4">
+  </video>
+  <div class="hero-scrim" aria-hidden="true"></div>
+  <div class="hero-in">
     <div class="hero-copy">
-      <h1>Pastel gear with their name on&nbsp;it.</h1>
-      <p class="lede">Waterproof, non-toxic collars, leashes and harnesses for dogs and cats, personalized with letter charms and made for UAE beach days.</p>
-      <div class="cta-row">
-        <a class="btn btn-ink" href="#studio"><svg class="ic"><use href="#i-cube"/></svg>Design Your Collar in 3D</a>
-        <a class="btn btn-line" href="#shop">Shop Bestsellers</a>
+      <h1 id="heroTitle"><span class="h-line"><span>The waterproof collar</span></span> <span class="h-line"><span>with their name on it.</span></span></h1>
+      <p class="hero-lede">Pastel collars, leashes and harnesses for dogs and cats, personalized in letter charms and made for UAE beach days.</p>
+      <div class="hero-cta">
+        <a class="btn btn-light" href="#studio"><svg class="ic" aria-hidden="true"><use href="#i-cube"/></svg>Design Your Collar in 3D</a>
+        <a class="btn btn-glass" href="#shop">Shop Bestsellers</a>
       </div>
-      <ul class="trust only-desktop">
-        <li><svg class="ic"><use href="#i-truck"/></svg>Free UAE Delivery</li>
-        <li><svg class="ic"><use href="#i-check"/></svg>3–5 Business Days</li>
-        <li><svg class="ic"><use href="#i-droplet"/></svg>Waterproof &amp; Non-Toxic</li>
-      </ul>
     </div>
-    <div class="hero-media">
-      <div class="film">
-        <video id="heroVideo" muted loop playsinline autoplay preload="metadata" poster="assets/brand/hero-poster.jpg" width="616" height="720" aria-label="A dog wearing Pawstel pastel gear with a name in letter charms">
-          <source src="assets/brand/hero.mp4" type="video/mp4">
-        </video>
-        <button class="film-toggle" type="button" id="heroToggle" aria-label="Pause video" aria-pressed="false"><svg class="ic"><use href="#i-pause"/></svg></button>
-      </div>
-      <span class="chip chip-a"><i style="--dot:var(--sky)"></i>Rinse-clean after the beach</span>
-      <span class="chip chip-b"><i style="--dot:var(--butter)"></i>Name in letter charms</span>
-      <span class="chip chip-c"><i style="--dot:var(--lilac)"></i>XS fits cats too</span>
+    <div class="hero-side">
+      <p class="hero-fact">Free UAE delivery in 3 to 5 business days</p>
+      <button class="hero-toggle" id="heroToggle" type="button" aria-pressed="false" aria-label="Pause video"><svg class="ic" aria-hidden="true"><use href="#i-pause"/></svg></button>
     </div>
-    <p class="trust-line only-mobile">Free UAE Delivery · 3–5 Business Days · Waterproof &amp; Non-Toxic</p>
   </div>
 </section>
 
 <!-- ============ SHOP ============ -->
-<section class="shop" id="shop" aria-labelledby="shopTitle">
+<section class="band band-paper shop" id="shop" aria-labelledby="shopTitle">
   <div class="wrap">
-    <div class="sec-head" data-reveal>
-      <h2 id="shopTitle">Shop the pastel collection</h2>
-      <p>15 pieces in real Pawstel colours. Pick a colour and size, add a name, and order on WhatsApp.</p>
+    <div class="head head-split" data-reveal>
+      <h2 id="shopTitle">The collection</h2>
+      <p>15 pieces in Pawstel pastels. Pick a colour and size, add their name, and order on WhatsApp.</p>
     </div>
-
-    <div class="shop-bar">
+    <div class="shop-bar" data-reveal>
       <div class="tabs" id="catTabs" role="group" aria-label="Filter by category"></div>
       <div class="shop-tools">
-        <label class="search">
-          <span class="sr">Search products</span>
-          <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
-          <input type="search" id="shopSearch" name="q" placeholder="Search collars, leashes…" autocomplete="off" spellcheck="false">
-        </label>
-        <label class="sort">
-          <span class="sr">Sort products</span>
+        <label class="search"><span class="sr">Search products</span><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+          <input id="shopSearch" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search products…"></label>
+        <label class="sort"><span class="sr">Sort products</span>
           <select id="sortSel" name="sort">
             <option value="featured">Featured</option>
-            <option value="low">Price Low–High</option>
-            <option value="high">Price High–Low</option>
+            <option value="low">Price, Low to High</option>
+            <option value="high">Price, High to Low</option>
             <option value="value">Best Value Bundles</option>
-          </select>
-          <svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg>
-        </label>
+          </select><svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg></label>
       </div>
     </div>
     <p class="result-count" id="resultCount" aria-live="polite"></p>
-
     <div class="grid" id="productGrid"></div>
-    <div class="empty" id="shopEmpty" hidden>
+    <div class="shop-empty" id="shopEmpty" hidden>
       <p>No products match that search.</p>
       <button class="btn btn-line" type="button" id="clearSearch">Show All Products</button>
     </div>
-    <noscript><p class="noscript">Please turn on JavaScript to browse the catalog, or message us on <a href="https://wa.me/971543444881">WhatsApp</a> to order.</p></noscript>
+    <noscript><p class="noscript">Please turn on JavaScript to browse the collection, or message us on <a href="https://wa.me/971543444881">WhatsApp</a> to order.</p></noscript>
   </div>
 </section>
 
 <!-- ============ 3D STUDIO ============ -->
-<section class="studio" id="studio" aria-labelledby="studioTitle">
-  <div class="wrap studio-grid">
-    <div class="studio-copy" data-reveal>
-      <h2 id="studioTitle">The 3D Collar Studio</h2>
-      <p class="lede">Spell their name, pick the collar and letter colours, add a charm, and spin the collar around before you order.</p>
-      <ul class="studio-facts">
-        <li><span class="fact-k">Classic collar</span><span class="fact-v">AED 105</span></li>
-        <li><span class="fact-k">Letter charms, up to 10 letters</span><span class="fact-v">AED 5 each</span></li>
-        <li><span class="fact-k">Sizes</span><span class="fact-v">XS to XL</span></li>
-      </ul>
-      <p class="studio-note">Tap <strong>Add to Bag</strong> inside the studio and your design lands in your bag here, ready to order on WhatsApp.</p>
-      <a class="btn btn-line" href="designer.html" target="_blank" rel="noopener"><svg class="ic"><use href="#i-expand"/></svg>Launch Fullscreen Studio</a>
-      <div class="studio-closeups only-desktop" aria-hidden="true">
-        <img src="assets/gallery/ref-collar-lilac-close.jpg" alt="" width="750" height="1000" loading="lazy">
-        <img src="assets/gallery/ref-collar-blue-close.jpg" alt="" width="750" height="1000" loading="lazy">
-        <img src="assets/gallery/ref-collar-yellow-close.jpg" alt="" width="750" height="1000" loading="lazy">
+<section class="band band-plum studio" id="studio" aria-labelledby="studioTitle">
+  <div class="studio-glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="studio-head" data-reveal>
+      <h2 id="studioTitle">Design their collar in 3D</h2>
+      <div class="studio-intro">
+        <p>Spell their name, choose the collar and letter colours, add a charm, then spin the collar around before you order.</p>
+        <a class="btn btn-ghost-light" href="designer.html" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-expand"/></svg>Launch Fullscreen Studio</a>
       </div>
     </div>
-    <div class="studio-stage">
-      <div class="studio-frame">
-        <div class="studio-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Pawstel 3D Collar Studio</span></div>
-        <iframe id="studioFrame" title="Pawstel 3D collar designer" data-src="designer.html?embed=1" loading="lazy" allow="clipboard-write; web-share"></iframe>
+    <div class="studio-stage" data-reveal>
+      <iframe id="studioFrame" title="Pawstel 3D collar designer" data-src="designer.html?embed=1" loading="lazy"></iframe>
+    </div>
+    <ul class="studio-notes" data-reveal>
+      <li><strong>Your design goes to your bag.</strong> Tap Add to Bag inside the studio and it lands here, ready to order on WhatsApp.</li>
+      <li><strong>Letters are AED 5 each.</strong> Up to 10 letters per name, in four pastels or a rainbow mix.</li>
+      <li><strong>Sizes XS to XL.</strong> Not sure which? The <a href="#size-guide">size guide</a> takes one neck measurement.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ QUALITY ============ -->
+<section class="band band-haze quality" id="quality" aria-labelledby="qualityTitle">
+  <div class="wrap">
+    <div class="head head-wide" data-reveal>
+      <h2 id="qualityTitle">The science of comfort</h2>
+      <p>Two layers, bonded into one strap. A high-tensile nylon core takes the pulling. A sealed, waterproof coat handles the beach, the sprinklers and everything else.</p>
+    </div>
+
+    <div class="q-grid">
+      <figure class="q-poster" data-reveal>
+        <button type="button" class="zoomable" data-lightbox="assets/brand/quality-layers.jpg" data-lightbox-alt="Pawstel material graphic: built for comfort, made to last. Non toxic and safe materials, strong and durable, bacteria resistant, waterproof and easy to clean. A waterproof coated webbing over a strong inner nylon core, and a lilac collar spelling LUNA in silicone letters." aria-label="Zoom the comfort and materials graphic">
+          <img src="assets/brand/quality-layers.jpg" alt="Pawstel material graphic: built for comfort, made to last. A cutaway shows waterproof coated webbing over a strong inner nylon core, and a lilac collar spelling LUNA in silicone letters." width="1086" height="1448" loading="lazy" decoding="async">
+          <span class="zoom-chip"><svg class="ic" aria-hidden="true"><use href="#i-expand"/></svg>Tap to zoom</span>
+        </button>
+      </figure>
+
+      <div class="q-body">
+        <div class="layers" data-reveal>
+          <div class="layers-stage" id="layerStage" data-layer="coat" aria-hidden="true">
+            <div class="layer layer-coat"><span></span></div>
+            <div class="layer layer-core"><span></span></div>
+          </div>
+          <div class="layers-pick" role="group" aria-label="Choose a layer">
+            <button type="button" class="layer-btn" data-layer-btn="coat" aria-pressed="true"><i class="dot dot-coat"></i>Outer coat</button>
+            <button type="button" class="layer-btn" data-layer-btn="core" aria-pressed="false"><i class="dot dot-core"></i>Inner core</button>
+          </div>
+          <div class="layers-text" id="layerText" aria-live="polite">
+            <div data-layer-panel="coat">
+              <h3>Waterproof coated webbing</h3>
+              <p>A high-grade, BPA-free coating seals the strap on every side. It is non-porous and hypoallergenic, so sweat, sea water and sand stay on the surface, where a damp cloth wipes them away in seconds.</p>
+            </div>
+            <div data-layer-panel="core" hidden>
+              <h3>High-tensile nylon webbing</h3>
+              <p>Woven nylon runs through the middle of every collar, leash and harness. It handles strong pulls without stretching or tearing, and it stays dry because the coat is bonded around it.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="q-notes" data-reveal>
+          <div>
+            <h3>Kind to skin and coat</h3>
+            <p>The smooth, flexible matte finish glides over fur without matting or chafing. The rounded silicone bubble letters sit softly, with no sharp metal edges.</p>
+          </div>
+          <div>
+            <h3>Ready for UAE weather</h3>
+            <p>Built for Dubai beaches, garden sprinklers, humid summer walks and desert sand. Rinse and go.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="versus" data-reveal>
+      <h3 id="versusTitle">Why sealed beats woven</h3>
+      <div class="versus-table" role="table" aria-labelledby="versusTitle">
+        <div class="versus-row versus-head" role="row">
+          <span role="columnheader"><span class="sr">What happens</span></span>
+          <span role="columnheader">Woven fabric collar</span>
+          <span role="columnheader"><span translate="no">Pawstel</span></span>
+        </div>
+        <div class="versus-row" role="row">
+          <span role="rowheader">Sweat, sea water and sand</span>
+          <span role="cell">Soak into the weave and stay there.</span>
+          <span role="cell">Stay on the sealed, non-porous surface.</span>
+        </div>
+        <div class="versus-row" role="row">
+          <span role="rowheader">After a few wet walks</span>
+          <span role="cell">Trapped moisture and bacteria bring the damp-collar smell.</span>
+          <span role="cell">Moisture and bacteria are blocked from soaking in.</span>
+        </div>
+        <div class="versus-row" role="row">
+          <span role="rowheader">Against skin and fur</span>
+          <span role="cell">A damp collar can irritate the skin underneath.</span>
+          <span role="cell">A smooth matte finish glides without matting or chafing.</span>
+        </div>
+        <div class="versus-row" role="row">
+          <span role="rowheader">Cleaning</span>
+          <span role="cell">Needs a proper wash, then time to dry.</span>
+          <span role="cell">Wipes clean with a damp cloth in seconds.</span>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ WATERPROOF ============ -->
-<section class="proof" id="waterproof" aria-labelledby="proofTitle">
-  <div class="wrap">
-    <div class="sec-head" data-reveal>
-      <h2 id="proofTitle">Waterproof and Dubai-ready</h2>
-      <p>Beach, pool, sand and splash pads. Rinse it under the tap and it is clean again.</p>
+<!-- ============ UAE STORY ============ -->
+<section class="story" id="waterproof" aria-labelledby="storyTitle">
+  <div class="story-bg" aria-hidden="true"><img src="assets/editorial/dubai-beach.jpg" alt="" width="1152" height="864" loading="lazy" decoding="async" data-parallax="0.12"></div>
+  <div class="story-scrim" aria-hidden="true"></div>
+  <div class="wrap story-in">
+    <div class="story-copy" data-reveal>
+      <h2 id="storyTitle">Beach at seven. Clean by eight.</h2>
+      <p>Salt water, pool water, sand and splash pads are part of a UAE week. Rinse the collar under the tap and it is ready for the next walk.</p>
+      <ul class="story-list">
+        <li><svg class="ic" aria-hidden="true"><use href="#i-droplet"/></svg><span><strong>Water beads on the surface.</strong> You can see it in the photo.</span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-wave"/></svg><span><strong>Sand, beach and pool proof.</strong> Rinse with water after salt or chlorine days.</span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span><strong>Strong nylon core.</strong> Strength inside for daily walks.</span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-leaf"/></svg><span><strong>BPA-free and non-toxic.</strong> Comfortable for everyday wear.</span></li>
+      </ul>
     </div>
-    <div class="bento">
-      <figure class="tile tile-drops" data-reveal>
-        <img src="assets/gallery/01.jpg" alt="Water droplets beading on three Pawstel collars spelling TEDY, MAX and MOCHI in letter charms" width="928" height="1152" loading="lazy">
-      </figure>
-      <figure class="tile tile-beach" data-reveal>
-        <img src="assets/editorial/dubai-beach.jpg" alt="A puppy running through shallow sea water on a Dubai beach wearing a blue Pawstel collar and leash" width="1152" height="864" loading="lazy">
-        <figcaption>Salt water and sand rinse straight off.</figcaption>
-      </figure>
-      <div class="tile tile-facts" data-reveal>
-        <ul class="facts">
-          <li><svg class="ic"><use href="#i-droplet"/></svg><div><h3>Waterproof silicone coating</h3><p>Water beads on the surface instead of soaking in.</p></div></li>
-          <li><svg class="ic"><use href="#i-shield"/></svg><div><h3>Strong nylon core</h3><p>Soft to the touch with strength inside for daily walks.</p></div></li>
-          <li><svg class="ic"><use href="#i-wave"/></svg><div><h3>Sand, beach and pool proof</h3><p>Rinse with water and wipe dry. No lingering smell.</p></div></li>
-          <li><svg class="ic"><use href="#i-leaf"/></svg><div><h3>BPA-free and non-toxic</h3><p>Comfortable against fur and skin.</p></div></li>
-        </ul>
-      </div>
-      <div class="tile tile-cat" data-reveal>
-        <img src="assets/editorial/cat-collar.jpg" alt="A white cat resting on a sofa wearing a lilac Pawstel collar" width="1152" height="864" loading="lazy">
-        <div class="cat-copy">
-          <h3>XS fits cats too</h3>
-          <p>The XS collar is light and slim enough for cats, in the same pastel colours and with the same letter charms.</p>
-          <a class="text-link" href="#shop" data-cat-link="collars">Shop collars</a>
-        </div>
-      </div>
-    </div>
+    <figure class="story-photo" data-reveal>
+      <img src="assets/gallery/01.jpg" alt="Three Pawstel collars spelling TEDY, MAX and MOCHI, covered in water droplets" width="928" height="1152" loading="lazy" decoding="async">
+      <figcaption>Real Pawstel collars, straight from the tap.</figcaption>
+    </figure>
   </div>
 </section>
 
 <!-- ============ PERSONALIZE ============ -->
-<section class="steps" id="personalize" aria-labelledby="stepsTitle">
-  <div class="wrap">
-    <div class="sec-head" data-reveal>
-      <h2 id="stepsTitle">How personalization works</h2>
-      <p>Three steps from pastel strap to a collar with their name on it.</p>
+<section class="band band-butter personalize" id="personalize" aria-labelledby="persTitle">
+  <div class="wrap pers-grid">
+    <div class="pers-copy">
+      <div class="head" data-reveal>
+        <h2 id="persTitle">From pastel strap to their name, in three steps</h2>
+      </div>
+      <ol class="steps">
+        <li data-reveal><span class="step-n" aria-hidden="true">1</span><div><h3>Pick a colour and size</h3><p>Lilac Dream, Sunshine Yellow or Cornflower Blue, in sizes XS to XL.</p></div></li>
+        <li data-reveal><span class="step-n" aria-hidden="true">2</span><div><h3>Spell their name</h3><p>Letter charms are AED 5 per letter in Lilac, Baby Blue, Butter Yellow, Blush Pink or a rainbow mix. Up to 10 letters.</p></div></li>
+        <li data-reveal><span class="step-n" aria-hidden="true">3</span><div><h3>Order on WhatsApp</h3><p>We confirm your order on WhatsApp and deliver free across the UAE in 3 to 5 business days.</p></div></li>
+      </ol>
     </div>
-    <ol class="step-list">
-      <li class="step" data-reveal>
-        <div class="step-media step-media-trio">
-          <img src="assets/gallery/ref-collar-lilac-close.jpg" alt="Lilac Dream Pawstel collar" width="750" height="1000" loading="lazy">
-          <img src="assets/gallery/ref-collar-yellow-close.jpg" alt="Sunshine Yellow Pawstel collar" width="750" height="1000" loading="lazy">
-          <img src="assets/gallery/ref-collar-blue-close.jpg" alt="Cornflower Blue Pawstel collar" width="750" height="1000" loading="lazy">
-        </div>
-        <span class="step-n" aria-hidden="true">1</span>
-        <h3>Pick your pastel gear and size</h3>
-        <p>Lilac Dream, Sunshine Yellow or Cornflower Blue, in sizes XS to XL.</p>
-      </li>
-      <li class="step step-wide" data-reveal>
-        <div class="namer" id="namer">
-          <div class="strap" id="namerStrap" aria-hidden="true"><span class="strap-letters" id="namerLetters"></span></div>
-          <div class="namer-form">
-            <label for="namerInput">Try a name</label>
-            <div class="namer-row">
-              <input id="namerInput" name="pet-name-preview" type="text" inputmode="text" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="MOCHI…">
-              <output id="namerPrice" for="namerInput" aria-live="polite"></output>
-            </div>
-            <div class="namer-colours" id="namerColours" role="group" aria-label="Letter colour"></div>
-          </div>
-        </div>
-        <span class="step-n" aria-hidden="true">2</span>
-        <h3>Spell their name and charms in 3D</h3>
-        <p>Letter charms are AED 5 per letter in Lilac, Baby Blue, Butter Yellow, Blush Pink or a rainbow mix. <a class="text-link" href="#studio">Open the 3D studio</a></p>
-      </li>
-      <li class="step" data-reveal>
-        <div class="step-media">
-          <img src="assets/gallery/02.jpg" alt="A hand holding three Pawstel leashes with the names TEDY, MAX and MOCHI" width="1254" height="1254" loading="lazy">
-        </div>
-        <span class="step-n" aria-hidden="true">3</span>
-        <h3>Confirm on WhatsApp and enjoy free UAE delivery</h3>
-        <p>We confirm your order on WhatsApp and deliver in 3 to 5 business days.</p>
-      </li>
-    </ol>
-    <div class="letter-boards" data-reveal>
-      <figure><img src="assets/gallery/ref-letters-lilac.jpg" alt="Full alphabet of letter charms in Lilac" width="911" height="1000" loading="lazy"><figcaption>Lilac</figcaption></figure>
-      <figure><img src="assets/gallery/ref-letters-babyblue.jpg" alt="Full alphabet of letter charms in Baby Blue" width="906" height="1000" loading="lazy"><figcaption>Baby Blue</figcaption></figure>
-      <figure><img src="assets/gallery/ref-letters-butter.jpg" alt="Full alphabet of letter charms in Butter Yellow" width="941" height="1000" loading="lazy"><figcaption>Butter Yellow</figcaption></figure>
-      <figure><img src="assets/gallery/ref-letters-blush.jpg" alt="Full alphabet of letter charms in Blush Pink" width="900" height="1000" loading="lazy"><figcaption>Blush Pink</figcaption></figure>
+    <div class="namer" data-reveal>
+      <div class="namer-strap" id="namerStrap" aria-hidden="true"><span class="namer-letters" id="namerLetters"></span></div>
+      <label class="namer-field" for="namerInput">Try their name
+        <input id="namerInput" name="preview-name" type="text" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="MOCHI…">
+      </label>
+      <div class="letter-colours" id="namerColours" role="group" aria-label="Letter colour"></div>
+      <p class="namer-price" id="namerPrice" aria-live="polite"></p>
+      <div class="namer-cta">
+        <a class="btn btn-ink" href="#studio"><svg class="ic" aria-hidden="true"><use href="#i-cube"/></svg>Open the 3D Studio</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CATS ============ -->
+<section class="band band-plum cats" id="cats" aria-labelledby="catsTitle">
+  <div class="cats-grid">
+    <figure class="cats-photo"><img src="assets/editorial/cat-collar.jpg" alt="A white cat on a cream sofa wearing a lilac Pawstel collar" width="1152" height="864" loading="lazy" decoding="async"></figure>
+    <div class="cats-copy" data-reveal>
+      <h2 id="catsTitle">XS fits cats too</h2>
+      <p>The XS collar fits necks from 22 to 27&nbsp;cm, which covers most cats and toy breeds. Same waterproof strap, same pastel colours, same letter charms.</p>
+      <div class="btn-row">
+        <button type="button" class="btn btn-light" data-qv="classic-collars" data-qv-size="XS">Shop the XS Collar</button>
+        <a class="btn btn-ghost-light" href="#size-guide">Check Their Size</a>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- ============ SIZE GUIDE ============ -->
-<section class="sizes" id="size-guide" aria-labelledby="sizeTitle">
-  <div class="wrap size-grid">
-    <div class="size-main">
-      <div class="sec-head" data-reveal>
-        <h2 id="sizeTitle">Size guide</h2>
-        <p>Five sizes, XS to XL. Tap a size to see what comes in it, then send us your pet's measurements and we confirm the fit before we make your order.</p>
-      </div>
-      <div class="size-picker" id="sizePicker" role="group" aria-label="Choose a size"></div>
-      <div class="size-panel" id="sizePanel" aria-live="polite"></div>
+<section class="band band-blush sizes" id="size-guide" aria-labelledby="sizeTitle">
+  <div class="wrap">
+    <div class="head head-wide" data-reveal>
+      <h2 id="sizeTitle">Find their size</h2>
+      <p>One neck measurement is all you need. Five sizes, XS to XL, cover cats and toy breeds through to Great Danes.</p>
+    </div>
 
-      <div class="measure">
-        <h3>How to measure</h3>
-        <ol>
-          <li><p><strong>Neck.</strong> Wrap a soft tape where the collar sits. You should be able to slide two fingers underneath.</p></li>
-          <li><p><strong>Chest.</strong> For a harness, measure the widest part of the chest, just behind the front legs.</p></li>
-          <li><p><strong>Weight.</strong> Note their weight in kg. It helps us check the fit.</p></li>
-        </ol>
+    <div class="size-grid">
+      <figure class="size-chart" data-reveal>
+        <button type="button" class="zoomable" data-lightbox="assets/brand/size-guide-chart.jpg" data-lightbox-alt="Pawstel breed sizing chart. XS 22 to 27 cm, S 26 to 32 cm, M 31 to 40 cm, L 39 to 55 cm, XL 46 to 66 cm, with example breeds for each size." aria-label="Zoom the breed sizing chart">
+          <img src="assets/brand/size-guide-chart.jpg" alt="Pawstel breed sizing chart with example breeds for sizes XS to XL. The same ranges are listed next to this chart." width="864" height="1231" loading="lazy" decoding="async">
+          <span class="zoom-chip"><svg class="ic" aria-hidden="true"><use href="#i-expand"/></svg>Tap to zoom</span>
+        </button>
+      </figure>
+
+      <div class="size-side">
+        <form class="neck" id="neckForm" data-reveal novalidate>
+          <label for="neckInput">Their neck measurement</label>
+          <div class="neck-row">
+            <input id="neckInput" name="neck-cm" type="number" inputmode="decimal" min="1" max="120" step="0.5" autocomplete="off" placeholder="34…" aria-describedby="neckResult">
+            <span class="neck-unit" aria-hidden="true">cm</span>
+          </div>
+          <div class="neck-result" id="neckResult" aria-live="polite">
+            <p class="neck-idle">Type a neck measurement in centimetres to see the size we recommend.</p>
+          </div>
+        </form>
+
+        <blockquote class="tip" data-reveal>
+          <svg class="ic" aria-hidden="true"><use href="#i-ruler"/></svg>
+          <p>For all collars, measure your pet's neck with a soft tape measure, keeping two fingers between the tape and their neck for maximum comfort!</p>
+        </blockquote>
+
+        <table class="ranges" data-reveal>
+          <caption class="sr">Neck circumference by size</caption>
+          <thead><tr><th scope="col">Size</th><th scope="col">Neck</th><th scope="col">Breeds like</th></tr></thead>
+          <tbody id="rangeRows"></tbody>
+        </table>
+        <p class="ranges-note" data-reveal>Ranges overlap on purpose. In between two sizes? Take the larger one for a comfier fit.</p>
       </div>
     </div>
 
-    <aside class="size-side">
-      <figure class="lineup" data-reveal>
-        <img src="assets/gallery/ref-collars-size-lineup.jpg" alt="Five Pawstel collars laid out in a row from longest to shortest" width="1000" height="750" loading="lazy">
-        <figcaption>Five collar sizes side by side.</figcaption>
-      </figure>
-      <form class="fit-form" id="fitForm" novalidate>
-        <h3>Get a size match on WhatsApp</h3>
-        <div class="fit-fields">
-          <label class="field field-wide"><span>Pet and breed</span><input name="breed" type="text" autocomplete="off" placeholder="Maltese, 2 years…"></label>
-          <label class="field"><span>Neck (cm)</span><input name="neck" type="number" inputmode="decimal" min="0" step="0.5" autocomplete="off" placeholder="28…"></label>
-          <label class="field"><span>Chest (cm)</span><input name="chest" type="number" inputmode="decimal" min="0" step="0.5" autocomplete="off" placeholder="40…"></label>
-          <label class="field"><span>Weight (kg)</span><input name="weight" type="number" inputmode="decimal" min="0" step="0.1" autocomplete="off" placeholder="5…"></label>
-        </div>
-        <p class="fit-error" id="fitError" role="alert" hidden>Add at least one measurement or the breed so we can help.</p>
-        <button class="btn btn-wa" type="submit"><svg class="ic"><use href="#i-whatsapp"/></svg>Ask for My Size on WhatsApp</button>
-      </form>
-      <p class="cat-callout"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><strong>XS fits cats too!</strong> Choose XS for cats and very small dogs.</span></p>
-    </aside>
+    <div class="size-more">
+      <div class="avail" data-reveal>
+        <h3>What comes in each size</h3>
+        <div class="size-picker" id="sizePicker" role="group" aria-label="Choose a size"></div>
+        <div class="size-panel" id="sizePanel"></div>
+      </div>
+      <aside class="fit" data-reveal aria-labelledby="fitTitle">
+        <h3 id="fitTitle">Still unsure? We will size them for you</h3>
+        <p>Send us what you know. For a harness, measure the widest part of the chest, just behind the front legs.</p>
+        <form id="fitForm" novalidate>
+          <label class="field field-wide"><span>Breed or pet</span><input name="breed" type="text" autocomplete="off" maxlength="80" placeholder="Cavapoo, 2 years…"></label>
+          <label class="field"><span>Neck (cm)</span><input name="neck" type="text" inputmode="decimal" autocomplete="off" maxlength="6" placeholder="30…"></label>
+          <label class="field"><span>Chest (cm)</span><input name="chest" type="text" inputmode="decimal" autocomplete="off" maxlength="6" placeholder="45…"></label>
+          <label class="field"><span>Weight (kg)</span><input name="weight" type="text" inputmode="decimal" autocomplete="off" maxlength="6" placeholder="8…"></label>
+          <p class="fit-error" id="fitError" role="alert" hidden>Add the breed or at least one measurement so we can help.</p>
+          <button class="btn btn-wa" type="submit"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg>Ask for My Size on WhatsApp</button>
+        </form>
+      </aside>
+    </div>
   </div>
 </section>
 
-<!-- ============ GALLERY ============ -->
-<section class="pups" id="pups" aria-labelledby="pupsTitle">
+<!-- ============ PUPS ============ -->
+<section class="band band-plum pups" id="pups" aria-labelledby="pupsTitle">
   <div class="wrap">
-    <div class="sec-head sec-head-split" data-reveal>
+    <div class="head head-split head-light" data-reveal>
+      <h2 id="pupsTitle">Real Pawstel pups</h2>
       <div>
-        <h2 id="pupsTitle">Real Pawstel pups</h2>
         <p>Dogs around the UAE wearing their names.</p>
+        <a class="link-light" href="https://www.instagram.com/pawstel.ae/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-instagram"/></svg><span translate="no">@pawstel.ae</span></a>
       </div>
-      <a class="btn btn-line" href="https://www.instagram.com/pawstel.ae/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-instagram"/></svg><span translate="no">@pawstel.ae</span></a>
     </div>
-    <div class="pup-grid">
-      <figure><img src="assets/gallery/14_obi.jpg" alt="A brown poodle on a blue cushion wearing a collar that spells OBI" width="1322" height="1400" loading="lazy"><figcaption>OBI</figcaption></figure>
-      <figure><img src="assets/gallery/13.jpg" alt="A schnauzer wearing a lilac collar that spells GUS" width="867" height="867" loading="lazy"><figcaption>GUS</figcaption></figure>
-      <figure><img src="assets/gallery/08.jpg" alt="A dog in a park wearing a collar that spells DUSHI" width="1050" height="1400" loading="lazy"><figcaption>DUSHI</figcaption></figure>
-      <figure><img src="assets/gallery/16_ollie.jpg" alt="A yellow collar and leash set laid flat with the name OLLIE in letter charms" width="1400" height="1400" loading="lazy"><figcaption>OLLIE</figcaption></figure>
-      <figure><img src="assets/gallery/04.jpg" alt="A cocker spaniel wearing a Sunshine Yellow harness" width="1400" height="1400" loading="lazy"></figure>
-      <figure><img src="assets/gallery/05.jpg" alt="A small dog on a blue court wearing a blue harness and a collar that spells OLAF" width="1050" height="1400" loading="lazy"><figcaption>OLAF</figcaption></figure>
-      <figure><img src="assets/gallery/19_maltese.jpg" alt="A white maltese wearing a blue harness and leash with a pink name collar" width="1047" height="1400" loading="lazy"></figure>
-      <figure><img src="assets/gallery/10.jpg" alt="A fluffy dog on a beach rock wearing a name collar with a star charm and a lilac leash" width="896" height="1195" loading="lazy"></figure>
-      <figure><img src="assets/gallery/15_dachs.jpg" alt="A dachshund on grass wearing a lilac harness" width="1050" height="1400" loading="lazy"></figure>
-      <figure><img src="assets/gallery/18_leashes.jpg" alt="Three leashes in yellow, lilac and blue with the names MAX, MOCHI and TEDY" width="1047" height="1400" loading="lazy"><figcaption>MAX, MOCHI &amp; TEDY</figcaption></figure>
-    </div>
+  </div>
+  <div class="pup-rail" tabindex="0" role="region" aria-label="Photos of Pawstel customers' dogs">
+    <figure><img src="assets/gallery/14_obi.jpg" alt="A brown poodle on a blue cushion wearing a collar that spells OBI" width="1322" height="1400" loading="lazy" decoding="async"><figcaption>OBI</figcaption></figure>
+    <figure><img src="assets/gallery/13.jpg" alt="A schnauzer wearing a lilac collar that spells GUS" width="867" height="867" loading="lazy" decoding="async"><figcaption>GUS</figcaption></figure>
+    <figure><img src="assets/gallery/08.jpg" alt="A dog in a park wearing a collar that spells DUSHI" width="1050" height="1400" loading="lazy" decoding="async"><figcaption>DUSHI</figcaption></figure>
+    <figure><img src="assets/gallery/16_ollie.jpg" alt="A yellow collar and leash set laid flat with the name OLLIE in letter charms" width="1400" height="1400" loading="lazy" decoding="async"><figcaption>OLLIE</figcaption></figure>
+    <figure><img src="assets/gallery/04.jpg" alt="A cocker spaniel wearing a Sunshine Yellow harness" width="1400" height="1400" loading="lazy" decoding="async"></figure>
+    <figure><img src="assets/gallery/05.jpg" alt="A small dog on a blue court wearing a blue harness and a collar that spells OLAF" width="1050" height="1400" loading="lazy" decoding="async"><figcaption>OLAF</figcaption></figure>
+    <figure><img src="assets/gallery/19_maltese.jpg" alt="A white maltese wearing a blue harness and leash with a pink name collar" width="1047" height="1400" loading="lazy" decoding="async"></figure>
+    <figure><img src="assets/gallery/10.jpg" alt="A fluffy dog on a beach rock wearing a name collar with a star charm and a lilac leash" width="896" height="1195" loading="lazy" decoding="async"></figure>
+    <figure><img src="assets/gallery/15_dachs.jpg" alt="A dachshund on grass wearing a lilac harness" width="1050" height="1400" loading="lazy" decoding="async"></figure>
+    <figure><img src="assets/gallery/18_leashes.jpg" alt="Three leashes in yellow, lilac and blue with the names MAX, MOCHI and TEDY" width="1047" height="1400" loading="lazy" decoding="async"><figcaption>MAX, MOCHI &amp; TEDY</figcaption></figure>
   </div>
 </section>
 
 <!-- ============ FAQ ============ -->
-<section class="faq" id="faq" aria-labelledby="faqTitle">
+<section class="band band-paper faq" id="faq" aria-labelledby="faqTitle">
   <div class="wrap faq-grid">
-    <div class="sec-head" data-reveal>
+    <div class="faq-head" data-reveal>
       <h2 id="faqTitle">Questions, answered</h2>
-      <p>Still unsure? Message us and a real person replies.</p>
-      <a class="btn btn-wa" href="https://wa.me/971543444881" target="_blank" rel="noopener"><svg class="ic"><use href="#i-whatsapp"/></svg>Chat on WhatsApp</a>
+      <p>Something else on your mind? We reply on WhatsApp.</p>
+      <a class="btn btn-wa" href="https://wa.me/971543444881" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg>Chat on WhatsApp</a>
     </div>
-    <div class="faq-list">
+    <div class="faq-list" data-reveal>
       <details name="faq" open>
-        <summary>Shipping and free UAE delivery<svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+        <summary>Shipping and free UAE delivery<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
         <div class="ans"><p>Delivery is free on every order anywhere in the UAE and takes 3 to 5 business days. We deliver within the UAE only and do not ship internationally yet.</p></div>
       </details>
       <details name="faq">
-        <summary>Waterproofing and care<svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
-        <div class="ans"><p>Every collar, leash and harness has a waterproof silicone coating over a strong nylon core. After the beach, pool or a muddy walk, rinse it with water and wipe it dry. The material is BPA-free and non-toxic.</p></div>
+        <summary>Waterproofing and care<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <div class="ans"><p>Every collar, leash and harness has a strong nylon core sealed inside a waterproof, BPA-free coating. After the beach, the pool or a muddy walk, rinse it with water or wipe it with a damp cloth. See <a href="#quality">how it is made</a>.</p></div>
       </details>
       <details name="faq">
-        <summary>Sizing and cat collars<svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
-        <div class="ans"><p>Gear comes in sizes XS to XL, and the XS collar also fits cats. Not sure which size to choose? Use the <a href="#size-guide">size guide</a> to send us your pet's neck, chest and weight, and we confirm the right size before making your order.</p></div>
+        <summary>Sizing and cat collars<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <div class="ans"><p>Gear comes in sizes XS to XL, from a 22&nbsp;cm neck to a 66&nbsp;cm neck, and the XS collar also fits cats. Measure the neck with a soft tape, keep two fingers between the tape and the neck, then type the number into the <a href="#size-guide">size guide</a>. Still unsure? Send us the measurements on WhatsApp and we will help you choose.</p></div>
       </details>
       <details name="faq">
-        <summary>Personalization and letter charms<svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+        <summary>Personalization and letter charms<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
         <div class="ans"><p>Letter charms cost AED 5 per letter and are never discounted. Choose Lilac, Baby Blue, Butter Yellow, Blush Pink or a rainbow mix, with up to 10 letters per name. Poop bag holders include 2 free charms, and extra cartoon charms are AED 3 each.</p></div>
       </details>
       <details name="faq">
-        <summary>Payment<svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
-        <div class="ans"><p>Place your order on WhatsApp. Once we confirm it, we send you a Ziina payment link: a fast and secure UAE checkout.</p></div>
+        <summary>Payment<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <div class="ans"><p>Place your order on WhatsApp. Once we confirm it, we send you a Ziina payment link for a fast, secure UAE checkout.</p></div>
       </details>
       <details name="faq">
-        <summary>Returns and exchanges<svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
-        <div class="ans"><p>Returns are accepted within 7 days if the product arrives damaged or defective. Message us on WhatsApp and we will sort it out. All other sales are final, so please check your size with us before ordering.</p></div>
+        <summary>Returns and exchanges<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <div class="ans"><p>Returns are accepted within 7 days if the product arrives damaged or defective. Message us on WhatsApp. All other sales are final, so check the size before ordering.</p></div>
       </details>
     </div>
   </div>
@@ -370,74 +427,82 @@
 
 <!-- ============ FOOTER ============ -->
 <footer class="foot">
-  <div class="wrap foot-grid">
-    <div class="foot-brand">
-      <img src="assets/brand/logo.png" alt="Pawstel" width="1390" height="462" loading="lazy" translate="no">
-      <p>Pastel, waterproof, personalized gear for dogs and cats. Made for life in the UAE.</p>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <img src="assets/brand/logo.png" alt="Pawstel" width="1390" height="462" loading="lazy">
+        <p>Pastel, waterproof, personalized gear for dogs and cats. Made for life in the UAE.</p>
+      </div>
+      <nav class="foot-col" aria-label="Shop">
+        <h2>Shop</h2>
+        <a href="#shop" data-cat-link="all">All Products</a>
+        <a href="#shop" data-cat-link="collars">Collars &amp; Sets</a>
+        <a href="#shop" data-cat-link="harness">Harnesses &amp; Leashes</a>
+        <a href="#shop" data-cat-link="bundles">Bundles &amp; Save</a>
+        <a href="#studio">3D Collar Studio</a>
+      </nav>
+      <nav class="foot-col" aria-label="Help">
+        <h2>Help</h2>
+        <a href="#quality">Quality &amp; Comfort</a>
+        <a href="#size-guide">Size Guide</a>
+        <a href="#personalize">How Personalization Works</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="foot-col">
+        <h2>Say hello</h2>
+        <a href="https://wa.me/971543444881" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
+        <a href="https://www.instagram.com/pawstel.ae/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-instagram"/></svg><span translate="no">@pawstel.ae</span></a>
+        <a href="mailto:hello.pawstel@gmail.com"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>hello.pawstel@gmail.com</a>
+      </div>
     </div>
-    <nav class="foot-nav" aria-label="Footer">
-      <h2>Explore</h2>
-      <a href="#shop">Shop</a>
-      <a href="#studio">3D Collar Studio</a>
-      <a href="#waterproof">Waterproof</a>
-      <a href="#size-guide">Size Guide</a>
-      <a href="#pups">Pawstel Pups</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-    <div class="foot-contact">
-      <h2>Say hello</h2>
-      <a href="https://wa.me/971543444881" target="_blank" rel="noopener"><svg class="ic"><use href="#i-whatsapp"/></svg>WhatsApp +971 54 344 4881</a>
-      <a href="https://www.instagram.com/pawstel.ae/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-instagram"/></svg><span translate="no">@pawstel.ae</span></a>
-      <a href="mailto:hello.pawstel@gmail.com"><svg class="ic"><use href="#i-mail"/></svg>hello.pawstel@gmail.com</a>
+    <div class="foot-base">
+      <p>Free delivery across the UAE in 3 to 5 business days. UAE only: we do not ship internationally yet.</p>
+      <p>© <span id="year">2026</span> <span translate="no">Pawstel</span>, pawstel.ae</p>
     </div>
-    <p class="foot-note"><svg class="ic" aria-hidden="true"><use href="#i-truck"/></svg>Free delivery across the UAE in 3 to 5 business days. UAE only: we do not ship internationally yet.</p>
-    <p class="foot-legal">© <span id="year">2026</span> <span translate="no">Pawstel</span> · pawstel.ae</p>
   </div>
 </footer>
 
 <!-- ============ MOBILE BOTTOM NAV ============ -->
 <nav class="tabbar" aria-label="Quick navigation">
-  <a href="#top" data-tab="top"><svg class="ic"><use href="#i-home"/></svg><span>Home</span></a>
-  <a href="#shop" data-tab="shop"><svg class="ic"><use href="#i-grid"/></svg><span>Shop</span></a>
-  <a href="#studio" data-tab="studio"><svg class="ic"><use href="#i-cube"/></svg><span>3D Studio</span></a>
-  <a href="#size-guide" data-tab="size-guide"><svg class="ic"><use href="#i-ruler"/></svg><span>Size Guide</span></a>
-  <button type="button" data-open-bag aria-haspopup="dialog"><span class="tab-ic"><svg class="ic"><use href="#i-bag"/></svg><span class="count" data-bag-count aria-hidden="true" hidden>0</span></span><span>Bag</span></button>
+  <a href="#top" data-tab="top"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span>Home</span></a>
+  <a href="#shop" data-tab="shop"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg><span>Shop</span></a>
+  <a href="#studio" data-tab="studio"><svg class="ic" aria-hidden="true"><use href="#i-cube"/></svg><span>3D Studio</span></a>
+  <button type="button" data-open-bag aria-haspopup="dialog"><span class="tab-ic"><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg><span class="count" data-bag-count aria-hidden="true" hidden>0</span></span><span>Bag</span></button>
+  <button type="button" data-open-menu aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg><span>More</span></button>
 </nav>
 
-<!-- ============ MOBILE MENU ============ -->
-<dialog class="sheet menu-sheet" id="menuDialog" aria-label="Menu">
+<!-- ============ MENU ============ -->
+<dialog class="sheet sheet-menu" id="menuDialog" aria-label="Menu">
   <div class="sheet-in">
     <div class="sheet-head">
       <img src="assets/brand/logo.png" alt="Pawstel" width="1390" height="462">
-      <button class="icon-btn" type="button" data-close aria-label="Close menu"><svg class="ic"><use href="#i-close"/></svg></button>
+      <button class="icon-btn" type="button" data-close aria-label="Close menu"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
     </div>
     <nav class="menu-links" aria-label="Mobile">
-      <a href="#shop">Shop All</a>
-      <a href="#shop" data-cat-link="collars">Collars &amp; Sets</a>
-      <a href="#shop" data-cat-link="harness">Harnesses &amp; Leashes</a>
+      <a href="#shop" data-cat-link="all">Shop All</a>
       <a href="#shop" data-cat-link="bundles">Bundles &amp; Save</a>
       <a href="#studio">3D Collar Studio</a>
-      <a href="#waterproof">Waterproof &amp; Dubai-Ready</a>
-      <a href="#personalize">How Personalization Works</a>
+      <a href="#quality">Quality &amp; Comfort</a>
       <a href="#size-guide">Size Guide</a>
+      <a href="#personalize">How Personalization Works</a>
       <a href="#pups">Pawstel Pups</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a class="btn btn-wa" href="https://wa.me/971543444881" target="_blank" rel="noopener"><svg class="ic"><use href="#i-whatsapp"/></svg>Chat on WhatsApp</a>
+    <a class="btn btn-wa" href="https://wa.me/971543444881" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg>Chat on WhatsApp</a>
   </div>
 </dialog>
 
 <!-- ============ QUICK VIEW ============ -->
-<dialog class="sheet qv" id="qvDialog" aria-labelledby="qvName">
+<dialog class="sheet sheet-qv" id="qvDialog" aria-labelledby="qvName">
   <div class="sheet-in" id="qvBody"></div>
 </dialog>
 
 <!-- ============ BAG ============ -->
-<dialog class="sheet bag" id="bagDialog" aria-labelledby="bagTitle">
+<dialog class="sheet sheet-bag" id="bagDialog" aria-labelledby="bagTitle">
   <div class="sheet-in">
     <div class="sheet-head">
       <h2 id="bagTitle">Your bag</h2>
-      <button class="icon-btn" type="button" data-close aria-label="Close bag"><svg class="ic"><use href="#i-close"/></svg></button>
+      <button class="icon-btn" type="button" data-close aria-label="Close bag"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
     </div>
     <p class="bag-ship"><svg class="ic" aria-hidden="true"><use href="#i-truck"/></svg>Free UAE delivery in 3 to 5 business days</p>
     <div class="bag-scroll">
@@ -463,11 +528,24 @@
     <div class="bag-foot" id="bagFoot">
       <div class="bag-total"><span>Subtotal</span><strong id="bagSubtotal">AED 0</strong></div>
       <div class="bag-total bag-total-small"><span>Delivery</span><span>Free in the UAE</span></div>
-      <a class="btn btn-wa btn-big" id="waCheckout" href="https://wa.me/message/GEXG6PBFNRE2K1" target="_blank" rel="noopener"><svg class="ic"><use href="#i-whatsapp"/></svg>Complete Order on WhatsApp</a>
+      <a class="btn btn-wa btn-big" id="waCheckout" href="https://wa.me/message/GEXG6PBFNRE2K1" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg>Complete Order on WhatsApp</a>
       <div id="ziinaSlot"></div>
       <p class="bag-help">We confirm your order on WhatsApp and send a secure Ziina payment link. <a href="https://wa.me/message/GEXG6PBFNRE2K1" target="_blank" rel="noopener" id="waFallback">Button not opening? Message us here.</a></p>
     </div>
   </div>
+</dialog>
+
+<!-- ============ LIGHTBOX ============ -->
+<dialog class="sheet sheet-lb" id="lbDialog" aria-label="Zoomed image">
+  <div class="lb-bar">
+    <div class="lb-zoom" role="group" aria-label="Zoom">
+      <button class="icon-btn" type="button" id="lbOut" aria-label="Zoom out"><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></button>
+      <output id="lbLevel" aria-live="polite">100%</output>
+      <button class="icon-btn" type="button" id="lbIn" aria-label="Zoom in"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
+    </div>
+    <button class="icon-btn" type="button" data-close aria-label="Close zoomed image"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="lb-scroll" id="lbScroll" tabindex="0" aria-label="Scroll or drag to move around the image"><img id="lbImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="864" height="1231"></div>
 </dialog>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
