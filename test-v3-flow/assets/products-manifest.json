@@ -1,0 +1,140 @@
+{
+  "add-on-charms-collection": {
+    "name": "Add-on Charms Collection",
+    "price": 3,
+    "compare_at": null,
+    "category": "Add-on Cartoon Charms",
+    "images": [
+      "assets/products/add-on-charms-collection-1.jpg",
+      "assets/products/add-on-charms-collection-2.jpg"
+    ]
+  },
+  "bone-shaped-squishy-poop-bag-holders": {
+    "name": "Bone-Shaped Squishy Poop Bag Holders",
+    "price": 59,
+    "compare_at": null,
+    "category": "Personalized Dog Walkies",
+    "images": [
+      "assets/products/bone-shaped-squishy-poop-bag-holders-1.jpg",
+      "assets/products/bone-shaped-squishy-poop-bag-holders-2.jpg"
+    ]
+  },
+  "classic-collars": {
+    "name": "Classic Collars",
+    "price": 105,
+    "compare_at": null,
+    "category": "Classic Dog Walkies",
+    "images": [
+      "assets/products/classic-collars-1.jpg",
+      "assets/products/classic-collars-2.jpg"
+    ]
+  },
+  "classic-dog-harness": {
+    "name": "Classic Dog Harness",
+    "price": 130,
+    "compare_at": null,
+    "category": "Classic Dog Walkies",
+    "images": [
+      "assets/products/classic-dog-harness-1.jpg",
+      "assets/products/classic-dog-harness-2.jpg"
+    ]
+  },
+  "classic-leashes": {
+    "name": "Classic Leashes",
+    "price": 79,
+    "compare_at": null,
+    "category": "Classic Dog Walkies",
+    "images": [
+      "assets/products/classic-leashes-1.jpg",
+      "assets/products/classic-leashes-2.jpg"
+    ]
+  },
+  "collar-leash-holder-set-trio-offer": {
+    "name": "Collar, Leash & Holder set - Trio Offer",
+    "price": 209,
+    "compare_at": 219,
+    "category": "Bundle Offers",
+    "images": [
+      "assets/products/collar-leash-holder-set-trio-offer-1.jpg",
+      "assets/products/collar-leash-holder-set-trio-offer-2.jpg"
+    ]
+  },
+  "festive-gift-box": {
+    "name": "Festive Gift Box",
+    "price": 7,
+    "compare_at": null,
+    "category": "Festive Gift Add-On",
+    "images": [
+      "assets/products/festive-gift-box-1.jpg"
+    ]
+  },
+  "harness-leash-holder-set-trio-offer": {
+    "name": "Harness, Leash & Holder set - Trio Offer",
+    "price": 239,
+    "compare_at": 254,
+    "category": "Bundle Offers",
+    "images": [
+      "assets/products/harness-leash-holder-set-trio-offer-1.jpg",
+      "assets/products/harness-leash-holder-set-trio-offer-2.jpg"
+    ]
+  },
+  "leash-holder-set-duo-offer": {
+    "name": "Leash & Holder Set- Duo Offer",
+    "price": 129,
+    "compare_at": 138,
+    "category": "Bundle Offers",
+    "images": [
+      "assets/products/leash-holder-set-duo-offer-1.jpg",
+      "assets/products/leash-holder-set-duo-offer-2.jpg"
+    ]
+  },
+  "pawstel-duo-bundle-charmed-collar-leash-set": {
+    "name": "Pawstel Duo Bundle - Charmed Collar & Leash set",
+    "price": 140,
+    "compare_at": null,
+    "category": "Bundle Offers",
+    "images": [
+      "assets/products/pawstel-duo-bundle-charmed-collar-leash-set-1.jpg",
+      "assets/products/pawstel-duo-bundle-charmed-collar-leash-set-2.jpg"
+    ]
+  },
+  "pawstel-duo-offer": {
+    "name": "Pawstel Duo Offer",
+    "price": 160,
+    "compare_at": 184,
+    "category": "Bundle Offers",
+    "images": [
+      "assets/products/pawstel-duo-offer-1.jpg"
+    ]
+  },
+  "pawstel-trio-offer": {
+    "name": "Pawstel Trio Offer",
+    "price": 290,
+    "compare_at": 314,
+    "category": "Bundle Offers",
+    "images": [
+      "assets/products/pawstel-trio-offer-1.jpg",
+      "assets/products/pawstel-trio-offer-2.jpg"
+    ]
+  },
+  "personalized-pet-name": {
+    "name": "Personalized Pet Name",
+    "price": 5,
+    "compare_at": null,
+    "category": "Personalized Dog Walkies",
+    "images": [
+      "assets/products/personalized-pet-name-1.jpg",
+      "assets/products/personalized-pet-name-2.jpg"
+    ]
+  },
+  "ultimate-pawstel-full-set-bundle-offer": {
+    "name": "Ultimate Pawstel Full Set - Bundle Offer",
+    "price": 335,
+    "compare_at": 349,
+    "category": "Bundle Offers",
+    "images": [
+      "assets/products/ultimate-pawstel-full-set-bundle-offer-1.jpg",
+      "assets/products/ultimate-pawstel-full-set-bundle-offer-2.jpg"
+    ]
+  }
+}
