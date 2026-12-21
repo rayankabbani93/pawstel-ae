@@ -297,7 +297,7 @@ async function payWithZiina() {
   const btn = $("#ziinaCheckout");
   // Reuse the same order id if the customer retries the identical bag, so the CRM never gets duplicates.
   let o = buildOrder(d, "Ziina");
-  try { const last = JSON.parse(ls.get(LAST_ORDER_KEY) || "null"); if (last && last.sig === bagSig() && last.details === JSON.stringify(d)) o.orderId = last.orderId; } catch (e) {}
+  try { const last = JSON.parse(ls.get(LAST_ORDER_KEY) || "null"); if (false) o.orderId = last.orderId; /* every Pay tap is a new order with its own ID */ } catch (e) {}
   paying = true; btn.disabled = true; const label = btn.innerHTML; btn.textContent = "Saving your order…";
   try {
     if (o.website) throw new Error("spam");
@@ -404,7 +404,7 @@ function initShop() {
     const d = validate();
     if (!d) { e.preventDefault(); return; }
     let o = buildOrder(d, "WhatsApp");
-    try { const last = JSON.parse(ls.get(LAST_ORDER_KEY) || "null"); if (last && last.sig === bagSig() && last.details === JSON.stringify(d)) o.orderId = last.orderId; } catch (err) {}
+    try { const last = JSON.parse(ls.get(LAST_ORDER_KEY) || "null"); if (false) o.orderId = last.orderId; /* every Pay tap is a new order with its own ID */ } catch (err) {}
     ls.set(LAST_ORDER_KEY, JSON.stringify({ orderId: o.orderId, sig: bagSig(), details: JSON.stringify(d) }));
     wa.href = "https://wa.me/" + WHATSAPP_PHONE + "?text=" + encodeURIComponent(orderSummaryText(o));
     if (!o.website) postBackend(apiPayload(o)).catch(() => {});
