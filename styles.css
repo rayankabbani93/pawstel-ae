@@ -141,13 +141,20 @@ s { color: var(--ink-soft); text-decoration-thickness: 2px; }
 /* ------------------------------------------------------------ shop, in stages */
 .shop-intro { padding: 76px 0 26px; }
 .shop-intro .sec-head { margin-bottom: 0; }
-.stage-nav { position: sticky; top: var(--bar-h); z-index: 40; background: var(--cream); border-block: 2.5px solid var(--ink); }
+.stage-nav { position: sticky; top: var(--bar-h); z-index: 40; background: var(--blue); border-block: 2.5px solid var(--ink); }
 .stage-nav-in { display: flex; justify-content: center; gap: 10px; width: min(1240px, 100%); height: var(--pills-h); margin-inline: auto; padding: 0 20px; align-items: center; overflow-x: auto; scrollbar-width: none; }
 .stage-nav-in::-webkit-scrollbar { display: none; }
-.stage-nav a { display: inline-flex; align-items: center; gap: 7px; flex: none; height: 40px; padding: 0 16px 0 12px; border: 2.5px solid var(--ink); border-radius: 999px; background: var(--white); font-family: var(--head); font-weight: 600; font-size: 16px; text-decoration: none; white-space: nowrap; transition: background-color .15s ease, box-shadow .15s ease, transform .12s ease; }
+.stage-nav a { display: inline-flex; align-items: center; gap: 7px; flex: none; height: 40px; padding: 0 16px 0 12px; border: 2.5px solid var(--ink); border-radius: 999px; background: var(--sky); color: var(--ink); font-family: var(--head); font-weight: 600; font-size: 16px; text-decoration: none; white-space: nowrap; transition: background-color .15s ease, box-shadow .15s ease, transform .12s ease; }
 .stage-nav a .doodle { width: 22px; height: 22px; }
-.stage-nav a:hover { background: var(--sky-pale); transform: translateY(-1px); }
-.stage-nav a[aria-current="true"] { background: var(--butter); box-shadow: 0 3px 0 var(--ink); }
+/* v16: each category pill in its own Pawstel pastel; the strip behind is cornflower blue */
+.stage-nav a[data-stage="collars"] { background: #A9DAF2; }
+.stage-nav a[data-stage="leashes"] { background: #F9D4F2; }
+.stage-nav a[data-stage="harnesses"] { background: #E3D9FB; }
+.stage-nav a[data-stage="accessories"] { background: #FBE8A6; }
+.stage-nav a[data-stage="bundles"] { background: #CFF0DC; }
+.stage-nav a:hover { transform: translateY(-2px); box-shadow: 0 3px 0 var(--ink); }
+.stage-nav a[aria-current="true"] { transform: translateY(-1px); box-shadow: 0 3px 0 var(--ink), 0 0 0 3px var(--cream); }
+.stage-nav a:focus-visible { outline: 3px solid var(--cream); outline-offset: 2px; }
 
 .stage { padding: 52px 0 46px; --stroke: var(--sky); scroll-margin-top: calc(var(--bar-h) + var(--pills-h)); }
 .stage[data-stroke="butter"] { --stroke: #F3D777; }
@@ -794,3 +801,35 @@ dialog::backdrop { background: rgba(59, 40, 34, .5); }
 .lb-stack { display: flex; flex-direction: column; align-items: center; gap: 26px; }
 .lb-fig { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; max-width: 100%; }
 .lb-fig figcaption { font-family: var(--head); font-weight: 700; font-size: clamp(1.05rem, 2.4vw, 1.35rem); color: var(--ink); background: var(--cream); border: 2px solid var(--ink); border-radius: 999px; padding: 4px 16px; }
+
+/* v17 (local, awaiting approval): About Us menu entry + modal */
+.menu-links button.menu-about { display: flex; align-items: center; gap: 10px; background: var(--lav-pale); }
+.menu-links button[data-about] .doodle { width: 24px; height: 24px; flex: none; }
+.about { width: min(620px, 100% - 28px); max-height: calc(100dvh - 28px); margin: auto; overflow: visible; }
+.about[open] { animation: popin .22s ease; }
+.about-card { position: relative; max-height: calc(100dvh - 28px); border: 2.5px solid var(--ink); border-radius: 30px; background: var(--cream); box-shadow: 6px 7px 0 var(--ink); overflow: hidden; }
+.about-close { position: absolute; top: 14px; right: 14px; z-index: 3; }
+.about-scroll { max-height: calc(100dvh - 28px); overflow: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 30px 30px 30px; }
+.about-kicker { display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px 5px 10px; border: 2.5px solid var(--ink); border-radius: 999px; background: var(--lav); font-family: var(--head); font-weight: 600; font-size: 15px; }
+.about-kicker .doodle { width: 20px; height: 20px; }
+.about-scroll h2 { margin: 16px 0 14px; padding-right: 48px; font-weight: 700; font-size: clamp(1.55rem, 4.6vw, 2.15rem); text-wrap: balance; }
+.about-scroll p { margin: 0 0 14px; font-size: 17px; line-height: 1.6; color: var(--ink); }
+.about-welcome { display: inline-block; margin: 4px 0 0 !important; padding: 8px 18px; border: 2.5px solid var(--ink); border-radius: 999px; background: var(--butter); font-family: var(--head); font-weight: 600; font-size: 19px !important; }
+@media (max-width: 520px) {
+  .about { width: calc(100% - 20px); max-height: calc(100dvh - 20px); }
+  .about-card, .about-scroll { max-height: calc(100dvh - 20px); }
+  .about-card { border-radius: 26px; box-shadow: 4px 5px 0 var(--ink); }
+  .about-close { top: 10px; right: 10px; width: 40px; height: 40px; }
+  .about-scroll { padding: 22px 18px 22px; }
+  .about-scroll h2 { margin: 14px 0 12px; padding-right: 36px; }
+  .about-scroll p { font-size: 16px; line-height: 1.55; margin-bottom: 12px; }
+}
+
+/* v17 (local, awaiting approval): 7-item menu order with matching doodle icons; Size Guide kept below a divider */
+.menu-links a, .menu-links button { display: flex; align-items: center; gap: 12px; }
+.menu-links a .doodle, .menu-links a .ic, .menu-links button .doodle, .menu-links button .ic { width: 26px; height: 26px; flex: none; }
+.menu-links a .ic, .menu-more button .ic { stroke-width: 2.2; }
+.menu-more { display: grid; gap: 8px; padding-top: 14px; border-top: 2px dashed rgba(59, 40, 34, .28); }
+.menu-more button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 18px; border: 2.5px solid var(--ink); border-radius: 18px; background: var(--white); font-family: var(--head); font-weight: 600; font-size: 17px; text-align: left; }
+.menu-more button .ic { width: 24px; height: 24px; flex: none; }
+.menu-more button:hover { background: var(--butter); }

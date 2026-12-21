@@ -227,7 +227,8 @@ function addToBag(raw, { open = true, quiet = false } = {}) {
 
 /* ------------------------------------------------------------------ dialogs (native modal dialogs: Esc closes, focus is trapped) */
 const bagDialog = $("#bagDialog"), popDialog = $("#popDialog"), lbDialog = $("#lbDialog"), menuDialog = $("#menuDialog");
-const DIALOGS = [bagDialog, popDialog, lbDialog, menuDialog];
+const aboutDialog = $("#aboutDialog");
+const DIALOGS = [bagDialog, popDialog, lbDialog, menuDialog, aboutDialog];
 const openers = new WeakMap();
 function openDialog(d, { stack = false } = {}) {
   if (!d || d.open) return;
@@ -1135,6 +1136,14 @@ document.addEventListener("click", e => {
   if (e.target.closest("[data-size-guide]")) {
     e.preventDefault();
     return openSizeGuide(e.target.closest("[data-size-guide]").getAttribute("data-size-guide"));
+  }
+  if (e.target.closest("[data-about]")) {
+    e.preventDefault();
+    const fromMenu = menuDialog.open && menuDialog.contains(e.target.closest("[data-about]"));
+    if (fromMenu) openers.set(menuDialog, openers.get(menuDialog) || menuDialog);   // after closing About Us, focus returns to the menu button
+    if (menuDialog.open) closeDialog(menuDialog);
+    if (aboutDialog && !aboutDialog.open) { openDialog(aboutDialog); aboutDialog.querySelector(".about-scroll").scrollTop = 0; }
+    return;
   }
   const b = e.target.closest("[data-lightbox]");
   if (b) openLightbox({ src: b.dataset.lightbox, alt: b.dataset.lightboxAlt, w: Number(b.dataset.lightboxW) || 1000, h: Number(b.dataset.lightboxH) || 1000, title: "Collar materials, up close" });

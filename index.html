@@ -80,6 +80,7 @@
       <a href="#studio">3D Studio</a>
       <button type="button" data-size-guide>Size Guide</button>
       <a href="#faq">FAQ</a>
+      <button type="button" data-about>About Us</button>
     </nav>
     <div class="bar-tools">
       <button class="bar-bag" type="button" data-open-bag aria-haspopup="dialog">
@@ -492,6 +493,7 @@
         <h3>Customer care</h3>
         <a href="#faq">FAQ</a>
         <button class="foot-link" type="button" data-size-guide>Size Guide</button>
+        <button class="foot-link" type="button" data-about>About Us</button>
         <a href="https://wa.me/message/GEXG6PBFNRE2K1" target="_blank" rel="noopener">Order help on WhatsApp</a>
         <p>Free shipping above 150 AED in UAE. Delivery in 3 to 5 business days.</p>
       </div>
@@ -527,14 +529,17 @@
       <button class="icon-btn" type="button" data-close aria-label="Close menu"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
     </div>
     <nav class="menu-links" aria-label="Mobile">
-      <a href="#shop" data-close>Shop</a>
-      <a href="#bundles" data-close>Bundles</a>
-      <a href="#quality" data-close>Quality</a>
-      <a href="#studio" data-close>3D Studio</a>
-      <button type="button" data-size-guide>Size Guide</button>
-      <a href="#cats" data-close>For Cats</a>
-      <a href="#faq" data-close>FAQ</a>
+      <button type="button" data-about class="menu-about"><svg class="doodle" aria-hidden="true"><use href="#d-paw"/></svg>About Us</button>
+      <a href="#studio" data-close><svg class="ic" aria-hidden="true"><use href="#i-cube"/></svg>3D Studio</a>
+      <a href="#collars" data-close><svg class="doodle" aria-hidden="true"><use href="#d-collar"/></svg>Collars</a>
+      <a href="#leashes" data-close><svg class="doodle" aria-hidden="true"><use href="#d-leash"/></svg>Leashes</a>
+      <a href="#harnesses" data-close><svg class="doodle" aria-hidden="true"><use href="#d-harness"/></svg>Harnesses</a>
+      <a href="#bundles" data-close><svg class="doodle" aria-hidden="true"><use href="#d-gift"/></svg>Bundle Offers</a>
+      <a href="#faq" data-close><svg class="doodle" aria-hidden="true"><use href="#d-bone"/></svg>Q&amp;A</a>
     </nav>
+    <div class="menu-more">
+      <button type="button" data-size-guide><svg class="ic" aria-hidden="true"><use href="#i-ruler"/></svg>Size Guide</button>
+    </div>
     <a class="btn btn-butter btn-block" href="https://wa.me/message/GEXG6PBFNRE2K1" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg>Chat on WhatsApp</a>
   </div>
 </dialog>
@@ -619,6 +624,20 @@
   <p class="lb-tip" id="lbTip" hidden><svg class="ic" aria-hidden="true"><use href="#i-ruler"/></svg><span>Measure their neck with a soft tape and keep two fingers between the tape and the neck. In between two sizes? Take the larger one.</span></p>
   <div class="lb-tabs" id="lbTabs" role="tablist" aria-label="Size guides" hidden></div>
   <div class="lb-scroll" id="lbScroll" tabindex="0" aria-label="Scroll or drag to move around the image"><img id="lbImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="864" height="1231"><div class="lb-stack" id="lbStack" hidden></div></div>
+</dialog>
+
+<dialog class="about" id="aboutDialog" aria-labelledby="aboutTitle">
+  <div class="about-card">
+    <button class="icon-btn about-close" type="button" data-close aria-label="Close About Us"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <div class="about-scroll">
+      <span class="about-kicker"><svg class="doodle" aria-hidden="true"><use href="#d-paw"/></svg>About Us</span>
+      <h2 id="aboutTitle">Born in the UAE, Personalized &amp; made for every adventure!</h2>
+      <p>Pawstel was born with the UAE lifestyle in mind. From sunny, hot days to rainy weather, sand and humidity, we wanted to create dog accessories that can keep up with every adventure.</p>
+      <p>That’s why we focus on waterproof, durable and all-weather-friendly materials that are easy to clean, comfortable to wear and made to last.</p>
+      <p>Boring is simply not our style! We believe everyday essentials deserve a little colour and personality. That’s why our collections feature soft pastel shades, playful designs and personalized details that make your pup stand out from the crowd.</p>
+      <p class="about-welcome">Welcome to Pawstel. 💜</p>
+    </div>
+  </div>
 </dialog>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
