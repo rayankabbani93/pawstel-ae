@@ -407,7 +407,7 @@ body{font-size:16px}
 
 <main class="app">
   <header class="hero">
-    <a class="wordmark" href="https://pawstel.sitesplaced.site/" target="_blank" rel="noopener" aria-label="Pawstel">
+    <a class="wordmark" href="https://pawstel.ae/" target="_blank" rel="noopener" aria-label="Pawstel">
       <img id="logoImg" alt="Pawstel" width="157" height="52">
     </a>
     <script>/* official Pawstel logo (white fill, periwinkle #6C82CD outline), embedded so it never depends on another file */
@@ -529,7 +529,7 @@ window.PAWSTEL_LOGO="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAjAAAAC6CAMAA
   <footer>
     <div class="links">
       <a href="https://www.instagram.com/pawstel.ae/" target="_blank" rel="noopener"><svg class="i"><use href="#i-insta"/></svg>@pawstel.ae</a>
-      <a href="https://pawstel.sitesplaced.site/" target="_blank" rel="noopener"><svg class="i"><use href="#i-globe"/></svg>Website</a>
+      <a href="https://pawstel.ae/" target="_blank" rel="noopener"><svg class="i"><use href="#i-globe"/></svg>Website</a>
     </div>
     <p>Colorful, waterproof, personalised dog gear · UAE</p>
   </footer>
@@ -582,8 +582,8 @@ window.PAWSTEL_LOGO="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAjAAAAC6CAMAA
 const WHATSAPP_PHONE = "971543444881";
 const WHATSAPP_URL = "https://wa.me/message/GEXG6PBFNRE2K1";
 const waOrderUrl = text => "https://wa.me/" + WHATSAPP_PHONE + "?text=" + encodeURIComponent(text);
-const LIVE_PAGE_URL = "https://rayankabbani93.github.io/pawstel-design/";
-const WEBSITE_URL  = "https://pawstel.sitesplaced.site/";
+const LIVE_PAGE_URL = "https://pawstel.ae/designer.html";
+const WEBSITE_URL  = "https://pawstel.ae/";
 /* Ziina: INACTIVE until Yasmina sends her real link (e.g. her own pay.ziina.com/... link from the Ziina app).
    Leave empty = no Pay button. Never put a guessed or placeholder link here. */
 const ZIINA_URL = "";
@@ -1440,7 +1440,7 @@ function buildShareCard() {
   ctx.fillStyle = "#F0D58C"; rr(ctx, W / 2 - dw / 2, 1212, dw, 62, 31); ctx.fill();
   ctx.fillStyle = "#2C1B4A"; ctx.fillText(d, W / 2, 1245);
   ctx.font = "800 28px Nunito, sans-serif"; ctx.fillStyle = "#6A5A8C";
-  ctx.fillText("@pawstel.ae  ·  pawstel.sitesplaced.site", W / 2, 1312);
+  ctx.fillText("@pawstel.ae", W / 2, 1312);
   return c;
 }
 function dataUrlToFile(dataUrl, filename) {     // synchronous, so the tap gesture is still live for navigator.share
@@ -1584,7 +1584,7 @@ function buildOrderCard(meta) {
 
   // footer
   ctx.textAlign = "center"; ctx.font = "800 26px Nunito, sans-serif"; ctx.fillStyle = SOFT;
-  ctx.fillText("@pawstel.ae  ·  pawstel.sitesplaced.site", W / 2, H - 40);
+  ctx.fillText("@pawstel.ae", W / 2, H - 40);
   return c;
 }
 $("shareBtn").addEventListener("click", () => {
