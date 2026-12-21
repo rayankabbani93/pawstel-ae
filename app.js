@@ -1,4 +1,4 @@
-/* Pawstel flagship storefront (pawstel.ae) v2. Static, zero build step. */
+/* Pawstel flagship storefront (pawstel.ae) v4. Static, zero build step. Prices and bundles come from pricing.js. */
 (() => {
 "use strict";
 
@@ -6,9 +6,10 @@
 const WHATSAPP_PHONE = "971543444881";
 const WHATSAPP_FALLBACK = "https://wa.me/message/GEXG6PBFNRE2K1";
 const ZIINA_URL = "";            // Paste the Ziina payment link here to show a "Pay Now with Ziina" button in the bag.
-const LETTER_PRICE = 5;          // AED per letter charm, never discounted
+const PR = window.PawstelPricing;
+const LETTER_PRICE = PR.LETTER;  // AED per letter charm, never discounted
 const MAX_LETTERS = 10;          // same cap as the 3D studio
-const STORE_KEY = "pawstel.bag.v1";
+const STORE_KEY = "pawstel.bag.v4", OLD_STORE_KEY = "pawstel.bag.v1";
 const PREFS_KEY = "pawstel.delivery.v1";
 
 /* ------------------------------------------------------------------ helpers */
@@ -21,204 +22,244 @@ const icon = id => `<svg class="ic" aria-hidden="true"><use href="#i-${id}"/></s
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const cleanName = s => String(s || "").toUpperCase().replace(/[^A-Z]/g, "").slice(0, MAX_LETTERS);
 const clip = (s, n) => String(s == null ? "" : s).replace(/[—–]/g, "-").replace(/\s+/g, " ").trim().slice(0, n);
+const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
 
-/* ------------------------------------------------------------------ colours */
+/* ------------------------------------------------------------------ colours (matched to the real straps and letter charms) */
 const HEX = {
-  "Lilac Dream": "#B39CCB", "Sunshine Yellow": "#EEC632", "Cornflower Blue": "#8A93D2",
-  "Pastel Green": "#BCE3CF", "Light Blue": "#B5D9F3", "Baby Blue": "#B5D9F3",
-  "Lilac": "#B39CCB", "Butter Yellow": "#F6E299", "Blush Pink": "#E5A7B6"
+  "Lilac Dream": "#C5B0EC", "Sunshine Yellow": "#F7D84A", "Cornflower Blue": "#7C9BEA",
+  "Pastel Green": "#BCE3CF", "Light Blue": "#B5D9F3", "Baby Blue": "#A9D4F5",
+  "Sky Blue": "#A9D4F5", "Lilac": "#D2C2F5", "Mint": "#BCE3CF", "Yellow": "#F7D84A", "Blue": "#7C9BEA",
+  "Butter Yellow": "#FBE38E", "Blush Pink": "#F7B8CC"
 };
 const LETTER_COLOURS = ["Rainbow mix", "Lilac", "Baby Blue", "Butter Yellow", "Blush Pink"];
-const RAINBOW = ["#E5A7B6", "#F6E299", "#B5D9F3", "#B39CCB"];
+const RAINBOW = ["Lilac", "Baby Blue", "Butter Yellow", "Blush Pink"];          // alternating, like the real KIVA collar
+const letterHex = (c, i) => HEX[c === "Rainbow mix" ? RAINBOW[i % RAINBOW.length] : c] || HEX.Lilac;
 const swatchStyle = c => c === "Rainbow mix"
-  ? "background:conic-gradient(#E5A7B6 0 25%,#F6E299 0 50%,#B5D9F3 0 75%,#B39CCB 0)"
-  : `background:${HEX[c] || "#ddd"}`;
+  ? `background:conic-gradient(${HEX.Lilac} 0 25%,${HEX["Baby Blue"]} 0 50%,${HEX["Butter Yellow"]} 0 75%,${HEX["Blush Pink"]} 0)`
+  : `background:${HEX[c] || "#E3D9FB"}`;
+function shade(hex, amt) {         // amt < 0 mixes toward espresso, amt > 0 toward white
+  const n = parseInt(hex.slice(1), 16), rgb = [n >> 16 & 255, n >> 8 & 255, n & 255];
+  const to = amt < 0 ? [59, 40, 34] : [255, 255, 255], k = Math.abs(amt);
+  return "#" + rgb.map((v, i) => Math.round(v + (to[i] - v) * k).toString(16).padStart(2, "0")).join("");
+}
 
-/* ------------------------------------------------------------------ catalog */
+/* Verified colour photos: tapping a swatch on a single product shows the matching photo. */
+const COLOUR_PHOTOS = {
+  collar:  { "Lilac Dream": "assets/colors/collar-lilac.jpg",  "Sunshine Yellow": "assets/colors/collar-yellow.jpg",  "Cornflower Blue": "assets/colors/collar-blue.jpg" },
+  harness: { "Lilac Dream": "assets/colors/harness-lilac.jpg", "Sunshine Yellow": "assets/colors/harness-yellow.jpg", "Cornflower Blue": "assets/colors/harness-blue.jpg" },
+  leash:   { "Lilac Dream": "assets/colors/leash-lilac.jpg",   "Sunshine Yellow": "assets/colors/leash-yellow.jpg",   "Cornflower Blue": "assets/colors/leash-blue.jpg" }
+};
+/* these colour photos are the same picture as a product's second photo, so the hover falls back to the first one */
+const TWINS = { "assets/colors/collar-lilac.jpg": "assets/products/classic-collars-2.jpg", "assets/colors/leash-yellow.jpg": "assets/products/classic-leashes-2.jpg" };
+const DIMS = {
+  "assets/colors/collar-lilac.jpg": [896, 1195], "assets/colors/collar-yellow.jpg": [896, 1195], "assets/colors/collar-blue.jpg": [896, 1195],
+  "assets/colors/harness-lilac.jpg": [1080, 1080], "assets/colors/harness-yellow.jpg": [1080, 1080], "assets/colors/harness-blue.jpg": [1080, 1080],
+  "assets/colors/leash-lilac.jpg": [928, 1152], "assets/colors/leash-yellow.jpg": [928, 1152], "assets/colors/leash-blue.jpg": [928, 1152]
+};
+
+/* ------------------------------------------------------------------ catalogue */
 const S5 = ["XS", "S", "M", "L", "XL"], S4 = ["XS", "S", "M", "L"], S3 = ["XS", "S/M", "L/XL"];
 const CLASSIC = { "Lilac Dream": S4, "Sunshine Yellow": S4, "Cornflower Blue": S5 };   // XL is made in Cornflower Blue
 const ALL5 = { "Lilac Dream": S5, "Sunshine Yellow": S5, "Cornflower Blue": S5 };
-
-const CATEGORIES = [
-  { id: "all", label: "All" },
-  { id: "collars", label: "Collars & Sets" },
-  { id: "harness", label: "Harnesses & Leashes" },
-  { id: "holders", label: "Poop Bag Holders" },
-  { id: "bundles", label: "Bundles & Save" },
-  { id: "charms", label: "Charms & Gifts" }
-];
+const P = "assets/products/";
+const img2 = (slug, d1, d2) => { DIMS[P + slug + "-1.jpg"] = d1; DIMS[P + slug + "-2.jpg"] = d2; return [P + slug + "-1.jpg", P + slug + "-2.jpg"]; };
+const WAS = PR.WAS_BY_PRODUCT;
 
 const PRODUCTS = [
-  { id: "classic-collars", name: "Classic Collars", price: 105, cats: ["collars"],
-    images: ["assets/products/classic-collars-1.jpg", "assets/products/classic-collars-2.jpg"],
-    alt: "Three Pawstel collars in yellow, lilac and blue covered in water droplets",
-    blurb: "Waterproof silicone-coated collar with a strong nylon core. Add their name in letter charms.",
+  { id: "classic-collars", name: "Classic Collars", full: "Classic Collar", price: PR.SINGLES.collar, kind: "collar", tag: "Bestseller", stage: "collars",
+    images: img2("classic-collars", [896, 1195], [896, 1195]),
+    alt: "Three Pawstel collars in yellow, lilac and blue covered in water droplets", alt2: "A lilac Pawstel collar with a colour-matched buckle",
+    blurb: "Waterproof coated collar with a strong nylon core. Add their name in letter charms.",
     variants: CLASSIC, letters: true, catNote: true },
-  { id: "pawstel-duo-offer", name: "Pawstel Duo Offer", price: 160, was: 184, cats: ["collars", "bundles"],
-    images: ["assets/products/pawstel-duo-offer-1.jpg"],
-    alt: "A dog on a beach rock wearing a name collar and matching lilac leash",
-    blurb: "Collar and matching leash together.", includes: ["Classic collar", "Classic leash"],
-    variants: CLASSIC, letters: true, catNote: true },
-  { id: "classic-leashes", name: "Classic Leashes", price: 79, cats: ["harness"],
-    images: ["assets/products/classic-leashes-1.jpg", "assets/products/classic-leashes-2.jpg"],
-    alt: "Three Pawstel leashes hanging in yellow, lilac and blue",
-    blurb: "Waterproof silicone-coated leash that rinses clean after the beach or pool.",
-    variants: ALL5, letters: true, catNote: true },
-  { id: "classic-dog-harness", name: "Classic Dog Harness", price: 130, cats: ["harness"],
-    images: ["assets/products/classic-dog-harness-1.jpg", "assets/products/classic-dog-harness-2.jpg"],
-    alt: "A white dog wearing a lilac Pawstel harness",
-    blurb: "Waterproof silicone-coated harness with a strong nylon core.",
-    variants: CLASSIC, catNote: true },
-  { id: "pawstel-trio-offer", name: "Pawstel Trio Offer", price: 290, was: 314, cats: ["collars", "harness", "bundles"],
-    images: ["assets/products/pawstel-trio-offer-1.jpg", "assets/products/pawstel-trio-offer-2.jpg"],
-    alt: "A dog on a striped cushion wearing a yellow collar, harness and leash",
-    blurb: "The full walk set in one colour.", includes: ["Classic collar", "Classic harness", "Classic leash"],
-    variants: CLASSIC, letters: true, catNote: true },
-  { id: "pawstel-harness-duo", name: "Pawstel Harness Duo (Harness + Leash)", price: 195, cats: ["harness", "bundles"],
-    images: ["assets/products/classic-dog-harness-1.jpg", "assets/products/classic-leashes-1.jpg"],
-    alt: "A white dog wearing a lilac Pawstel harness",
-    blurb: "Harness and matching leash together.", includes: ["Classic harness", "Classic leash"],
+  { id: "classic-leashes", name: "Classic Leashes", full: "Classic Leash", price: PR.SINGLES.leash, kind: "leash", tag: "Bestseller", stage: "leashes",
+    images: img2("classic-leashes", [896, 1195], [928, 1152]),
+    alt: "Three Pawstel leashes hanging in yellow, lilac and blue", alt2: "A yellow Pawstel leash coiled with its metal snap hook",
+    blurb: "Waterproof coated leash that rinses clean after the beach or pool.",
+    variants: ALL5, letters: true },
+  { id: "classic-dog-harness", name: "Classic Dog Harness", full: "Classic Dog Harness", price: PR.SINGLES.harness, kind: "harness", tag: "Bestseller", stage: "harnesses",
+    images: img2("classic-dog-harness", [1200, 1200], [1200, 1200]),
+    alt: "A white dog wearing a lilac Pawstel harness", alt2: "A cocker spaniel wearing a yellow Pawstel harness",
+    blurb: "Waterproof coated harness with a strong nylon core.",
     variants: CLASSIC, letters: true },
-  { id: "ultimate-pawstel-full-set-bundle-offer", name: "Ultimate Pawstel Full Set - Bundle Offer", price: 335, was: 349, cats: ["collars", "harness", "holders", "bundles"],
-    images: ["assets/products/ultimate-pawstel-full-set-bundle-offer-1.jpg", "assets/products/ultimate-pawstel-full-set-bundle-offer-2.jpg"],
-    alt: "A blue collar, harness, leash and bone-shaped poop bag holder laid flat",
-    blurb: "Everything for the walk, matched.", includes: ["Classic collar", "Classic harness", "Classic leash", "Poop bag holder", "2 free charms"],
-    variants: { "Lilac Dream": S4, "Sunshine Yellow": S4, "Cornflower Blue": S5, "Baby Blue": S4 }, letters: true, freeCharms: true, catNote: true },
-  { id: "collar-leash-holder-set-trio-offer", name: "Collar, Leash & Holder set - Trio Offer", price: 209, was: 219, cats: ["collars", "holders", "bundles"],
-    images: ["assets/products/collar-leash-holder-set-trio-offer-1.jpg", "assets/products/collar-leash-holder-set-trio-offer-2.jpg"],
-    alt: "A lilac collar and leash with a pink bone-shaped poop bag holder laid flat",
-    blurb: "Collar, leash and a squishy poop bag holder.", includes: ["Classic collar", "Classic leash", "Poop bag holder", "2 free charms"],
-    variants: CLASSIC, letters: true, freeCharms: true, catNote: true },
-  { id: "harness-leash-holder-set-trio-offer", name: "Harness, Leash & Holder set - Trio Offer", price: 239, was: 254, cats: ["harness", "holders", "bundles"],
-    images: ["assets/products/harness-leash-holder-set-trio-offer-1.jpg", "assets/products/harness-leash-holder-set-trio-offer-2.jpg"],
-    alt: "A yellow harness and leash with a green bone-shaped poop bag holder laid flat",
-    blurb: "Harness, leash and a squishy poop bag holder.", includes: ["Classic harness", "Classic leash", "Poop bag holder", "2 free charms"],
-    variants: CLASSIC, letters: true, freeCharms: true },
-  { id: "leash-holder-set-duo-offer", name: "Leash & Holder Set- Duo Offer", price: 129, was: 138, cats: ["harness", "holders", "bundles"],
-    images: ["assets/products/leash-holder-set-duo-offer-1.jpg", "assets/products/leash-holder-set-duo-offer-2.jpg"],
-    alt: "A blue leash with a blue bone-shaped poop bag holder laid flat",
-    blurb: "Leash and a squishy poop bag holder.", includes: ["Classic leash", "Poop bag holder", "2 free charms"],
-    variants: { "Lilac Dream": S3, "Sunshine Yellow": S3, "Cornflower Blue": S3 }, letters: true, freeCharms: true },
-  { id: "bone-shaped-squishy-poop-bag-holders", name: "Bone-Shaped Squishy Poop Bag Holders", price: 59, cats: ["holders"],
-    images: ["assets/products/bone-shaped-squishy-poop-bag-holders-1.jpg", "assets/products/bone-shaped-squishy-poop-bag-holders-2.jpg"],
-    alt: "Bone-shaped silicone poop bag holders in blue, lilac and green decorated with cartoon charms",
-    blurb: "Bone-shaped squishy silicone poop bag holder. Includes 2 free charms.", includes: ["Poop bag holder", "2 free charms"],
-    colours: ["Pastel Green", "Light Blue", "Lilac Dream"], freeCharms: true },
-  { id: "pawstel-duo-bundle-charmed-collar-leash-set", name: "Pawstel Duo Bundle - Charmed Collar & Leash set", price: 140, cats: ["collars", "bundles"],
-    images: ["assets/products/pawstel-duo-bundle-charmed-collar-leash-set-1.jpg", "assets/products/pawstel-duo-bundle-charmed-collar-leash-set-2.jpg"],
-    alt: "A dog wearing a blue collar and leash decorated with cartoon charms",
-    blurb: "Collar and leash dressed with cartoon charms. Made in size M, Cornflower Blue.", includes: ["Charmed collar", "Charmed leash"],
-    variants: { "Cornflower Blue": ["M"] } },
-  { id: "personalized-pet-name", name: "Personalized Pet Name", price: 5, unit: "per letter", cats: ["charms"],
-    images: ["assets/products/personalized-pet-name-1.jpg", "assets/products/personalized-pet-name-2.jpg"],
-    alt: "A hand holding two Pawstel collars with names in letter charms by the sea",
+
+  { id: "bone-shaped-squishy-poop-bag-holders", name: "Squishy Poop Bag Holder", full: "Bone-Shaped Squishy Poop Bag Holder", price: PR.SINGLES.holder, kind: "holder", tag: "2 free charms", stage: "accessories",
+    images: img2("bone-shaped-squishy-poop-bag-holders", [1024, 1024], [1152, 864]),
+    alt: "Bone-shaped silicone poop bag holders in blue, lilac and green decorated with cartoon charms", alt2: "A green bone-shaped poop bag holder with a mushroom and a daisy charm",
+    blurb: "Bone-shaped squishy silicone poop bag holder that clips to the leash. Includes 2 free charms.", includes: ["Poop bag holder", "2 free charms"],
+    colours: ["Pastel Green", "Light Blue", "Lilac Dream"] },
+  { id: "personalized-pet-name", name: "Personalised Pet Name", full: "Personalised Pet Name", price: LETTER_PRICE, unit: "per letter", tag: "Personalised", stage: "accessories",
+    images: img2("personalized-pet-name", [900, 1200], [1162, 912]),
+    alt: "A hand holding two Pawstel collars with names in letter charms by the sea", alt2: "Three collars spelling TEDY, MAX and MOCHI in letter charms",
     blurb: "Letter charms that spell their name. AED 5 per letter, never discounted.",
     nameOnly: true, sizes: S3, sizeLabel: "Letter size (match your gear)" },
-  { id: "add-on-charms-collection", name: "Add-on Charms Collection", price: 3, unit: "each", cats: ["charms"],
-    images: ["assets/products/add-on-charms-collection-1.jpg", "assets/products/add-on-charms-collection-2.jpg"],
-    alt: "A smiling white cloud cartoon charm",
+  { id: "add-on-charms-collection", name: "Add-on Charms", full: "Add-on Charms Collection", price: 3, unit: "each", tag: "Add-on", stage: "accessories",
+    images: img2("add-on-charms-collection", [1024, 1024], [1024, 1024]),
+    alt: "A smiling white cloud cartoon charm", alt2: "A pink strawberry donut cartoon charm",
     blurb: "Cartoon and shape charms to add to your Pawstel gear.",
     styles: ["Checkered Heart", "Bone", "Rainbow Love", "Kawaii Cloud", "Strawberry Donut"] },
-  { id: "festive-gift-box", name: "Festive Gift Box", price: 7, cats: ["charms"],
-    images: ["assets/products/festive-gift-box-1.jpg"],
-    alt: "A dog sniffing a festive gift box with a Pawstel collar inside",
+  { id: "festive-gift-box", name: "Festive Gift Box", full: "Festive Gift Box", price: 7, tag: "Gift", stage: "accessories",
+    images: img2("festive-gift-box", [1032, 1200], [1024, 1024]),
+    alt: "A dog sniffing a festive gift box with a Pawstel collar inside", alt2: "A pink gift box holding a lilac collar and leash with two cartoon charms",
     blurb: "Add a festive gift box to your order, with an optional message on the card.",
-    giftNote: true }
+    giftNote: true },
+
+  { id: "pawstel-duo-offer", name: "Pawstel Duo Offer", full: "Pawstel Duo Offer", price: 160, was: WAS["pawstel-duo-offer"], stage: "bundles",
+    images: img2("pawstel-duo-offer", [896, 1195], [3024, 4032]),
+    alt: "A dog on a beach rock wearing a name collar and matching lilac leash", alt2: "A fluffy dog sitting on grass wearing a blue Pawstel collar and leash",
+    blurb: "Collar and matching leash together.", includes: ["Classic collar", "Classic leash"],
+    variants: CLASSIC, letters: true, catNote: true },
+  { id: "pawstel-duo-bundle-charmed-collar-leash-set", name: "Charmed Duo", full: "Pawstel Duo Bundle - Charmed Collar & Leash Set", price: 140, tag: "Charmed", stage: "bundles",
+    images: img2("pawstel-duo-bundle-charmed-collar-leash-set", [901, 1200], [898, 1200]),
+    alt: "A dog wearing a blue collar and leash decorated with cartoon charms", alt2: "A dalmatian being cuddled, wearing a collar dressed with cartoon charms",
+    blurb: "Collar and leash dressed with cartoon charms. Made in size M, Cornflower Blue.", includes: ["Charmed collar", "Charmed leash"],
+    variants: { "Cornflower Blue": ["M"] }, letters: true },
+  { id: "pawstel-harness-duo", name: "Pawstel Harness Duo", full: "Pawstel Harness Duo (Harness + Leash)", price: 195, was: WAS["pawstel-harness-duo"], stage: "bundles",
+    images: img2("pawstel-harness-duo", [1024, 1024], [1047, 1400]),
+    alt: "A blue Pawstel harness and matching leash laid flat", alt2: "A white Maltese wearing a blue harness with a matching leash",
+    blurb: "Harness and matching leash together.", includes: ["Classic harness", "Classic leash"],
+    variants: CLASSIC, letters: true },
+  { id: "leash-holder-set-duo-offer", name: "Leash & Holder Duo", full: "Leash & Holder Set - Duo Offer", price: 129, was: WAS["leash-holder-set-duo-offer"], stage: "bundles",
+    images: img2("leash-holder-set-duo-offer", [1024, 1024], [1024, 1024]),
+    alt: "A blue leash with a blue bone-shaped poop bag holder laid flat", alt2: "A lilac leash with a pink bone-shaped poop bag holder laid flat",
+    blurb: "Leash and a squishy poop bag holder.", includes: ["Classic leash", "Poop bag holder", "2 free charms"],
+    variants: { "Lilac Dream": S3, "Sunshine Yellow": S3, "Cornflower Blue": S3 }, letters: true },
+  { id: "collar-leash-holder-set-trio-offer", name: "Collar, Leash & Holder Trio", full: "Collar, Leash & Holder Set - Trio Offer", price: 209, was: WAS["collar-leash-holder-set-trio-offer"], stage: "bundles",
+    images: img2("collar-leash-holder-set-trio-offer", [1024, 1024], [1024, 1024]),
+    alt: "A lilac collar and leash with a pink bone-shaped poop bag holder laid flat", alt2: "A yellow collar and leash with a green bone-shaped poop bag holder laid flat",
+    blurb: "Collar, leash and a squishy poop bag holder.", includes: ["Classic collar", "Classic leash", "Poop bag holder", "2 free charms"],
+    variants: CLASSIC, letters: true, catNote: true },
+  { id: "harness-leash-holder-set-trio-offer", name: "Harness, Leash & Holder Trio", full: "Harness, Leash & Holder Set - Trio Offer", price: 239, was: WAS["harness-leash-holder-set-trio-offer"], stage: "bundles",
+    images: img2("harness-leash-holder-set-trio-offer", [1024, 1024], [1024, 1024]),
+    alt: "A yellow harness and leash with a green bone-shaped poop bag holder laid flat", alt2: "A blue harness and leash with a blue bone-shaped poop bag holder laid flat",
+    blurb: "Harness, leash and a squishy poop bag holder.", includes: ["Classic harness", "Classic leash", "Poop bag holder", "2 free charms"],
+    variants: CLASSIC, letters: true },
+  { id: "pawstel-trio-offer", name: "Pawstel Trio Offer", full: "Pawstel Trio Offer", price: 290, was: WAS["pawstel-trio-offer"], stage: "bundles",
+    images: img2("pawstel-trio-offer", [900, 1200], [1043, 1200]),
+    alt: "A dog on a striped cushion wearing a yellow collar, harness and leash", alt2: "A small dog on a blue court wearing a blue harness, leash and name collar",
+    blurb: "The full walk set in one colour.", includes: ["Classic collar", "Classic harness", "Classic leash"],
+    variants: CLASSIC, letters: true, catNote: true },
+  { id: "ultimate-pawstel-full-set-bundle-offer", name: "Ultimate Full Set", full: "Ultimate Pawstel Full Set - Bundle Offer", price: 335, was: WAS["ultimate-pawstel-full-set-bundle-offer"], stage: "bundles",
+    images: img2("ultimate-pawstel-full-set-bundle-offer", [1024, 1024], [1024, 1024]),
+    alt: "A blue collar, harness, leash and bone-shaped poop bag holder laid flat", alt2: "A lilac collar, harness, leash and pink bone-shaped poop bag holder laid flat",
+    blurb: "Everything for the walk, matched.", includes: ["Classic collar", "Classic harness", "Classic leash", "Poop bag holder", "2 free charms"],
+    variants: { "Lilac Dream": S4, "Sunshine Yellow": S4, "Cornflower Blue": S5, "Baby Blue": S4 }, letters: true, catNote: true }
 ];
 const BY_ID = Object.fromEntries(PRODUCTS.map(p => [p.id, p]));
+const BY_KIND = Object.fromEntries(PRODUCTS.filter(p => p.kind).map(p => [p.kind, p]));
+const STAGES = ["collars", "leashes", "harnesses", "accessories", "bundles"];
+const TAG_FILL = { "Bestseller": "c-butter", "Personalised": "c-lav", "Charmed": "c-blush", "2 free charms": "c-blush", "Add-on": "c-sky", "Gift": "c-blush" };
+
 const coloursOf = p => p.variants ? Object.keys(p.variants) : (p.colours || []);
 const sizesOf = p => p.variants ? [...new Set(Object.values(p.variants).flat())].sort((a, b) => S5.concat(S3).indexOf(a) - S5.concat(S3).indexOf(b)) : (p.sizes || []);
 const sizeOk = (p, colour, size) => !p.variants || (p.variants[colour] || []).includes(size);
 const saving = p => p.was ? p.was - p.price : 0;
-const needsOptions = p => !!(p.variants || p.sizes || p.nameOnly);
+const needsOptions = p => !!(p.variants || p.sizes || p.nameOnly || p.styles || p.giftNote);
+const colourPhoto = (p, colour) => (p.kind && COLOUR_PHOTOS[p.kind] && COLOUR_PHOTOS[p.kind][colour]) || "";
+const primaryFor = (p, colour) => colourPhoto(p, colour) || p.images[0];
+const hoverFor = (p, colour) => { const a = primaryFor(p, colour); return TWINS[a] === p.images[1] ? p.images[0] : p.images[1]; };
+const dim = src => DIMS[src] || [1000, 1000];
 
-/* ------------------------------------------------------------------ sizing (neck circumference, cm; exact ranges from the breed sizing chart) */
-const SIZE_INFO = {
-  XS: { min: 22, max: 27, group: "small cats and toy breeds", breeds: ["Cat", "Havanese", "Yorkshire Terrier", "Toy Poodle", "Pomeranian", "Maltese", "Chihuahua", "Miniature Dachshund"] },
-  S:  { min: 26, max: 32, group: "medium-small breeds", breeds: ["Pug", "Cavalier King Charles Spaniel", "Yorkshire Terrier", "Miniature Pinscher", "Miniature Schnauzer", "Border Terrier", "Shih Tzu"] },
-  M:  { min: 31, max: 40, group: "medium breeds", breeds: ["Welsh Corgi", "Cocker Spaniel", "Bichon Frise", "French Bulldog", "Boston Terrier", "Standard Dachshund", "Beagle"] },
-  L:  { min: 39, max: 55, group: "large breeds", breeds: ["Afghan Hound", "Golden Retriever", "Basset Hound", "Beagle (large type)", "Irish Terrier", "Greyhound", "Schnauzer", "Weimaraner"] },
-  XL: { min: 46, max: 66, group: "extra-large breeds", breeds: ["German Shepherd", "Doberman Pinscher", "Alaskan Malamute", "Rhodesian Ridgeback", "Great Dane", "Chow Chow", "Rottweiler", "English Bulldog"] }
-};
-const SIZE_SPAN = { "S/M": ["S", "M"], "L/XL": ["L", "XL"] };     // grouped sizes on some bundles show the combined range
-function rangeOf(size) {
-  const g = SIZE_SPAN[size];
-  if (g) return [SIZE_INFO[g[0]].min, SIZE_INFO[g[1]].max];
-  return SIZE_INFO[size] ? [SIZE_INFO[size].min, SIZE_INFO[size].max] : null;
-}
-const rangeText = (size, sep = "-") => { const r = rangeOf(size); return r ? r[0] + sep + r[1] : ""; };
+/* neck circumference in cm, from the Pawstel breed sizing chart */
+const SIZE_INFO = { XS: [22, 27], S: [26, 32], M: [31, 40], L: [39, 55], XL: [46, 66], "S/M": [26, 40], "L/XL": [39, 66] };
+const rangeText = (size, sep = "-") => SIZE_INFO[size] ? SIZE_INFO[size][0] + sep + SIZE_INFO[size][1] : "";
+const GROUPED = { S: "S/M", M: "S/M", L: "L/XL", XL: "L/XL" };
+const SIZE_CHART = { src: "assets/brand/size-guide-chart.jpg", w: 864, h: 1231, alt: "Pawstel breed sizing chart. XS 22 to 27 cm, S 26 to 32 cm, M 31 to 40 cm, L 39 to 55 cm, XL 46 to 66 cm, with example breeds for each size." };
 
 /* ------------------------------------------------------------------ bag state */
 function sanitizeItem(raw) {
   if (!raw || typeof raw !== "object") return null;
-  const price = Number(raw.price), qty = Math.round(Number(raw.qty) || 1);
+  const qty = Math.round(Number(raw.qty) || 1);
+  const id = clip(raw.id, 80), known = BY_ID[id];
+  const kind = PR.KINDS.includes(raw.kind) ? raw.kind : (known && known.kind && !raw.isCustom3D ? known.kind : "");
+  const letters = Math.min(Math.max(Math.round(Number(raw.letters) || 0), 0), 40);
+  let price = Number(raw.price);
+  if (kind) price = PR.SINGLES[kind] + letters * LETTER_PRICE;      // single items always carry the list price; bundles are worked out in the bag
   if (!isFinite(price) || price < 0 || price > 5000) return null;
-  const img = typeof raw.image === "string" && /^assets\/(products|gallery)\/[\w.-]+\.jpg$/.test(raw.image) ? raw.image : "assets/gallery/01.jpg";
-  const item = {
-    key: clip(raw.key || raw.id || "item", 200), id: clip(raw.id, 80), name: clip(raw.name, 90) || "Pawstel item",
+  const img = typeof raw.image === "string" && /^assets\/(products|gallery|colors)\/[\w.-]+\.jpg$/.test(raw.image) ? raw.image : "assets/products/classic-collars-1.jpg";
+  return {
+    key: clip(raw.key || raw.id || "item", 240), id, kind, name: clip(raw.name, 90) || "Pawstel item",
     price, qty: Math.min(Math.max(qty, 1), 20), image: img,
     color: clip(raw.color, 40), size: clip(raw.size, 12), petName: clip(raw.petName, 24), letterStyle: clip(raw.letterStyle, 30),
-    style: clip(raw.style, 40), note: clip(raw.note, 200), letters: Math.min(Math.max(Math.round(Number(raw.letters) || 0), 0), 40),
-    addons: Array.isArray(raw.addons) ? raw.addons.slice(0, 6).map(a => clip(a, 40)).filter(Boolean) : [],
-    summaryLines: Array.isArray(raw.summaryLines) ? raw.summaryLines.slice(0, 12).map(a => clip(a, 90).replace(/([^\s(])AED/g, "$1 AED").replace(/(\d)([A-Za-z])/g, "$1 $2")).filter(Boolean) : [],
-    isCustom3D: !!raw.isCustom3D
+    style: clip(raw.style, 40), note: clip(raw.note, 200), letters,
+    summaryLines: Array.isArray(raw.summaryLines) ? raw.summaryLines.slice(0, 12).map(a => clip(a, 110)).filter(Boolean) : [],
+    from3d: !!(raw.from3d || raw.isCustom3D)
   };
-  return item;
 }
 function loadBag() {
-  try { const a = JSON.parse(localStorage.getItem(STORE_KEY) || "[]"); return Array.isArray(a) ? a.map(sanitizeItem).filter(Boolean) : []; }
-  catch (e) { return []; }
+  try {
+    const raw = localStorage.getItem(STORE_KEY) || localStorage.getItem(OLD_STORE_KEY) || "[]";
+    const a = JSON.parse(raw); return Array.isArray(a) ? a.map(sanitizeItem).filter(Boolean) : [];
+  } catch (e) { return []; }
 }
 let bag = loadBag();
 let prefs = (() => { try { const p = JSON.parse(localStorage.getItem(PREFS_KEY) || "{}"); return { emirate: clip(p.emirate, 30), note: clip(p.note, 300) }; } catch (e) { return { emirate: "", note: "" }; } })();
 const saveBag = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(bag)); } catch (e) { /* private mode: bag lives for this visit only */ } };
 const savePrefs = () => { try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch (e) {} };
 const bagCount = () => bag.reduce((n, i) => n + i.qty, 0);
-const bagTotal = () => bag.reduce((n, i) => n + i.price * i.qty, 0);
 
-function addToBag(raw, { open = true } = {}) {
+/* units of collar / leash / harness / holder bought as single items (bundle products keep their own price) */
+function bagUnits() {
+  const u = { collar: 0, leash: 0, harness: 0, holder: 0 };
+  bag.forEach(i => { if (i.kind) u[i.kind] += i.qty; });
+  return u;
+}
+/* the whole bag: list total, auto-applied bundles, saving and the final total */
+function bagMath() {
+  const original = bag.reduce((n, i) => n + i.price * i.qty, 0);
+  const deal = PR.describe(bagUnits());
+  return { original, saving: deal.saving, total: original - deal.saving, bundles: deal.bundles, names: deal.names, deal };
+}
+
+function addToBag(raw, { open = true, quiet = false } = {}) {
   const item = sanitizeItem(raw);
   if (!item) return;
   const found = bag.find(i => i.key === item.key);
   if (found) found.qty = Math.min(found.qty + item.qty, 20); else bag.push(item);
   saveBag(); renderBag();
+  if (quiet) return;
   if (open) openDialog(bagDialog); else toast(`Added to bag: ${item.name}`, { label: "View Bag", fn: () => openDialog(bagDialog) });
 }
 
-/* ------------------------------------------------------------------ dialogs */
-const bagDialog = $("#bagDialog"), qvDialog = $("#qvDialog"), menuDialog = $("#menuDialog"), lbDialog = $("#lbDialog");
-function openDialog(d) {
+/* ------------------------------------------------------------------ dialogs (native modal dialogs: Esc closes, focus is trapped) */
+const bagDialog = $("#bagDialog"), popDialog = $("#popDialog"), lbDialog = $("#lbDialog"), menuDialog = $("#menuDialog");
+const DIALOGS = [bagDialog, popDialog, lbDialog, menuDialog];
+const openers = new WeakMap();
+function openDialog(d, { stack = false } = {}) {
   if (!d || d.open) return;
-  $$("dialog[open]").forEach(o => { if (o !== d) { o.classList.remove("is-closing"); o.close(); } });
-  d.classList.remove("is-closing");
+  if (!stack) $$("dialog[open]").forEach(o => { if (o !== d) o.close(); });
+  openers.set(d, document.activeElement);
   d.showModal();
   document.documentElement.classList.add("lock");
 }
-function closeDialog(d) {
-  if (!d || !d.open || d.classList.contains("is-closing")) return;
-  const done = () => { d.classList.remove("is-closing"); if (d.open) d.close(); };
-  if (reducedMotion.matches) return done();
-  d.classList.add("is-closing");
-  setTimeout(done, 240);
-}
-[bagDialog, qvDialog, menuDialog, lbDialog].forEach(d => {
-  d.addEventListener("cancel", e => { e.preventDefault(); closeDialog(d); });
-  d.addEventListener("close", () => { if (!$("dialog[open]")) document.documentElement.classList.remove("lock"); });
+function closeDialog(d) { if (d && d.open) d.close(); }
+const focusables = d => $$('a[href], button:not([disabled]), input:not([disabled]), select, textarea, summary, [tabindex]:not([tabindex="-1"])', d).filter(el => el.offsetParent !== null || el === document.activeElement);
+DIALOGS.forEach(d => {
+  d.addEventListener("close", () => {
+    if (!$("dialog[open]")) document.documentElement.classList.remove("lock");
+    const o = openers.get(d);
+    if (o && o.isConnected && o.focus && !o.closest("dialog:not([open])")) o.focus({ preventScroll: true });
+  });
   d.addEventListener("click", e => {
     if (e.target === d) return closeDialog(d);                    // backdrop
     if (e.target.closest("[data-close]")) closeDialog(d);         // close buttons and in-sheet links
+  });
+  d.addEventListener("keydown", e => {                            // keep Tab inside the dialog
+    if (e.key !== "Tab") return;
+    const f = focusables(d); if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
 });
 document.addEventListener("click", e => {
   if (e.target.closest("[data-open-bag]")) { e.preventDefault(); openDialog(bagDialog); }
   if (e.target.closest("[data-open-menu]")) { e.preventDefault(); openDialog(menuDialog); }
 });
-$("#menuBtn").addEventListener("click", () => openDialog(menuDialog));
-$$("a", menuDialog).forEach(a => a.addEventListener("click", () => closeDialog(menuDialog)));
 
 /* ------------------------------------------------------------------ toast */
 const toastEl = $("#toast"); let toastTimer;
 function toast(msg, action) {
+  ($$("dialog[open]").pop() || document.body).append(toastEl);     // stay above an open modal
   toastEl.textContent = "";
   const s = document.createElement("span"); s.textContent = msg; toastEl.append(s);
   if (action) { const b = document.createElement("button"); b.type = "button"; b.textContent = action.label; b.addEventListener("click", () => { toastEl.classList.remove("show"); action.fn(); }); toastEl.append(b); }
@@ -226,270 +267,455 @@ function toast(msg, action) {
   clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.remove("show"), action ? 5200 : 2600);
 }
 
-/* ------------------------------------------------------------------ shop grid */
-const grid = $("#productGrid"), tabs = $("#catTabs"), sortSel = $("#sortSel"), searchInput = $("#shopSearch");
-const params = new URLSearchParams(location.search);
-const view = {
-  cat: CATEGORIES.some(c => c.id === params.get("cat")) ? params.get("cat") : "all",
-  sort: ["featured", "low", "high", "value"].includes(params.get("sort")) ? params.get("sort") : "featured",
-  q: clip(params.get("q") || "", 40)
-};
-const cardColour = {};   // product id -> colour picked on the card
-
-tabs.innerHTML = CATEGORIES.map(c => `<button type="button" class="tab" data-cat="${c.id}" aria-pressed="false">${esc(c.label)}</button>`).join("");
-sortSel.value = view.sort; searchInput.value = view.q;
-
-function syncUrl() {
-  const u = new URLSearchParams();
-  if (view.cat !== "all") u.set("cat", view.cat);
-  if (view.sort !== "featured") u.set("sort", view.sort);
-  if (view.q) u.set("q", view.q);
-  const qs = u.toString();
-  try { history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash); } catch (e) {}
+/* ------------------------------------------------------------------ prices with live bundle urgency */
+/* For a single item: what it costs on top of the bag right now. Lower than the list price = a bundle is unlocked. */
+function dealFor(p) {
+  if (!p.kind) return null;
+  const m = PR.marginal(bagUnits(), p.kind);
+  return m.price < m.single && m.unlocks ? m : null;
+}
+function priceHtml(p, big) {
+  const d = dealFor(p);
+  if (d) return `<p class="price${big ? " price-lg" : ""} price-deal"><s><span class="sr">was </span>${aed(d.single)}</s> <span>${aed(d.price)}</span></p>
+    <p class="unlock" data-unlock><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg><span><b>Bundle price unlocked!</b> Add now &amp; save ${aed(d.saving)}</span></p>`;
+  return `<p class="price${big ? " price-lg" : ""}"><span>${aed(p.price)}</span>${p.was ? ` <s><span class="sr">was </span>${aed(p.was)}</s>` : ""}${p.unit ? ` <small>${esc(p.unit)}</small>` : ""}${big && p.was ? ` <em class="save">Save ${aed(saving(p))}</em>` : ""}</p>`;
+}
+function refreshPrices() {
+  $$("[data-price-for]").forEach(el => { const p = BY_ID[el.dataset.priceFor]; if (p) el.innerHTML = priceHtml(p, el.hasAttribute("data-big")); });
+  $$(".pcard").forEach(c => c.classList.toggle("has-deal", !!$("[data-unlock]", c)));
 }
 
-function visibleProducts() {
-  let list = PRODUCTS.filter(p => view.cat === "all" || p.cats.includes(view.cat));
-  const q = view.q.toLowerCase();
-  if (q) list = list.filter(p => (p.name + " " + p.blurb + " " + (p.includes || []).join(" ") + " " + coloursOf(p).join(" ")).toLowerCase().includes(q));
-  if (view.sort === "low") list = [...list].sort((a, b) => a.price - b.price);
-  if (view.sort === "high") list = [...list].sort((a, b) => b.price - a.price);
-  if (view.sort === "value") list = [...list].sort((a, b) => (saving(b) - saving(a)) || (b.cats.includes("bundles") - a.cats.includes("bundles")) || (b.price - a.price));
-  return list;
-}
+/* ------------------------------------------------------------------ shop, in stages */
+const cardColour = {};   // product id -> colour picked on its card or in the popup
+const tagOf = p => p.was ? { text: `Save ${aed(saving(p))}`, fill: "c-butter" } : p.tag ? { text: p.tag, fill: TAG_FILL[p.tag] || "c-sky" } : null;
+const buyLabel = p => p.nameOnly ? "Spell It" : "Buy";
 
-const addLabel = p => p.nameOnly ? "Spell a Name" : needsOptions(p) ? "Choose Size" : p.styles ? "Choose Style" : p.giftNote ? "Add a Message" : "Add to Bag";
-function cardHtml(p, i) {
-  const colours = coloursOf(p), picked = cardColour[p.id];
+function cardHtml(p) {
+  const colours = coloursOf(p), picked = cardColour[p.id] || "";
+  const a = primaryFor(p, picked), b = hoverFor(p, picked), da = dim(a), db = dim(b), tag = tagOf(p);
   const note = p.includes ? p.includes.filter(x => !/free charms/.test(x)).join(" + ") : "";
-  const badge = p.was ? `<span class="badge badge-save">Save ${aed(saving(p))}</span>` : (p.freeCharms ? `<span class="badge">2 free charms</span>` : "");
-  const label = addLabel(p);
-  return `<article class="card" data-id="${p.id}" style="--i:${i}">
-    <div class="card-media">
-      <button type="button" class="card-open" data-qv="${p.id}" aria-label="Quick view: ${esc(p.name)}">
-        <img src="${p.images[0]}" alt="${esc(p.alt)}" width="800" height="1000" loading="lazy" decoding="async">
-        ${p.images[1] ? `<img class="alt-img" src="${p.images[1]}" alt="" width="800" height="1000" loading="lazy" decoding="async">` : ""}
-      </button>
-      ${badge}
-      <button type="button" class="card-add" data-add="${p.id}" aria-label="${esc(label)}: ${esc(p.name)}">${icon("plus")}<span>${esc(label)}</span></button>
-    </div>
-    <div class="card-body">
-      <div class="card-row">
-        <h3 class="card-name"><button type="button" data-qv="${p.id}">${esc(p.name)}</button></h3>
-        <p class="price"><span>${aed(p.price)}</span>${p.was ? ` <s><span class="sr">was </span>${aed(p.was)}</s>` : ""}${p.unit ? ` <small>${esc(p.unit)}</small>` : ""}</p>
-      </div>
-      ${note ? `<p class="card-note">${esc(note)}</p>` : ""}
+  return `<article class="pcard" data-id="${p.id}" data-primary="${a}" data-hover="${b}">
+    ${tag ? `<span class="tag ${tag.fill}">${esc(tag.text)}</span>` : ""}
+    ${p.stage === "bundles" && p.was ? `<span class="tag tag-right c-sky">Bundle</span>` : ""}
+    <button type="button" class="pcard-media" data-pop="${p.id}" aria-label="View ${esc(p.name)}">
+      <svg class="deco m-cloud-a" aria-hidden="true"><use href="#s-cloud"/></svg>
+      <svg class="deco m-cloud-b" aria-hidden="true"><use href="#s-cloud"/></svg>
+      <svg class="deco m-spark-b" aria-hidden="true"><use href="#s-sparkle"/></svg>
+      <span class="pcard-photo">
+        <img class="ph ph-a" data-main data-primary="${a}" src="${a}" alt="${esc(p.alt)}" width="${da[0]}" height="${da[1]}" loading="lazy" decoding="async">
+        <img class="ph ph-b" data-alt data-hover="${b}" src="${b}" alt="" width="${db[0]}" height="${db[1]}" loading="lazy" decoding="async">
+      </span>
+      <svg class="deco m-spark" aria-hidden="true"><use href="#s-sparkle"/></svg>
+      <span class="dots" aria-hidden="true"><i></i><i></i></span>
+    </button>
+    <div class="pcard-body">
+      <h4><button type="button" data-pop="${p.id}">${esc(p.name)}</button></h4>
+      <div class="pcard-price" data-price-for="${p.id}">${priceHtml(p)}</div>
+      ${note ? `<p class="pcard-note">${esc(note)}</p>` : ""}
       ${colours.length ? `<div class="swatches" role="group" aria-label="Colour for ${esc(p.name)}">${colours.map(c =>
-        `<button type="button" class="sw" data-colour="${esc(c)}" aria-pressed="${picked === c}" aria-label="${esc(c)}" title="${esc(c)}"><i style="${swatchStyle(c)}"></i></button>`).join("")}</div>` : ""}
+        `<button type="button" class="sw" data-colour="${esc(c)}" aria-pressed="${picked === c}" aria-label="${esc(c)}" title="${esc(c)}"><i style="${swatchStyle(c)}"></i></button>`).join("")}<span class="sw-name" data-sw-name>${esc(picked)}</span></div>` : ""}
+      <div class="pcard-actions">
+        <button type="button" class="btn btn-white btn-sm" data-pop="${p.id}">Read More</button>
+        <button type="button" class="btn btn-blue btn-sm" data-add="${p.id}" aria-label="${esc(buyLabel(p))}: ${esc(p.name)}">${esc(buyLabel(p))}</button>
+      </div>
     </div>
   </article>`;
 }
 
+const duo = PR.BUNDLES.find(b => b.id === "duo"), hduo = PR.BUNDLES.find(b => b.id === "harness-duo");
+const STAGE_EXTRAS = {
+  collars: {
+    photo: { src: "assets/gallery/13.jpg", w: 867, h: 867, alt: "A schnauzer wearing a lilac Pawstel collar that spells GUS", cap: "GUS, wearing Lilac Dream" },
+    note: { fill: "c-sky", doodle: "d-collar", title: "Made to be named", list: ["Sizes XS to XL, for necks 22 to 66 cm", "Three pastel straps, colour-matched buckle", `Letter charms AED ${LETTER_PRICE} each, up to 10`], cta: `<button type="button" class="btn btn-white btn-sm" data-pop="classic-collars">Add Their Name</button>` }
+  },
+  leashes: {
+    photo: { src: "assets/gallery/02.jpg", w: 1254, h: 1254, alt: "A hand holding three Pawstel leashes in yellow, lilac and blue with names in letter charms", cap: "Leashes take letter charms too" },
+    note: { fill: "c-butter", doodle: "d-leash", title: "Better with a collar", list: ["Rinses clean after beach and pool days", "Matches every collar colour", `Collar + leash is ${aed(duo.price)} as a Duo, you save ${aed(duo.save)}`], cta: `<a class="btn btn-white btn-sm" href="#bundles">See Bundle Offers</a>` }
+  },
+  harnesses: {
+    photo: { src: "assets/gallery/09.jpg", w: 1050, h: 1400, alt: "A fluffy dog on grass wearing a yellow Pawstel harness and a collar with letter charms", cap: "Harness and name collar, matched" },
+    note: { fill: "c-lav", doodle: "d-harness", title: "Walk-ready comfort", list: ["Strong nylon core inside the waterproof coat", "Sizes XS to L in every pastel, XL in Cornflower Blue", `Harness + leash is ${aed(hduo.price)} as a Duo, you save ${aed(hduo.save)}`], cta: `<a class="btn btn-white btn-sm" href="#bundles">See Bundle Offers</a>` }
+  }
+};
+function extrasHtml(key) {
+  const x = STAGE_EXTRAS[key]; if (!x) return "";
+  return `<figure class="filler"><img src="${x.photo.src}" alt="${esc(x.photo.alt)}" width="${x.photo.w}" height="${x.photo.h}" loading="lazy" decoding="async"><figcaption>${esc(x.photo.cap)}</figcaption></figure>
+    <aside class="stage-note ${x.note.fill}">
+      <span class="pin" aria-hidden="true"><svg class="doodle"><use href="#${x.note.doodle}"/></svg></span>
+      <h4>${esc(x.note.title)}</h4>
+      <ul>${x.note.list.map(t => `<li>${icon("check")}<span>${esc(t)}</span></li>`).join("")}</ul>
+      ${x.note.cta}
+    </aside>`;
+}
 function renderShop() {
-  $$(".tab", tabs).forEach(t => t.setAttribute("aria-pressed", String(t.dataset.cat === view.cat)));
-  const list = visibleProducts();
-  grid.innerHTML = list.map((p, i) => cardHtml(p, i)).join("");
-  $("#shopEmpty").hidden = list.length > 0;
-  $("#resultCount").textContent = list.length === 1 ? "1 product" : `${list.length} products`;
+  $$("[data-stage-grid]").forEach(grid => {
+    const key = grid.dataset.stageGrid, list = PRODUCTS.filter(p => p.stage === key);
+    grid.classList.toggle("stage-solo", list.length === 1);
+    grid.innerHTML = list.map(cardHtml).join("") + extrasHtml(key);
+  });
+  refreshPrices();
 }
-function setCategory(cat, scroll) {
-  view.cat = cat; renderShop(); syncUrl();
-  const active = $(`.tab[data-cat="${cat}"]`, tabs);
-  if (active && active.scrollIntoView) active.scrollIntoView({ block: "nearest", inline: "center", behavior: reducedMotion.matches ? "auto" : "smooth" });
-  if (scroll) $("#shop").scrollIntoView();
+/* one colour choice per product; single products also swap to the verified photo of that colour */
+function setCardColour(id, colour) {
+  const p = BY_ID[id]; cardColour[id] = colour;
+  const a = primaryFor(p, colour), b = hoverFor(p, colour);
+  $$(`.pcard[data-id="${id}"]`).forEach(card => {
+    $$(".sw", card).forEach(s => s.setAttribute("aria-pressed", String(s.dataset.colour === colour)));
+    const nm = $("[data-sw-name]", card); if (nm) nm.textContent = colour;
+    const main = $("[data-main]", card), alt = $("[data-alt]", card);
+    if (main.getAttribute("src") !== a) { main.src = a; main.width = dim(a)[0]; main.height = dim(a)[1]; }
+    if (alt.getAttribute("src") !== b) { alt.src = b; alt.width = dim(b)[0]; alt.height = dim(b)[1]; }
+    main.dataset.primary = card.dataset.primary = a; alt.dataset.hover = card.dataset.hover = b;
+    card.classList.remove("flip");
+  });
 }
-tabs.addEventListener("click", e => { const t = e.target.closest(".tab"); if (t) setCategory(t.dataset.cat); });
-sortSel.addEventListener("change", () => { view.sort = sortSel.value; renderShop(); syncUrl(); });
-searchInput.addEventListener("input", () => { view.q = clip(searchInput.value, 40); renderShop(); syncUrl(); });
-$("#clearSearch").addEventListener("click", () => { view.q = ""; searchInput.value = ""; view.cat = "all"; renderShop(); syncUrl(); });
+function quickAdd(id) {
+  const p = BY_ID[id];
+  if (needsOptions(p)) return openPopup(id);                       // a size, name, style or message is needed first
+  const colour = cardColour[p.id] || coloursOf(p)[0] || "";
+  addToBag({ key: p.id + "|" + colour, id: p.id, kind: p.kind || "", name: p.full, price: p.price, qty: 1, image: p.images[0], color: colour }, { open: false });
+}
 document.addEventListener("click", e => {
-  const l = e.target.closest("[data-cat-link]");
-  if (l) { if (view.q) { view.q = ""; searchInput.value = ""; } setCategory(l.dataset.catLink); }
-});
-
-grid.addEventListener("click", e => {
-  const sw = e.target.closest(".sw");
-  if (sw) {
-    const card = sw.closest(".card"); cardColour[card.dataset.id] = sw.dataset.colour;
-    $$(".sw", card).forEach(b => b.setAttribute("aria-pressed", String(b === sw)));
-    return;
-  }
-  const qv = e.target.closest("[data-qv]");
-  if (qv) return openQuickView(qv.dataset.qv);
+  if (e.target.closest("dialog")) return;
+  const sw = e.target.closest(".pcard .sw");
+  if (sw) return setCardColour(sw.closest("[data-id]").dataset.id, sw.dataset.colour);
+  const pop = e.target.closest("[data-pop]");
+  if (pop) return openPopup(pop.dataset.pop, pop.dataset.popSize);
   const add = e.target.closest("[data-add]");
-  if (add) {
-    const p = BY_ID[add.dataset.add];
-    if (needsOptions(p)) return openQuickView(p.id);
-    if (p.styles || p.giftNote) return openQuickView(p.id);
-    const colour = cardColour[p.id] || coloursOf(p)[0] || "";
-    addToBag({ key: p.id + "|" + colour, id: p.id, name: p.name, price: p.price, qty: 1, image: p.images[0], color: colour }, { open: false });
-  }
+  if (add) quickAdd(add.dataset.add);
 });
 
-/* ------------------------------------------------------------------ quick view */
-const qvBody = $("#qvBody");
-let qv = null;   // { p, colour, size, name, letterColour, style, note, qty, img }
-
-function openQuickView(id) {
-  const p = BY_ID[id]; if (!p) return;
-  const colours = coloursOf(p);
-  qv = { p, colour: cardColour[id] || colours[0] || "", size: "", name: "", letterColour: LETTER_COLOURS[0], style: p.styles ? p.styles[0] : "", note: "", qty: 1, img: 0, tried: false };
-  const sizes = sizesOf(p);
-  if (sizes.length === 1) qv.size = sizes[0];
-  renderQuickView();
-  openDialog(qvDialog);
+/* hover slideshow on touch screens: cards in view slowly cross-fade between their two photos */
+if (window.matchMedia("(hover: none)").matches && !reducedMotion.matches && "IntersectionObserver" in window) {
+  const seen = new Set();
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) seen.add(e.target); else { seen.delete(e.target); e.target.classList.remove("flip"); } }), { threshold: 0.5 });
+  const watch = () => $$(".pcard").forEach(c => io.observe(c));
+  let tick = 0;
+  setInterval(() => { if (document.hidden) return; tick++; [...seen].forEach((c, i) => { if ((i + tick) % 2 === 0) c.classList.toggle("flip"); }); }, 2600);
+  document.addEventListener("pawstel:shop", watch);
 }
-const qvLetters = () => qv.name.length;
-const qvUnit = () => qv.p.nameOnly ? LETTER_PRICE * qvLetters() : qv.p.price + (qv.p.letters ? LETTER_PRICE * qvLetters() : 0);
 
-function renderQuickView() {
-  const p = qv.p, colours = coloursOf(p), sizes = sizesOf(p), showName = p.letters || p.nameOnly;
-  qvBody.innerHTML = `
-    <button class="icon-btn qv-close" type="button" data-close aria-label="Close quick view">${icon("close")}</button>
-    <div class="qv-media">
-      <img id="qvImg" src="${p.images[qv.img]}" alt="${esc(p.alt)}" width="800" height="1000">
-      ${p.images.length > 1 ? `<div class="qv-thumbs" role="group" aria-label="Product photos">${p.images.map((src, i) =>
-        `<button type="button" data-img="${i}" aria-pressed="${i === qv.img}" aria-label="Photo ${i + 1}"><img src="${src}" alt="" width="80" height="100"></button>`).join("")}</div>` : ""}
+/* ------------------------------------------------------------------ live 2D collar preview (inline SVG, modelled on the real flat collars) */
+const C2D = { W: 648, H: 132, Y0: 22, cy: 85, zoneX: 300, zoneW: 256, fs: 92, gap: 9 };
+const measurer = document.createElement("canvas").getContext("2d");
+const ADV_FALLBACK = { I: .32, J: .5, L: .52, M: .82, W: .88, default: .64 };
+function advance(ch) {
+  let w = 0;
+  try { measurer.font = `700 100px Fredoka`; if (document.fonts && document.fonts.check("700 100px Fredoka")) w = measurer.measureText(ch).width / 100; } catch (e) { w = 0; }
+  return w > 0.1 ? w : (ADV_FALLBACK[ch] || ADV_FALLBACK.default);
+}
+function collarSvg(labelId) {
+  return `<svg class="c2d-svg" id="c2dSvg" viewBox="0 ${C2D.Y0} ${C2D.W} ${C2D.H}" role="img" aria-labelledby="${labelId}" focusable="false">
+    <defs>
+      <linearGradient id="c2dSheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".36" stop-color="#fff" stop-opacity="0"/><stop offset=".66" stop-color="#3B2822" stop-opacity="0"/><stop offset="1" stop-color="#3B2822" stop-opacity=".14"/></linearGradient>
+      <linearGradient id="c2dGloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#3B2822" stop-opacity="0"/><stop offset="1" stop-color="#3B2822" stop-opacity=".12"/></linearGradient>
+      <filter id="c2dSoft" x="-10%" y="-80%" width="120%" height="260%"><feGaussianBlur stdDeviation="6"/></filter>
+      <filter id="c2dDrop" x="-40%" y="-40%" width="180%" height="200%"><feDropShadow dx="0" dy="4" stdDeviation="2.6" flood-color="#3B2822" flood-opacity=".34"/></filter>
+    </defs>
+    <ellipse class="c2d-floor" cx="324" cy="130" rx="290" ry="10" filter="url(#c2dSoft)"/>
+    <!-- flat matte strap -->
+    <rect class="c2d-strap" x="44" y="59" width="520" height="52" rx="8"/>
+    <rect x="44" y="59" width="520" height="52" rx="8" fill="url(#c2dSheen)"/>
+    <!-- male buckle end with its three prongs -->
+    <path class="c2d-hw" d="M10 62h13v7H10zM10 81.500h13v7H10zM10 101h13v7H10zM20 57h34a7 7 0 0 1 7 7v42a7 7 0 0 1-7 7H20z"/>
+    <rect class="c2d-hw-in" x="31" y="68" width="18" height="34" rx="5"/>
+    <!-- adjuster slider -->
+    <rect class="c2d-hw" x="84" y="46" width="78" height="78" rx="13"/>
+    <rect class="c2d-hw-raise" x="101" y="58" width="44" height="54" rx="7"/>
+    <rect x="101" y="58" width="44" height="54" rx="7" fill="url(#c2dSheen)"/>
+    <!-- two rivets -->
+    <g class="c2d-rivet"><circle cx="446" cy="85" r="9"/><circle cx="484" cy="85" r="9"/></g>
+    <g class="c2d-rivet-hi"><circle cx="444" cy="82.500" r="3.200"/><circle cx="482" cy="82.500" r="3.200"/></g>
+    <!-- D-ring, curved side lying back over the strap -->
+    <path class="c2d-ring-edge" d="M548 47h-18c-25 0-36 19-36 38s11 38 36 38h18"/>
+    <path class="c2d-ring" d="M548 47h-18c-25 0-36 19-36 38s11 38 36 38h18"/>
+    <path class="c2d-ring-hi" d="M542 44.500h-12c-22 0-33 14-36 30"/>
+    <!-- side-release buckle with the tiny embossed wordmark -->
+    <path class="c2d-hw" d="M546 49h72a9 9 0 0 1 9 9v7l10 5v30l-10 5v7a9 9 0 0 1-9 9h-72a7 7 0 0 1-7-7V56a7 7 0 0 1 7-7z"/>
+    <rect class="c2d-hw-in" x="550" y="63" width="20" height="44" rx="6"/>
+    <text class="c2d-mark-lo" x="600" y="89.700" text-anchor="middle">Pawstel</text>
+    <text class="c2d-mark" x="600" y="89" text-anchor="middle">Pawstel</text>
+    <text class="c2d-ghost" id="c2dGhost" x="${C2D.zoneX}" y="92" text-anchor="middle">their name here</text>
+    <g id="c2dLetters"></g>
+  </svg>`;
+}
+/* keyed letter nodes: a newly typed letter is appended (and pops), a deleted one is removed, the rest only slide */
+const SVGNS = "http://www.w3.org/2000/svg";
+let c2dShown = "";
+function letterNode(ch) {
+  const g = document.createElementNS(SVGNS, "g"); g.setAttribute("class", "c2d-letter"); g.dataset.ch = ch;
+  const pop = document.createElementNS(SVGNS, "g"); pop.setAttribute("class", "c2d-pop"); pop.setAttribute("filter", "url(#c2dDrop)");
+  ["l-edge", "l-body", "l-gloss"].forEach(cls => {
+    const t = document.createElementNS(SVGNS, "text"); t.setAttribute("class", cls); t.setAttribute("text-anchor", "middle");
+    t.setAttribute("y", cls === "l-edge" ? C2D.fs * 0.345 + 5 : C2D.fs * 0.345); t.textContent = ch; pop.append(t);
+  });
+  g.append(pop); return g;
+}
+function syncLetters(name, letterColour, animate) {
+  const host = $("#c2dLetters", popBody); if (!host) return;
+  const nodes = $$(".c2d-letter", host);
+  let keep = 0; while (keep < name.length && keep < nodes.length && nodes[keep].dataset.ch === name[keep]) keep++;
+  nodes.slice(keep).forEach(n => n.remove());
+  for (let i = keep; i < name.length; i++) {
+    const n = letterNode(name[i]);
+    if (animate && !reducedMotion.matches) n.classList.add("is-new");
+    host.append(n);
+  }
+  /* layout: letters sit almost touching, centred on the strap, scaled down together when the name is long */
+  const adv = [...name].map(advance), widths = adv.map(a => a * C2D.fs);
+  const total = widths.reduce((a, b) => a + b, 0) + C2D.gap * Math.max(0, name.length - 1);
+  const s = total > C2D.zoneW ? C2D.zoneW / total : 1;
+  let x = C2D.zoneX - total * s / 2;
+  $$(".c2d-letter", host).forEach((n, i) => {
+    const cx = x + widths[i] * s / 2; x += (widths[i] + C2D.gap) * s;
+    n.style.transform = `translate(${cx.toFixed(2)}px, ${C2D.cy}px) scale(${s.toFixed(4)})`;
+    const c = letterHex(letterColour, i);
+    n.style.setProperty("--c", c); n.style.setProperty("--cd", shade(c, -0.24));
+  });
+  const ghost = $("#c2dGhost", popBody); if (ghost) ghost.style.display = name.length ? "none" : "";
+  c2dShown = name;
+}
+function setStrapColour(hex) {
+  const svg = $("#c2dSvg", popBody); if (!svg) return;
+  svg.dataset.strap = hex;
+  svg.style.setProperty("--strap", hex);
+  svg.style.setProperty("--strap-d", shade(hex, -0.07));
+  svg.style.setProperty("--strap-dd", shade(hex, -0.26));
+  svg.style.setProperty("--strap-l", shade(hex, 0.2));
+}
+if (document.fonts && document.fonts.load) document.fonts.load("700 92px Fredoka").then(() => { if (pv && popDialog.open) syncLetters(pv.name, pv.letterColour, false); }, () => {});
+
+/* ------------------------------------------------------------------ product popup */
+const popBody = $("#popBody");
+let pv = null;   // { p, colour, size, name, letterColour, style, note, qty, img, tried }
+
+function galleryOf(p, colour) {
+  const list = [], cp = colourPhoto(p, colour);
+  if (cp) list.push(cp);
+  p.images.forEach(src => { if (!list.includes(src) && TWINS[cp] !== src) list.push(src); });
+  return list.slice(0, 4);
+}
+function openPopup(id, wantSize) {
+  const p = BY_ID[id]; if (!p) return;
+  const colours = coloursOf(p), picked = cardColour[id];
+  pv = { p, colour: picked || colours[0] || "", size: "", name: "", letterColour: LETTER_COLOURS[0], style: p.styles ? p.styles[0] : "", note: "", qty: 1, tried: false };
+  pv.img = picked ? primaryFor(p, picked) : p.images[0];
+  const sizes = sizesOf(p);
+  if (sizes.length === 1) pv.size = sizes[0];
+  if (wantSize) {
+    const want = sizes.includes(wantSize) ? wantSize : GROUPED[wantSize];
+    if (want) {
+      if (!sizeOk(p, pv.colour, want)) { const c = colours.find(c => sizeOk(p, c, want)); if (c) pv.colour = c; }
+      if (sizeOk(p, pv.colour, want)) pv.size = want;
+    }
+  }
+  renderPopup();
+  openDialog(popDialog);
+  popBody.scrollTop = 0;
+}
+const pvLetters = () => pv.name.length;
+const pvUnit = () => pv.p.nameOnly ? LETTER_PRICE * pvLetters() : pv.p.price + (pv.p.letters ? LETTER_PRICE * pvLetters() : 0);
+
+function renderPopup() {
+  const p = pv.p, colours = coloursOf(p), sizes = sizesOf(p), showName = p.letters || p.nameOnly;
+  popBody.innerHTML = `
+    <button class="icon-btn pop-close" type="button" data-close aria-label="Close product details">${icon("close")}</button>
+    <div class="pop-media">
+      <svg class="deco deco-spark" aria-hidden="true"><use href="#s-sparkle"/></svg>
+      <svg class="deco deco-cloud" aria-hidden="true"><use href="#s-cloud"/></svg>
+      <div class="pop-gallery" id="popGallery"></div>
     </div>
-    <div class="qv-info">
-      <h2 id="qvName">${esc(p.name)}</h2>
-      <p class="price price-lg"><span>${aed(p.price)}</span>${p.was ? ` <s><span class="sr">was </span>${aed(p.was)}</s> <em class="save">Save ${aed(saving(p))}</em>` : ""}${p.unit ? ` <small>${esc(p.unit)}</small>` : ""}</p>
-      <p class="qv-blurb">${esc(p.blurb)}</p>
-      ${p.includes ? `<ul class="qv-includes">${p.includes.map(x => `<li>${icon("check")}${esc(x)}</li>`).join("")}</ul>` : ""}
+    <div class="pop-info">
+      <h2 id="popName">${esc(p.name)}</h2>
+      <div class="pop-price" data-price-for="${p.id}" data-big>${priceHtml(p, true)}</div>
+      <p class="pop-blurb">${esc(p.blurb)}</p>
+      ${p.includes ? `<ul class="pop-includes">${p.includes.map(x => `<li>${icon("check")}${esc(x)}</li>`).join("")}</ul>` : ""}
 
-      ${colours.length ? `<fieldset class="opt"><legend>Colour <b id="qvColourName">${esc(qv.colour)}</b></legend>
-        <div class="opt-row swatches-row">${colours.map(c => `<button type="button" class="sw sw-lg" data-colour="${esc(c)}" aria-pressed="${c === qv.colour}" aria-label="${esc(c)}" title="${esc(c)}"><i style="${swatchStyle(c)}"></i></button>`).join("")}</div></fieldset>` : ""}
+      ${colours.length ? `<fieldset class="opt"><legend>Colour <b id="popColourName">${esc(pv.colour)}</b></legend>
+        <div class="opt-row">${colours.map(c => `<button type="button" class="sw sw-lg" data-colour="${esc(c)}" aria-pressed="${c === pv.colour}" aria-label="${esc(c)}" title="${esc(c)}"><i style="${swatchStyle(c)}"></i></button>`).join("")}</div></fieldset>` : ""}
 
-      ${sizes.length ? `<fieldset class="opt"><legend>${esc(p.sizeLabel || "Size")} <b>neck in cm</b> <a class="text-link" href="#size-guide" data-close>Size guide</a></legend>
-        <div class="opt-row">${sizes.map(s => { const ok = sizeOk(p, qv.colour, s); return `<button type="button" class="size-btn" data-size="${s}" aria-pressed="${s === qv.size}" aria-label="${s}, neck ${rangeText(s, " to ")} cm" ${ok ? "" : "disabled"}>${s}<small>${rangeText(s)} cm</small></button>`; }).join("")}</div>
-        <p class="opt-help" id="qvSizeHelp"></p></fieldset>` : ""}
+      ${sizes.length ? `<fieldset class="opt"><legend>${esc(p.sizeLabel || "Size")} <b>neck in cm</b>
+        <button type="button" class="text-link" data-size-guide>${icon("ruler")}Size Guide</button></legend>
+        <div class="opt-row">${sizes.map(s => `<button type="button" class="pill" data-size="${s}" aria-pressed="${s === pv.size}" aria-label="${s}, neck ${rangeText(s, " to ")} cm">${s}<small>${rangeText(s)} cm</small></button>`).join("")}</div>
+        <p class="opt-help" id="popSizeHelp"></p></fieldset>` : ""}
+
+      ${showName ? `<section class="c2d-box" aria-labelledby="popPrevTitle">
+        <h3 id="popPrevTitle">Live name preview <b>AED ${LETTER_PRICE} per letter</b></h3>
+        <div class="c2d" id="popPreview">${collarSvg("c2dLabel")}<p class="sr" id="c2dLabel" aria-live="polite"></p></div>
+        <div class="opt">
+          <label for="popPetName">${p.nameOnly ? "Pet name" : "Add their name (optional)"}</label>
+          <div class="name-row">
+            <input id="popPetName" name="pet-name" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done" placeholder="LUNA…" value="${esc(pv.name)}">
+            <span class="name-count" id="popNameCount">0/${MAX_LETTERS}</span>
+          </div>
+        </div>
+        <fieldset class="opt"><legend>Letter colour <b id="popLcName"></b></legend>
+          <div class="opt-row lc-row">${LETTER_COLOURS.map(c => `<button type="button" class="pill pill-row" data-lc="${esc(c)}" aria-pressed="${c === pv.letterColour}"><i style="${swatchStyle(c)}"></i>${esc(c)}</button>`).join("")}</div></fieldset>
+        <p class="c2d-total"><small id="popLetterMath"></small><span id="popLetterTotal"></span></p>
+      </section>` : ""}
 
       ${p.styles ? `<fieldset class="opt"><legend>Charm style</legend>
-        <div class="opt-row">${p.styles.map(s => `<button type="button" class="size-btn size-btn-wide" data-style="${esc(s)}" aria-pressed="${s === qv.style}">${esc(s)}</button>`).join("")}</div></fieldset>` : ""}
+        <div class="opt-row">${p.styles.map(s => `<button type="button" class="pill" data-style="${esc(s)}" aria-pressed="${s === pv.style}">${esc(s)}</button>`).join("")}</div></fieldset>` : ""}
 
-      ${showName ? `<div class="opt opt-name">
-        <label for="qvPetName">${p.nameOnly ? "Pet name" : "Add their name (optional)"} <b>AED ${LETTER_PRICE} per letter</b></label>
-        <div class="name-row">
-          <input id="qvPetName" name="pet-name" type="text" inputmode="text" maxlength="${MAX_LETTERS}" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="MOCHI…" value="${esc(qv.name)}" aria-describedby="qvNameHelp">
-          <span class="name-count" id="qvNameCount">0/${MAX_LETTERS}</span>
-        </div>
-        <p class="opt-help" id="qvNameHelp"></p>
-        <div class="letter-colours" id="qvLetterColours" role="group" aria-label="Letter colour">${LETTER_COLOURS.map(c =>
-          `<button type="button" class="lc" data-lc="${esc(c)}" aria-pressed="${c === qv.letterColour}"><i style="${swatchStyle(c)}"></i>${esc(c)}</button>`).join("")}</div>
-      </div>` : ""}
+      ${p.giftNote ? `<div class="opt"><label for="popGift">Message on the card (optional)</label>
+        <textarea id="popGift" name="gift-message" rows="2" maxlength="160" autocomplete="off" placeholder="Happy birthday, Luna…"></textarea></div>` : ""}
 
-      ${p.giftNote ? `<div class="opt"><label for="qvGift">Message on the card (optional)</label>
-        <textarea id="qvGift" name="gift-message" rows="2" maxlength="160" autocomplete="off" placeholder="Happy birthday, Luna…"></textarea></div>` : ""}
-
-      <p class="qv-error" id="qvError" role="alert" hidden></p>
-      <div class="qv-foot">
-        <div class="qv-buy">
+      <p class="pop-error" id="popError" role="alert" hidden></p>
+      <div class="pop-foot">
+        <div class="pop-buy">
           <div class="qty" role="group" aria-label="Quantity">
             <button type="button" data-qty="-1" aria-label="Decrease quantity">${icon("minus")}</button>
-            <output id="qvQty" aria-live="polite">${qv.qty}</output>
+            <output id="popQty" aria-live="polite">${pv.qty}</output>
             <button type="button" data-qty="1" aria-label="Increase quantity">${icon("plus")}</button>
           </div>
-          <button type="button" class="btn btn-ink" id="qvAdd">Add to Bag <span id="qvTotal"></span></button>
+          <button type="button" class="btn btn-blue btn-lg" id="popAdd">Add to Bag <span id="popTotal"></span></button>
         </div>
-        <p class="qv-ship">${icon("truck")}Free UAE delivery in 3 to 5 business days</p>
+        <p class="pop-ship">${icon("truck")}Free UAE delivery in 3 to 5 business days</p>
       </div>
     </div>`;
-  const nameInput = $("#qvPetName", qvBody);
-  if (nameInput) nameInput.addEventListener("input", () => {
-    const v = cleanName(nameInput.value); if (v !== nameInput.value) nameInput.value = v;
-    qv.name = v; updateQuickView();
-  });
-  const gift = $("#qvGift", qvBody);
-  if (gift) gift.addEventListener("input", () => { qv.note = gift.value; });
-  $("#qvAdd", qvBody).addEventListener("click", submitQuickView);
-  updateQuickView();
+  const nameInput = $("#popPetName", popBody);
+  if (nameInput) {
+    const onType = e => {
+      const v = cleanName(nameInput.value);
+      if (!(e && e.isComposing) && v !== nameInput.value) nameInput.value = v;
+      pv.name = v; updatePopup(true);
+    };
+    nameInput.addEventListener("input", onType);
+    nameInput.addEventListener("compositionend", onType);
+    nameInput.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); nameInput.blur(); } });
+  }
+  const gift = $("#popGift", popBody);
+  if (gift) gift.addEventListener("input", () => { pv.note = gift.value; });
+  $("#popAdd", popBody).addEventListener("click", submitPopup);
+  c2dShown = "";
+  updatePopup(false);
 }
 
-function updateQuickView() {
-  const p = qv.p, n = qvLetters(), total = qvUnit() * qv.qty;
-  if (p.variants && qv.size && !sizeOk(p, qv.colour, qv.size)) qv.size = "";
-  $$(".sw", qvBody).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.colour === qv.colour)));
-  const cn = $("#qvColourName", qvBody); if (cn) cn.textContent = qv.colour;
-  $$("[data-size]", qvBody).forEach(b => { const ok = sizeOk(p, qv.colour, b.dataset.size); b.disabled = !ok; b.setAttribute("aria-pressed", String(b.dataset.size === qv.size)); });
-  $$("[data-style]", qvBody).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.style === qv.style)));
-  $$("[data-lc]", qvBody).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lc === qv.letterColour)));
-  $$("[data-img]", qvBody).forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.img) === qv.img)));
-  const img = $("#qvImg", qvBody); if (img && !img.src.endsWith(p.images[qv.img])) img.src = p.images[qv.img];
-  const sh = $("#qvSizeHelp", qvBody);
+function updatePopup(typed) {
+  const p = pv.p, n = pvLetters(), total = pvUnit() * pv.qty;
+  if (p.variants && pv.size && !sizeOk(p, pv.colour, pv.size)) pv.size = "";
+  /* gallery: the whole photo is always visible */
+  const gal = galleryOf(p, pv.colour);
+  if (!gal.includes(pv.img)) pv.img = gal[0];
+  const d = dim(pv.img), host = $("#popGallery", popBody), key = gal.join("|") + "#" + pv.img;
+  if (host.dataset.key !== key) {
+    host.dataset.key = key;
+    host.innerHTML = `<div class="pop-main"><img src="${pv.img}" alt="${esc(pv.img === p.images[1] ? (p.alt2 || p.alt) : p.alt)}" width="${d[0]}" height="${d[1]}"></div>` +
+      (gal.length > 1 ? `<div class="pop-thumbs" role="group" aria-label="Product photos">${gal.map((src, i) => `<button type="button" data-img="${src}" aria-pressed="${src === pv.img}" aria-label="Photo ${i + 1} of ${gal.length}"><img src="${src}" alt="" width="96" height="96"></button>`).join("")}</div>` : "");
+  }
+  $$(".sw", popBody).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.colour === pv.colour)));
+  const cn = $("#popColourName", popBody); if (cn) cn.textContent = pv.colour;
+  $$("[data-size]", popBody).forEach(b => { b.disabled = !sizeOk(p, pv.colour, b.dataset.size); b.setAttribute("aria-pressed", String(b.dataset.size === pv.size)); });
+  $$("[data-style]", popBody).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.style === pv.style)));
+  $$("[data-lc]", popBody).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lc === pv.letterColour)));
+  const sh = $("#popSizeHelp", popBody);
   if (sh) {
     const bits = [];
-    if (p.variants && sizesOf(p).some(s => !sizeOk(p, qv.colour, s))) {
-      const missing = sizesOf(p).filter(s => !sizeOk(p, qv.colour, s));
-      const where = Object.keys(p.variants).filter(c => missing.every(s => p.variants[c].includes(s)));
-      bits.push(`${missing.join(", ")} comes in ${where.join(" and ")} only.`);
+    if (p.variants) {
+      const missing = sizesOf(p).filter(s => !sizeOk(p, pv.colour, s));
+      if (missing.length) {
+        const where = Object.keys(p.variants).filter(c => missing.every(s => p.variants[c].includes(s)));
+        bits.push(`${missing.join(", ")} comes in ${where.join(" and ")} only.`);
+      }
     }
-    if (p.catNote) bits.push("XS also fits cats.");
+    if (p.catNote) bits.push("XS and S also fit cats.");
     sh.textContent = bits.join(" ");
   }
-  const nh = $("#qvNameHelp", qvBody), nc = $("#qvNameCount", qvBody);
-  if (nc) nc.textContent = `${n}/${MAX_LETTERS}`;
-  if (nh) nh.textContent = n
-    ? (p.nameOnly ? `${n} ${n === 1 ? "letter" : "letters"} × AED ${LETTER_PRICE} = ${aed(n * LETTER_PRICE)}` : `+ AED ${LETTER_PRICE} × ${n} ${n === 1 ? "letter" : "letters"} = ${aed(n * LETTER_PRICE)}`)
-    : "Letters A to Z, up to 10. Letter charms are never discounted.";
-  $("#qvQty", qvBody).textContent = qv.qty;
-  $("#qvTotal", qvBody).textContent = total ? aed(total) : "";
-  if (qv.tried) validateQuickView();
+  if ($("#popPreview", popBody)) {
+    setStrapColour(HEX[pv.colour] || HEX["Cornflower Blue"]);
+    syncLetters(pv.name, pv.letterColour, !!typed);
+    $("#c2dLabel", popBody).textContent = n ? `Collar preview with the name ${pv.name} in ${pv.letterColour} letters` : "Collar preview. Type a name to see the letters.";
+    $("#popLcName", popBody).textContent = pv.letterColour;
+    $("#popNameCount", popBody).textContent = `${n}/${MAX_LETTERS}`;
+    $("#popLetterMath", popBody).textContent = n
+      ? (p.nameOnly ? `${plural(n, "letter")} x AED ${LETTER_PRICE}` : `${aed(p.price)} + ${plural(n, "letter")} x AED ${LETTER_PRICE}`)
+      : "Letters A to Z, up to 10. Letter charms are never discounted.";
+    $("#popLetterTotal", popBody).textContent = n || !p.nameOnly ? aed(pvUnit()) : "";
+  }
+  $("#popQty", popBody).textContent = pv.qty;
+  $("#popTotal", popBody).textContent = total ? aed(total) : "";
+  if (pv.tried) validatePopup();
 }
-function validateQuickView() {
-  const p = qv.p, err = $("#qvError", qvBody); let msg = "", focus = null;
-  if (sizesOf(p).length && !qv.size) { msg = "Choose a size to continue."; focus = $("[data-size]:not([disabled])", qvBody); }
-  else if (p.nameOnly && !qvLetters()) { msg = "Type the name you want in letter charms."; focus = $("#qvPetName", qvBody); }
+function validatePopup() {
+  const p = pv.p, err = $("#popError", popBody); let msg = "", focus = null;
+  if (sizesOf(p).length && !pv.size) { msg = "Choose a size to continue."; focus = $("[data-size]:not([disabled])", popBody); }
+  else if (p.nameOnly && !pvLetters()) { msg = "Type the name you want in letter charms."; focus = $("#popPetName", popBody); }
   err.textContent = msg; err.hidden = !msg;
   return { ok: !msg, focus };
 }
-function submitQuickView() {
-  qv.tried = true;
-  const v = validateQuickView();
+function submitPopup() {
+  pv.tried = true;
+  const v = validatePopup();
   if (!v.ok) { if (v.focus) v.focus.focus(); return; }
-  const p = qv.p, n = qvLetters(), hasName = (p.letters || p.nameOnly) && n > 0;
+  const p = pv.p, n = pvLetters(), hasName = (p.letters || p.nameOnly) && n > 0;
   const item = {
-    id: p.id, name: p.name, price: qvUnit(), qty: qv.qty, image: p.images[0],
-    color: qv.colour, size: qv.size, style: qv.style, note: qv.note,
-    petName: hasName ? qv.name : "", letterStyle: hasName ? qv.letterColour : "", letters: hasName ? n : 0
+    id: p.id, kind: p.kind || "", name: p.full, price: pvUnit(), qty: pv.qty, image: p.images[0],
+    color: pv.colour, size: pv.size, style: pv.style, note: pv.note,
+    petName: hasName ? pv.name : "", letterStyle: hasName ? pv.letterColour : "", letters: hasName ? n : 0
   };
   item.key = [p.id, item.color, item.size, item.style, item.petName, item.letterStyle, item.note].join("|");
-  closeDialog(qvDialog);
-  setTimeout(() => addToBag(item), reducedMotion.matches ? 0 : 250);
+  closeDialog(popDialog);
+  addToBag(item);
 }
-qvBody.addEventListener("click", e => {
-  if (!qv) return;
+popBody.addEventListener("click", e => {
+  if (!pv) return;
   const b = e.target.closest("button"); if (!b) return;
-  if (b.dataset.colour) { qv.colour = b.dataset.colour; cardColour[qv.p.id] = qv.colour; }
-  else if (b.dataset.size) qv.size = b.dataset.size;
-  else if (b.dataset.style) qv.style = b.dataset.style;
-  else if (b.dataset.lc) qv.letterColour = b.dataset.lc;
-  else if (b.dataset.img) qv.img = Number(b.dataset.img);
-  else if (b.dataset.qty) qv.qty = Math.min(Math.max(qv.qty + Number(b.dataset.qty), 1), 20);
+  if (b.dataset.colour) { pv.colour = b.dataset.colour; pv.img = primaryFor(pv.p, pv.colour); setCardColour(pv.p.id, pv.colour); }
+  else if (b.dataset.size) pv.size = b.dataset.size;
+  else if (b.dataset.style) pv.style = b.dataset.style;
+  else if (b.dataset.lc) pv.letterColour = b.dataset.lc;
+  else if (b.dataset.img) pv.img = b.dataset.img;
+  else if (b.dataset.qty) pv.qty = Math.min(Math.max(pv.qty + Number(b.dataset.qty), 1), 20);
   else return;
-  updateQuickView();
+  const keep = b.dataset.img ? `[data-img="${b.dataset.img}"]` : null;
+  updatePopup(false);
+  if (keep) { const again = $(keep, popBody); if (again) again.focus(); }
 });
 
 /* ------------------------------------------------------------------ bag drawer */
-const bagItems = $("#bagItems");
+const bagItems = $("#bagItems"), bagUpsells = $("#bagUpsells"), bagBundle = $("#bagBundle");
 function lineDetails(i) {
   const out = [];
   if (i.color) out.push("Colour: " + i.color);
   if (i.size) out.push("Size: " + i.size);
   if (i.style) out.push("Style: " + i.style);
-  if (i.petName) out.push(`Pet name: ${i.petName}` + (i.letterStyle ? ` (${i.letterStyle} letters)` : "") + (i.letters && !i.isCustom3D ? `, ${i.letters} × AED ${LETTER_PRICE}` : ""));
-  if (i.addons.length) out.push("Add-ons: " + i.addons.join(", "));
+  if (i.petName) out.push(`Pet name: ${i.petName}` + (i.letterStyle ? ` (${i.letterStyle} letters)` : "") + (i.letters ? `, ${i.letters} x AED ${LETTER_PRICE}` : ""));
+  else if (i.letters) out.push(`Charms: ${i.letters} x AED ${LETTER_PRICE}`);
   if (i.note) out.push("Card message: " + i.note);
-  if (i.isCustom3D) i.summaryLines.forEach(t => out.push(t));   // the studio's own price rows
+  i.summaryLines.forEach(t => out.push(t));
   return out;
 }
+/* "add X for AED Y and unlock <bundle>" rows: one tap adds the matching single item */
+function upsells() {
+  const units = bagUnits();
+  return PR.KINDS.map(k => PR.marginal(units, k)).filter(m => m.price < m.single && m.unlocks);
+}
+function matchFor(p) {              // colour and size borrowed from the gear already in the bag, where the product makes them
+  const ref = [...bag].reverse().find(i => i.kind && i.color) || {};
+  const colours = coloursOf(p), alias = { "Sky Blue": "Light Blue", "Lilac": "Lilac Dream", "Mint": "Pastel Green", "Cornflower Blue": "Light Blue", "Sunshine Yellow": "Pastel Green" };
+  let colour = colours.includes(ref.color) ? ref.color : (colours.includes(alias[ref.color]) ? alias[ref.color] : colours[0] || "");
+  const sizes = sizesOf(p);
+  let size = "";
+  if (sizes.length) {
+    size = sizes.includes(ref.size) ? ref.size : (sizes.includes("M") ? "M" : sizes[0]);
+    if (!sizeOk(p, colour, size)) { const c = colours.find(c => sizeOk(p, c, size)); if (c) colour = c; else size = (p.variants[colour] || sizes)[0]; }
+  }
+  return { colour, size };
+}
+function addUpsell(kind) {
+  const p = BY_KIND[kind]; if (!p) return;
+  const m = matchFor(p);
+  addToBag({ key: [p.id, m.colour, m.size, "", "", "", ""].join("|"), id: p.id, kind, name: p.full, price: p.price, qty: 1, image: colourPhoto(p, m.colour) || p.images[0], color: m.colour, size: m.size }, { quiet: true });
+  toast(`Added: ${p.full}${m.colour ? ", " + m.colour : ""}${m.size ? ", size " + m.size : ""}`);
+}
 function renderBag() {
-  const count = bagCount();
+  const count = bagCount(), math = bagMath();
   $$("[data-bag-count]").forEach(el => { el.textContent = count; el.hidden = count === 0; });
-  $$("[data-bag-sr]").forEach(el => { el.textContent = `Bag, ${count} ${count === 1 ? "item" : "items"}`; });
+  $$("[data-bag-sr]").forEach(el => { el.textContent = `Bag, ${plural(count, "item")}`; });
   bagItems.textContent = "";
   bag.forEach(i => {
     const li = document.createElement("li"); li.className = "line";
-    li.innerHTML = `<img src="${esc(i.image)}" alt="" width="72" height="90" loading="lazy">
+    li.innerHTML = `<img src="${esc(i.image)}" alt="" width="76" height="76" loading="lazy">
       <div class="line-main">
         <p class="line-name"></p>
         <ul class="line-specs"></ul>
@@ -502,19 +728,37 @@ function renderBag() {
           <strong class="line-price">${aed(i.price * i.qty)}</strong>
         </div>
       </div>
-      <button type="button" class="icon-btn line-remove" data-remove aria-label="Remove item">${icon("trash")}</button>`;
+      <button type="button" class="icon-btn line-remove" data-remove>${icon("trash")}</button>`;
     $(".line-name", li).textContent = i.name;
     $("[data-remove]", li).setAttribute("aria-label", "Remove " + i.name);
     const specs = $(".line-specs", li);
-    if (i.isCustom3D) { const t = document.createElement("li"); t.className = "tag3d"; t.textContent = "Designed in the 3D studio"; specs.append(t); }
+    if (i.from3d) { const t = document.createElement("li"); t.className = "tag3d"; t.textContent = "Designed in the 3D Studio"; specs.append(t); }
     lineDetails(i).forEach(t => { const s = document.createElement("li"); s.textContent = t; specs.append(s); });
     li.dataset.key = i.key;
     bagItems.append(li);
   });
   const empty = bag.length === 0;
   $("#bagEmpty").hidden = !empty; $("#bagDelivery").hidden = empty; $("#bagFoot").hidden = empty;
-  $("#bagSubtotal").textContent = aed(bagTotal());
+
+  /* one-tap bundle upsells */
+  const ups = empty ? [] : upsells();
+  bagUpsells.hidden = !ups.length;
+  bagUpsells.innerHTML = ups.length ? `<h3>${icon("gift")}Complete the set and save</h3>` + ups.map(m => `<div class="upsell" data-upsell="${m.kind}">
+      <img src="${BY_KIND[m.kind].images[0]}" alt="" width="56" height="56" loading="lazy">
+      <p>Add a <b>${esc(PR.LABELS[m.kind])}</b> for <s>${aed(m.single)}</s> <b>${aed(m.price)}</b> and unlock <b>${esc(m.unlocks.name)}</b></p>
+      <button type="button" class="btn btn-butter btn-sm" data-upsell-add="${m.kind}" aria-label="Add a ${esc(PR.LABELS[m.kind])} for ${aed(m.price)}">${icon("plus")}Add</button>
+    </div>`).join("") : "";
+
+  /* auto-applied bundles, struck original sum, bundle total and saving */
+  const hasDeal = math.saving > 0;
+  bagBundle.hidden = !hasDeal;
+  bagBundle.innerHTML = hasDeal ? `<p class="bundle-name">${icon("gift")}<span>Bundle applied: <b data-bundle-names>${esc(math.names.join(" + "))}</b></span></p>
+    <p class="bundle-row"><span>Items at single prices</span><s>${aed(math.original)}</s></p>
+    <p class="bundle-row bundle-save"><span>You save</span><b data-bag-saving>${aed(math.saving)}</b></p>` : "";
+  const was = $("#bagWas"); was.hidden = !hasDeal; was.textContent = hasDeal ? aed(math.original) : "";
+  $("#bagTotal").textContent = aed(math.total);
   $("#waCheckout").href = whatsappUrl();
+  refreshPrices();
 }
 bagItems.addEventListener("click", e => {
   const li = e.target.closest(".line"); if (!li) return;
@@ -534,25 +778,33 @@ bagItems.addEventListener("click", e => {
     ($("[data-remove]", bagItems) || $("[data-close]", bagDialog)).focus();
   }
 });
+bagUpsells.addEventListener("click", e => { const b = e.target.closest("[data-upsell-add]"); if (b) { addUpsell(b.dataset.upsellAdd); ($("[data-upsell-add]", bagUpsells) || $("#waCheckout")).focus(); } });
 const emirateSel = $("#bagEmirate"), noteArea = $("#bagNote");
-if ([...emirateSel.options].some(o => o.value === prefs.emirate || o.text === prefs.emirate)) emirateSel.value = prefs.emirate;
+if ([...emirateSel.options].some(o => o.text === prefs.emirate)) emirateSel.value = prefs.emirate;
 noteArea.value = prefs.note;
 emirateSel.addEventListener("change", () => { prefs.emirate = emirateSel.value; savePrefs(); $("#waCheckout").href = whatsappUrl(); });
 noteArea.addEventListener("input", () => { prefs.note = noteArea.value.slice(0, 300); savePrefs(); $("#waCheckout").href = whatsappUrl(); });
 
 /* ------------------------------------------------------------------ WhatsApp order */
 function orderText() {
+  const math = bagMath();
   const L = ["Hi Pawstel! I would like to place this order:", ""];
   bag.forEach((i, n) => {
-    L.push(`${n + 1}. ${i.name} x${i.qty}`);
+    L.push(`${n + 1}. ${i.name} x${i.qty}${i.from3d ? " (designed in the 3D Studio)" : ""}`);
     lineDetails(i).forEach(d => L.push("   " + d));
     L.push(`   Line total: ${aed(i.price * i.qty)}`);
     L.push("");
   });
+  if (math.saving > 0) {
+    L.push(`Items at single prices: ${aed(math.original)}`);
+    math.bundles.forEach(b => L.push(`Bundle applied: ${PR.bundleLabel(b)} (${aed(b.price)}${b.count > 1 ? " each" : ""} instead of ${aed(b.was)})`));
+    L.push(`You save: ${aed(math.saving)}`);
+    L.push("");
+  }
   L.push("Delivery emirate: " + (prefs.emirate || "to be confirmed"));
   if (prefs.note.trim()) L.push("Delivery note: " + clip(prefs.note, 300));
   L.push("Delivery: Free UAE delivery (3-5 business days)");
-  L.push(`Total: ${aed(bagTotal())}`);
+  L.push(`Total: ${aed(math.total)}`);
   return L.join("\n");
 }
 function whatsappUrl() {
@@ -567,7 +819,7 @@ $("#waFallback").addEventListener("click", () => {
 });
 if (ZIINA_URL) {
   const a = document.createElement("a");
-  a.className = "btn btn-line btn-big"; a.href = ZIINA_URL; a.target = "_blank"; a.rel = "noopener";
+  a.className = "btn btn-butter btn-lg btn-block"; a.href = ZIINA_URL; a.target = "_blank"; a.rel = "noopener";
   a.textContent = "Pay Now with Ziina";
   $("#ziinaSlot").append(a);
 }
@@ -576,18 +828,44 @@ if (ZIINA_URL) {
 const frame = $("#studioFrame");
 let frameH = 0, frameT = 0;
 const frameCap = () => window.matchMedia("(max-width: 860px)").matches
-  ? Math.max(480, Math.min(window.innerHeight - 170, 720))      // leaves room for the header and the floating bottom nav
-  : Math.max(560, Math.min(window.innerHeight - 130, 820));     // the whole studio, with its Add to Bag bar, fits one screen
+  ? Math.max(520, Math.min(window.innerHeight - 150, 760))      // leaves room for the header and the bottom nav
+  : Math.max(600, Math.min(window.innerHeight - 140, 860));     // the whole studio, with its Add to Bag bar, fits one screen
 function setFrameHeight(h) {
-  const next = Math.max(480, Math.min(Math.round(h) || 0, frameCap()));
+  const next = Math.max(520, Math.min(Math.round(h) || 0, frameCap()));
   if (Math.abs(next - frameH) < 8) return;          // ignore jitter from the designer's observer
   frameH = next; frame.style.height = next + "px";
+  queueFrame();
 }
 if ("IntersectionObserver" in window) {
   const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { frame.src = frame.dataset.src; io.disconnect(); } }, { rootMargin: "900px 0px" });
   io.observe(frame);
 } else frame.src = frame.dataset.src;
 
+const STUDIO_COLOUR = { "Lilac Dream": "Lilac Dream", "Yellow": "Sunshine Yellow", "Blue": "Cornflower Blue" };
+const STUDIO_SIZE = s => (String(s || "").trim().toUpperCase().match(/^(XS|XL|S|M|L)(?![A-Z])/) || [""])[0];
+/* The studio posts its design as parts (collar, leash, harness, holder). Each part becomes a normal single line,
+   so the bag prices studio designs and shop items together and finds the best bundle across both. */
+function addStudioDesign(d) {
+  const parts = Array.isArray(d.parts) ? d.parts.slice(0, 4) : [];
+  const pet = cleanName(d.petName), size = STUDIO_SIZE(d.size), colour = STUDIO_COLOUR[d.color] || clip(d.color, 40);
+  const charmText = clip(d.charmText, 110), letterStyle = clip(d.letterStyle, 30);
+  let added = 0;
+  parts.forEach(part => {
+    const kind = part && part.kind, p = BY_KIND[kind]; if (!p) return;
+    const charms = Math.min(Math.max(Math.round(Number(part.charms) || 0), 0), 12);
+    const col = kind === "holder" ? clip(part.color, 40) : colour;
+    addToBag({
+      key: ["3d", kind, col, kind === "holder" ? "" : size, charms ? pet + "/" + charmText : "", letterStyle].join("|"),
+      id: p.id, kind, name: p.full, qty: 1, from3d: true,
+      image: colourPhoto(p, col) || p.images[0],
+      color: col, size: kind === "holder" ? "" : size,
+      petName: charms && pet ? pet : "", letterStyle: charms ? letterStyle : "", letters: charms,
+      summaryLines: charms && charmText ? ["Charms: " + charmText] : []
+    }, { quiet: true });
+    added++;
+  });
+  if (added) openDialog(bagDialog);
+}
 window.addEventListener("message", e => {
   if (e.source !== frame.contentWindow) return;      // only the embedded designer may talk to the bag
   const d = e.data; if (!d || typeof d !== "object") return;
@@ -595,193 +873,84 @@ window.addEventListener("message", e => {
     clearTimeout(frameT); const h = Number(d.height);
     frameT = setTimeout(() => setFrameHeight(h), 120);
   }
-  if (d.type === "PAWSTEL_ADD_TO_BAG" && d.item && typeof d.item === "object") {
-    const it = d.item, pet = cleanName(it.petName === "No name" ? "" : it.petName);
-    addToBag({
-      key: clip(it.id, 60) || "custom-3d-" + Date.now(), id: "custom-3d",
-      name: pet ? `Custom 3D Collar: ${pet}` : "Custom 3D Pawstel Collar",
-      price: Number(it.price), qty: 1, image: "assets/gallery/01.jpg",
-      color: clip(it.color, 40), size: (String(it.size || "").trim().toUpperCase().match(/^(XS|XL|S|M|L)(?![A-Z])/) || [""])[0],
-      petName: pet, letterStyle: clip(it.letterStyle, 30),
-      addons: Array.isArray(it.addons) ? it.addons : [], summaryLines: Array.isArray(it.summaryLines) ? it.summaryLines : [],
-      isCustom3D: true
-    });
-  }
+  if (d.type === "PAWSTEL_ADD_TO_BAG" && d.item && typeof d.item === "object") addStudioDesign(d.item);
 });
 window.addEventListener("resize", () => { if (frameH) { const h = frameH; frameH = 0; setFrameHeight(Math.max(h, frameCap())); } });
-
-/* ------------------------------------------------------------------ name preview strap */
-const namerInput = $("#namerInput"), namerLetters = $("#namerLetters"), namerPrice = $("#namerPrice"), namerColours = $("#namerColours"), strap = $("#namerStrap");
-const STRAPS = { "Rainbow mix": "#8A93D2", "Lilac": "#8A93D2", "Baby Blue": "#EEC632", "Butter Yellow": "#8A93D2", "Blush Pink": "#B39CCB" };
-let namerColour = "Rainbow mix";
-namerColours.innerHTML = LETTER_COLOURS.map(c => `<button type="button" class="lc" data-lc="${esc(c)}" aria-pressed="${c === namerColour}"><i style="${swatchStyle(c)}"></i>${esc(c)}</button>`).join("");
-function renderNamer() {
-  const typed = cleanName(namerInput.value), shown = typed || "MOCHI";
-  namerLetters.textContent = "";
-  [...shown].forEach((ch, i) => {
-    const s = document.createElement("span"); s.textContent = ch;
-    s.style.setProperty("--c", namerColour === "Rainbow mix" ? RAINBOW[i % RAINBOW.length] : HEX[namerColour]);
-    namerLetters.append(s);
-  });
-  namerLetters.style.setProperty("--n", shown.length);
-  strap.style.setProperty("--strap", STRAPS[namerColour]);
-  namerPrice.textContent = `Collar AED 105 + ${shown.length} ${shown.length === 1 ? "letter" : "letters"} × AED ${LETTER_PRICE} = ${aed(105 + shown.length * LETTER_PRICE)}`;
-  $$(".lc", namerColours).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lc === namerColour)));
-}
-namerInput.addEventListener("input", () => { const v = cleanName(namerInput.value); if (v !== namerInput.value) namerInput.value = v; renderNamer(); });
-namerColours.addEventListener("click", e => { const b = e.target.closest(".lc"); if (b) { namerColour = b.dataset.lc; renderNamer(); } });
-renderNamer();
-
-/* ------------------------------------------------------------------ size guide */
-const sizePicker = $("#sizePicker"), sizePanel = $("#sizePanel");
-let sizePick = "M";
-sizePicker.innerHTML = S5.map(s => `<button type="button" class="size-pill" data-size="${s}" aria-pressed="false" aria-label="${s}, neck ${rangeText(s, " to ")} cm">${s}<small>${rangeText(s)} cm</small></button>`).join("");
-const GROUPED = { S: "S/M", M: "S/M", L: "L/XL", XL: "L/XL" };
-function renderSizePanel() {
-  $$(".size-pill", sizePicker).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.size === sizePick)));
-  const rows = PRODUCTS.filter(p => p.variants).map(p => {
-    const cols = Object.keys(p.variants).filter(c => p.variants[c].includes(sizePick) || p.variants[c].includes(GROUPED[sizePick]));
-    return cols.length ? { p, cols, grouped: !Object.values(p.variants).flat().includes(sizePick) } : null;
-  }).filter(Boolean);
-  sizePanel.innerHTML = `
-    <h4>Available in ${sizePick}, for necks ${rangeText(sizePick, " to ")} cm</h4>
-    ${sizePick === "XS" ? `<p class="panel-note">XS is our smallest size. The XS collar also fits cats.</p>` : ""}
-    ${sizePick === "XL" ? `<p class="panel-note">XL collars and harnesses are made in Cornflower Blue. XL leashes come in all three colours.</p>` : ""}
-    <table class="size-table">
-      <thead><tr><th scope="col">Product</th><th scope="col">Colours</th><th scope="col">Price</th></tr></thead>
-      <tbody>${rows.map(r => `<tr>
-        <th scope="row"><button type="button" class="row-link" data-qv="${r.p.id}">${esc(r.p.name)}</button>${r.grouped ? `<small>sold as ${GROUPED[sizePick]}, ${rangeText(GROUPED[sizePick])} cm</small>` : ""}</th>
-        <td><span class="dots-row">${r.cols.map(c => `<i title="${esc(c)}" style="${swatchStyle(c)}"></i>`).join("")}<span class="sr">${esc(r.cols.join(", "))}</span></span></td>
-        <td>${aed(r.p.price)}</td></tr>`).join("")}</tbody>
-    </table>`;
-}
-function openWithSize(id, size) {
-  openQuickView(id);
-  if (!qv || qv.p.id !== id || !size) return;
-  const want = sizesOf(qv.p).includes(size) ? size : GROUPED[size];
-  if (!want) return;
-  if (!sizeOk(qv.p, qv.colour, want)) { const c = coloursOf(qv.p).find(c => sizeOk(qv.p, c, want)); if (c) qv.colour = c; }
-  if (sizeOk(qv.p, qv.colour, want)) { qv.size = want; updateQuickView(); }
-}
-sizePicker.addEventListener("click", e => { const b = e.target.closest(".size-pill"); if (b) { sizePick = b.dataset.size; renderSizePanel(); } });
-sizePanel.addEventListener("click", e => { const b = e.target.closest("[data-qv]"); if (b) openWithSize(b.dataset.qv, sizePick); });
-renderSizePanel();
-
-/* neck recommender: exact ranges from the Pawstel breed sizing chart */
-const rangeRows = $("#rangeRows"), neckInput = $("#neckInput"), neckResult = $("#neckResult");
-rangeRows.innerHTML = S5.map(s => `<tr data-size-row="${s}"><th scope="row">${s}</th><td>${rangeText(s)} cm</td><td>${esc(SIZE_INFO[s].breeds.join(", "))}</td></tr>`).join("");
-function sizesForNeck(cm) { return S5.filter(s => cm >= SIZE_INFO[s].min && cm <= SIZE_INFO[s].max); }
-function askSizeUrl(cm) { return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(`Hi Pawstel! Can you help me pick the right size?\nNeck: ${cm} cm`)}`; }
-function renderNeck() {
-  const raw = neckInput.value.trim().replace(",", "."), cm = Number(raw);
-  $$("tr", rangeRows).forEach(r => r.classList.remove("hit"));
-  if (!raw) { neckResult.innerHTML = `<p class="neck-idle">Type a neck measurement in centimetres to see the size we recommend.</p>`; return; }
-  if (!isFinite(cm) || cm <= 0) { neckResult.innerHTML = `<p class="neck-idle">Enter the neck measurement as a number in centimetres, for example 34.</p>`; return; }
-  const shown = nf.format(cm), ask = `<a class="btn btn-wa" href="${askSizeUrl(shown)}" target="_blank" rel="noopener">${icon("whatsapp")}Ask Us on WhatsApp</a>`;
-  if (cm < SIZE_INFO.XS.min) {
-    neckResult.innerHTML = `<p class="neck-say">${shown} cm is below our smallest size. XS starts at ${SIZE_INFO.XS.min} cm, so it may be too big.</p><p class="neck-breeds">Message us and we will check the fit with you.</p>${ask}`;
-    return;
-  }
-  if (cm > SIZE_INFO.XL.max) {
-    neckResult.innerHTML = `<p class="neck-say">${shown} cm is above our largest size. XL fits up to ${SIZE_INFO.XL.max} cm.</p><p class="neck-breeds">Message us on WhatsApp and we will help.</p>${ask}`;
-    return;
-  }
-  const hits = sizesForNeck(cm);
-  hits.forEach(s => { const r = $(`[data-size-row="${s}"]`, rangeRows); if (r) r.classList.add("hit"); });
-  const pills = hits.map(s => `<span class="neck-size">${s}</span>`).join(`<span class="neck-or">or</span>`);
-  const say = hits.length > 1
-    ? `${shown} cm fits both ${hits[0]} and ${hits[1]}. Size up to ${hits[1]} for a comfier fit.`
-    : `${shown} cm is a size ${hits[0]} (${rangeText(hits[0], " to ")} cm).`;
-  const breeds = hits.map(s => `${s}: ${SIZE_INFO[s].group}, like ${SIZE_INFO[s].breeds.slice(0, 4).join(", ")}.`).join(" ");
-  const best = hits[hits.length - 1];
-  neckResult.innerHTML = `<div class="neck-sizes">${pills}</div><p class="neck-say">${esc(say)}</p><p class="neck-breeds">${esc(breeds)}</p>
-    <button type="button" class="btn btn-ink" data-neck-shop="${best}">Shop Collars in ${best}</button>`;
-  sizePick = best; renderSizePanel();
-}
-neckInput.addEventListener("input", renderNeck);
-$("#neckForm").addEventListener("submit", e => { e.preventDefault(); renderNeck(); });
-neckResult.addEventListener("click", e => { const b = e.target.closest("[data-neck-shop]"); if (b) openWithSize("classic-collars", b.dataset.neckShop); });
-document.addEventListener("click", e => {
-  const b = e.target.closest("[data-qv][data-qv-size]");
-  if (b) openWithSize(b.dataset.qv, b.dataset.qvSize);
-});
-
-const fitForm = $("#fitForm");
-fitForm.addEventListener("submit", e => {
-  e.preventDefault();
-  const f = new FormData(fitForm), breed = clip(f.get("breed"), 80), neck = clip(f.get("neck"), 6), chest = clip(f.get("chest"), 6), weight = clip(f.get("weight"), 6);
-  const err = $("#fitError");
-  if (!breed && !neck && !chest && !weight) { err.hidden = false; fitForm.elements.breed.focus(); return; }
-  err.hidden = true;
-  const L = ["Hi Pawstel! Can you help me pick the right size?"];
-  if (breed) L.push("Pet: " + breed);
-  if (neck) L.push(`Neck: ${neck} cm`);
-  if (chest) L.push(`Chest: ${chest} cm`);
-  if (weight) L.push(`Weight: ${weight} kg`);
-  window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(L.join("\n"))}`, "_blank", "noopener");
-});
 
 /* ------------------------------------------------------------------ hero video */
 const video = $("#heroVideo"), vToggle = $("#heroToggle");
 function setVideoUi() {
-  const paused = video.paused;
-  vToggle.setAttribute("aria-pressed", String(paused));
-  vToggle.setAttribute("aria-label", paused ? "Play video" : "Pause video");
-  $("use", vToggle).setAttribute("href", paused ? "#i-play" : "#i-pause");
+  vToggle.setAttribute("aria-label", video.paused ? "Play video" : "Pause video");
+  $("use", vToggle).setAttribute("href", video.paused ? "#i-play" : "#i-pause");
 }
 if (reducedMotion.matches) { video.removeAttribute("autoplay"); video.pause(); }
-else { const p = video.play(); if (p && p.catch) p.catch(() => {}); }
-vToggle.addEventListener("click", () => { if (video.paused) { const p = video.play(); if (p && p.catch) p.catch(() => {}); } else video.pause(); });
+else { const pr = video.play(); if (pr && pr.catch) pr.catch(() => {}); }
+vToggle.addEventListener("click", () => { if (video.paused) { const pr = video.play(); if (pr && pr.catch) pr.catch(() => {}); } else video.pause(); });
 video.addEventListener("play", setVideoUi); video.addEventListener("pause", setVideoUi);
 setVideoUi();
 
-/* ------------------------------------------------------------------ material layers */
-const layerStage = $("#layerStage");
-$$("[data-layer-btn]").forEach(b => b.addEventListener("click", () => {
-  const which = b.dataset.layerBtn;
-  layerStage.dataset.layer = which;
-  $$("[data-layer-btn]").forEach(o => o.setAttribute("aria-pressed", String(o === b)));
-  $$("[data-layer-panel]").forEach(p => { p.hidden = p.dataset.layerPanel !== which; });
-}));
+/* ------------------------------------------------------------------ why choose us */
+const CMP = [
+  ["Waterproof", "Sealed, non-porous coating.", "Soaks into the weave and stays there."],
+  ["Odor-Free", "Moisture and bacteria are blocked from soaking in.", "Trapped moisture brings the damp-collar smell."],
+  ["Wipe-Clean", "Wipes clean with a damp cloth in seconds.", "Needs a proper wash, then time to dry."],
+  ["Durability", "A high-tensile nylon core handles strong pulls.", ""],
+  ["Fade Resistance", "", ""],
+  ["Comfort", "A smooth matte finish glides without matting or chafing.", "A damp collar can irritate the skin underneath."],
+  ["Custom Name", "Their name in letter charms, AED 5 per letter.", ""]
+];
+$("#cmpRows").innerHTML = CMP.map(([f, yes, no]) => `<tr>
+  <th scope="row">${f}</th>
+  <td><span class="mark mark-yes">${icon("check")}</span><span class="sr">Yes.</span>${yes ? `<small>${yes}</small>` : ""}</td>
+  <td><span class="mark mark-no">${icon("cross")}</span><span class="sr">No.</span>${no ? `<small>${no}</small>` : ""}</td></tr>`).join("");
 
-/* ------------------------------------------------------------------ lightbox (tap to zoom) */
+/* ------------------------------------------------------------------ lightbox: size guide + enlarged graphics (zoom, pan, Esc) */
 const lbImg = $("#lbImg"), lbScroll = $("#lbScroll"), lbLevel = $("#lbLevel"), lbIn = $("#lbIn"), lbOut = $("#lbOut");
 const LB_STEPS = [1, 1.5, 2, 3, 4];
-let lbZoom = 1, lbBase = 0, lbOpener = null;
+let lbZoom = 1, lbBase = 0;
 function lbFit() {
-  const nw = lbImg.naturalWidth || 864, nh = lbImg.naturalHeight || 1231;
+  const nw = Number(lbImg.getAttribute("width")) || lbImg.naturalWidth || 864, nh = Number(lbImg.getAttribute("height")) || lbImg.naturalHeight || 1231;
   const cs = getComputedStyle(lbScroll);
   const availW = lbScroll.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
   const availH = lbScroll.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-  lbBase = Math.max(120, Math.min(availW, availH * nw / nh, nw * 1.5));
+  lbBase = Math.max(160, Math.min(availW, Math.max(availH * nw / nh, Math.min(availW, 560)), nw * 1.5));
 }
 function lbApply(focus) {
   const before = lbImg.getBoundingClientRect();
-  const fx = focus ? (focus.x - before.left) / before.width : .5, fy = focus ? (focus.y - before.top) / before.height : .5;
+  const fx = focus ? (focus.x - before.left) / before.width : .5, fy = focus ? (focus.y - before.top) / before.height : 0;
   lbImg.style.width = Math.round(lbBase * lbZoom) + "px";
   lbImg.classList.toggle("zoomed", lbZoom > 1);
   lbLevel.textContent = Math.round(lbZoom * 100) + "%";
   lbOut.disabled = lbZoom <= LB_STEPS[0]; lbIn.disabled = lbZoom >= LB_STEPS[LB_STEPS.length - 1];
-  const after = lbImg.getBoundingClientRect(), box = lbScroll.getBoundingClientRect();
-  const px = focus ? focus.x : box.left + box.width / 2, py = focus ? focus.y : box.top + box.height / 2;
-  lbScroll.scrollLeft += after.left + after.width * fx - px;
-  lbScroll.scrollTop += after.top + after.height * fy - py;
+  if (!focus) return;
+  const after = lbImg.getBoundingClientRect();
+  lbScroll.scrollLeft += after.left + after.width * fx - focus.x;
+  lbScroll.scrollTop += after.top + after.height * fy - focus.y;
 }
-function lbSet(z, focus) { lbZoom = Math.min(Math.max(z, LB_STEPS[0]), LB_STEPS[LB_STEPS.length - 1]); lbApply(focus); }
+function lbSet(z, focus) {
+  if (!focus) { const box = lbScroll.getBoundingClientRect(); focus = { x: box.left + box.width / 2, y: box.top + box.height / 2 }; }
+  lbZoom = Math.min(Math.max(z, LB_STEPS[0]), LB_STEPS[LB_STEPS.length - 1]); lbApply(focus);
+}
 function lbStep(dir, focus) {
   const i = LB_STEPS.findIndex(s => s >= lbZoom - .01);
   lbSet(LB_STEPS[Math.min(Math.max((i < 0 ? 0 : i) + dir, 0), LB_STEPS.length - 1)], focus);
 }
-function openLightbox(btn) {
-  lbOpener = btn;
-  lbImg.src = btn.dataset.lightbox; lbImg.alt = btn.dataset.lightboxAlt || "";
-  const inner = $("img", btn);
-  if (inner) { lbImg.width = inner.getAttribute("width"); lbImg.height = inner.getAttribute("height"); }
-  openDialog(lbDialog);
-  lbZoom = 1; lbFit(); lbApply();
-  if (!lbImg.complete) lbImg.addEventListener("load", () => { lbFit(); lbApply(); }, { once: true });
+function openLightbox({ src, alt, w, h, title, tip }) {
+  lbImg.src = src; lbImg.alt = alt || ""; lbImg.width = w; lbImg.height = h;
+  $("#lbTitle").textContent = title || "Image viewer";
+  $("#lbTip").hidden = !tip;
+  if (menuDialog.open) closeDialog(menuDialog);
+  openDialog(lbDialog, { stack: true });
+  lbZoom = 1; lbFit(); lbApply(); lbScroll.scrollTop = 0; lbScroll.scrollLeft = 0;
 }
-document.addEventListener("click", e => { const b = e.target.closest("[data-lightbox]"); if (b) openLightbox(b); });
+document.addEventListener("click", e => {
+  if (e.target.closest("[data-size-guide]")) {
+    e.preventDefault();
+    return openLightbox({ src: SIZE_CHART.src, alt: SIZE_CHART.alt, w: SIZE_CHART.w, h: SIZE_CHART.h, title: "Size Guide", tip: true });
+  }
+  const b = e.target.closest("[data-lightbox]");
+  if (b) openLightbox({ src: b.dataset.lightbox, alt: b.dataset.lightboxAlt, w: Number(b.dataset.lightboxW) || 1000, h: Number(b.dataset.lightboxH) || 1000, title: "Collar materials, up close" });
+});
 lbIn.addEventListener("click", () => lbStep(1));
 lbOut.addEventListener("click", () => lbStep(-1));
 let lbDragged = false;
@@ -791,7 +960,6 @@ lbScroll.addEventListener("click", e => {
   else closeDialog(lbDialog);                                                             // tap the dark area to close
 });
 lbScroll.addEventListener("wheel", e => {
-  if (!e.ctrlKey && !e.metaKey && lbZoom === 1 && lbScroll.scrollHeight <= lbScroll.clientHeight + 1) { e.preventDefault(); lbStep(e.deltaY < 0 ? 1 : -1, { x: e.clientX, y: e.clientY }); return; }
   if (e.ctrlKey || e.metaKey) { e.preventDefault(); lbSet(lbZoom * (e.deltaY < 0 ? 1.15 : 1 / 1.15), { x: e.clientX, y: e.clientY }); }
 }, { passive: false });
 lbScroll.addEventListener("keydown", e => {
@@ -822,53 +990,57 @@ lbScroll.addEventListener("pointermove", e => {
 });
 const lbEnd = e => { lbDrag = null; lbTouches.delete(e.pointerId); if (lbTouches.size < 2) lbPinch = null; if (e.pointerType !== "mouse") setTimeout(() => { lbDragged = false; }, 60); };
 ["pointerup", "pointercancel", "pointerleave"].forEach(t => lbScroll.addEventListener(t, lbEnd));
-lbDialog.addEventListener("close", () => { if (lbOpener && lbOpener.focus) lbOpener.focus({ preventScroll: true }); lbOpener = null; });
 window.addEventListener("resize", () => { if (lbDialog.open) { lbFit(); lbApply(); } });
 
-/* ------------------------------------------------------------------ reveal, parallax, active tab, header */
-const revealEls = $$("[data-reveal]");
-if ("IntersectionObserver" in window && !reducedMotion.matches) {
-  const ro = new IntersectionObserver(es => {
-    es.filter(e => e.isIntersecting).forEach((e, i) => { e.target.style.setProperty("--d", (i * 0.09) + "s"); e.target.classList.add("in"); ro.unobserve(e.target); });
-  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
-  revealEls.forEach(el => ro.observe(el));
-} else revealEls.forEach(el => el.classList.add("in"));
-
-const parallaxEls = $$("[data-parallax]");
-const head = $("#siteHead");
+/* ------------------------------------------------------------------ header, stage pills, bottom nav */
+const bar = $("#siteBar");
 let ticking = false;
 function onFrame() {
   ticking = false;
-  head.classList.toggle("scrolled", window.scrollY > Math.min(window.innerHeight * 0.55, 420));
-  if (reducedMotion.matches) return;
-  const vh = window.innerHeight;
-  parallaxEls.forEach(el => {
-    const r = el.parentElement.getBoundingClientRect();
-    if (r.bottom < 0 || r.top > vh) return;
-    const mid = (r.top + r.height / 2 - vh / 2) / vh;
-    el.style.transform = `translate3d(0, ${(mid * Number(el.dataset.parallax) * -100).toFixed(2)}%, 0) scale(1.06)`;
-  });
+  bar.classList.toggle("scrolled", window.scrollY > 24);
+  /* on phones the studio has its own order bar at the bottom, so the floating nav steps aside while the studio covers it */
+  const r = frame.getBoundingClientRect();
+  document.body.classList.toggle("in-studio", r.top < window.innerHeight - 170 && r.bottom > window.innerHeight - 86);
 }
-const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(onFrame); } };
-window.addEventListener("scroll", onScroll, { passive: true });
-window.addEventListener("resize", onScroll, { passive: true });
+const queueFrame = () => { if (!ticking) { ticking = true; requestAnimationFrame(onFrame); } };
+window.addEventListener("scroll", queueFrame, { passive: true });
+window.addEventListener("resize", queueFrame, { passive: true });
 onFrame();
 
 if ("IntersectionObserver" in window) {
+  /* which shop stage is on screen */
+  const pills = $$("#stageNav a"), stageSeen = new Map();
+  const po = new IntersectionObserver(es => {
+    es.forEach(e => stageSeen.set(e.target.id, e.isIntersecting));
+    let current = ""; STAGES.forEach(id => { if (stageSeen.get(id)) current = current || id; });
+    pills.forEach(a => {
+      const on = a.dataset.stage === current;
+      if (on) { a.setAttribute("aria-current", "true"); const nav = a.parentElement; if (nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: a.offsetLeft - nav.clientWidth / 2 + a.offsetWidth / 2, behavior: reducedMotion.matches ? "auto" : "smooth" }); }
+      else a.removeAttribute("aria-current");
+    });
+  }, { rootMargin: "-35% 0px -55% 0px" });
+  STAGES.forEach(id => { const el = document.getElementById(id); if (el) po.observe(el); });
+
   const tabLinks = $$(".tabbar a[data-tab]"), seen = new Map(), ids = ["top", "shop", "studio"];
   const so = new IntersectionObserver(es => {
     es.forEach(e => seen.set(e.target.id, e.isIntersecting));
-    let current = "";
-    ids.forEach(id => { if (seen.get(id)) current = id; });
+    let current = ""; ids.forEach(id => { if (seen.get(id)) current = id; });
     tabLinks.forEach(a => { if (a.dataset.tab === current) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
   }, { rootMargin: "-45% 0px -50% 0px" });
   ids.forEach(id => { const el = document.getElementById(id); if (el) so.observe(el); });
 }
 
+/* FAQ: one answer open at a time (for browsers without <details name>) */
+$$(".acc details").forEach(d => d.addEventListener("toggle", () => { if (d.open) $$(".acc details").forEach(o => { if (o !== d) o.open = false; }); }));
+
 $("#year").textContent = new Intl.DateTimeFormat("en", { year: "numeric" }).format(new Date());
 
 /* ------------------------------------------------------------------ boot */
 renderShop();
+document.dispatchEvent(new Event("pawstel:shop"));
 renderBag();
 window.addEventListener("storage", e => { if (e.key === STORE_KEY) { bag = loadBag(); renderBag(); } });
+
+/* small hooks for QA and for the console */
+window.PawstelShop = { get bag() { return bag; }, bagMath, orderText, openPopup, clear() { bag = []; saveBag(); renderBag(); } };
 })();

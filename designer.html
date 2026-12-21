@@ -14,7 +14,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pawstel · Design your dog's collar</title>
+<title>Pawstel · 3D Studio: design your dog's collar, leash, harness and holder</title>
 <meta name="description" content="Design your dog's Pawstel collar in 3D. Pastel, waterproof, personalised dog gear. UAE.">
 <meta name="theme-color" content="#FFF8F0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23B39CCB' d='M12 21s-7.5-4.6-9.6-9.3C.9 8.3 2.6 4.5 6.3 4.5c2.2 0 3.9 1.2 5.7 3.3 1.8-2.1 3.5-3.3 5.7-3.3 3.7 0 5.4 3.8 3.9 7.2C19.5 16.4 12 21 12 21z'/%3E%3C/svg%3E">
@@ -69,8 +69,8 @@ header.hero{text-align:center;padding:10px 6px 12px;position:relative}
 .wordmark{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:52px}
 .wordmark img{display:block;height:52px;width:auto;max-width:100%}
 .wordmark img[hidden]{display:none}
-.tagline{display:inline-block;margin:8px auto 0;padding:5px 14px;border-radius:999px;background:var(--paper);border:2px solid var(--lav);font-size:12.5px;font-weight:800;color:var(--ink2)}
-h1{font-family:var(--head);font-weight:600;font-size:clamp(22px,6.7vw,30px);line-height:1.12;margin:14px 0 0;color:var(--ink);letter-spacing:-.2px}
+.tagline{display:inline-block;margin:8px auto 0;padding:5px 14px;border-radius:999px;background:var(--paper);border:2px solid var(--lav);font-size:16px;font-weight:800;color:var(--ink2)}
+h1{font-family:var(--head);font-weight:600;font-size:clamp(28.5px,8.04vw,39px);line-height:1.12;margin:14px 0 0;color:var(--ink);letter-spacing:-.2px}
 h1 .u{background:linear-gradient(transparent 68%,rgba(171,148,196,.55) 68%,rgba(171,148,196,.55) 92%,transparent 92%);border-radius:4px;padding:0 2px}
 
 /* ---------- 3D stage ---------- */
@@ -89,10 +89,10 @@ h1 .u{background:linear-gradient(transparent 68%,rgba(171,148,196,.55) 68%,rgba(
 .stage.is3d .c2d{opacity:0;visibility:hidden}
 .stage .sp{position:absolute;color:var(--butter);width:18px;height:18px;animation:twinkle 3.2s ease-in-out infinite;pointer-events:none}
 .stage .sp svg{width:100%;height:100%;display:block;fill:currentColor}
-.hint{position:absolute;left:12px;bottom:8px;font-size:11.5px;font-weight:800;color:var(--ink-soft);background:rgba(255,255,255,.78);padding:4px 10px;border-radius:999px;display:none;align-items:center;gap:5px;pointer-events:none;transition:opacity .5s}
+.hint{position:absolute;left:12px;bottom:8px;font-size:15px;font-weight:800;color:var(--ink-soft);background:rgba(255,255,255,.78);padding:4px 10px;border-radius:999px;display:none;align-items:center;gap:5px;pointer-events:none;transition:opacity .5s}
 .stage.is3d .hint{display:inline-flex}
 .hint.gone{opacity:0}
-.size-tag{position:absolute;right:12px;bottom:8px;font-size:11.5px;font-weight:800;color:var(--ink2);background:rgba(255,255,255,.78);padding:4px 10px;border-radius:999px;pointer-events:none}
+.size-tag{position:absolute;right:12px;bottom:8px;font-size:15px;font-weight:800;color:var(--ink2);background:rgba(255,255,255,.78);padding:4px 10px;border-radius:999px;pointer-events:none}
 
 /* 2D fallback collar (also the placeholder while 3D loads) */
 .c2d{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:opacity .4s}
@@ -106,16 +106,16 @@ h1 .u{background:linear-gradient(transparent 68%,rgba(171,148,196,.55) 68%,rgba(
 .c2d-band::before{left:10px}.c2d-band::after{right:10px}
 .c2d-ring{position:absolute;left:0;top:12px;width:36px;height:50px;border-radius:50% 12px 12px 50%;border:7px solid var(--collar);filter:brightness(.93)}
 .c2d-band span.s{display:flex;text-shadow:none}.c2d-band span.s svg{width:1.05em;height:1.05em;filter:drop-shadow(0 3px 0 rgba(44,27,74,.14)) drop-shadow(0 5px 5px rgba(44,27,74,.18))}
-.c2d-note{position:absolute;left:0;right:0;bottom:36px;text-align:center;font-size:12px;font-weight:800;color:var(--ink-soft)}
+.c2d-note{position:absolute;left:0;right:0;bottom:36px;text-align:center;font-size:15.5px;font-weight:800;color:var(--ink-soft)}
 .c2d-buckle{position:absolute;right:0;top:0;bottom:0;width:23%;border-radius:12px;background-color:var(--collar);
   background-image:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 40%,rgba(44,27,74,.22));box-shadow:inset 0 0 0 2px rgba(255,255,255,.3)}
 .c2d-buckle::before{content:"";position:absolute;left:-16px;top:9px;bottom:9px;width:24px;border-radius:8px;background-color:var(--collar);background-image:linear-gradient(180deg,rgba(255,255,255,.3),rgba(44,27,74,.2))}
-.c2d-buckle::after{content:"♥";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.6);font-size:20px}
+.c2d-buckle::after{content:"♥";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.6);font-size:26px}
 
 /* letter chips */
 .chips{display:flex;justify-content:center;align-items:center;gap:5px;padding:9px 10px 11px;min-height:60px;border-top:2px dashed var(--line);background:rgba(255,255,255,.6)}
 .chip{
-  flex:0 1 38px;min-width:0;height:40px;border-radius:13px;font-family:var(--head);font-weight:700;font-size:21px;line-height:1;color:var(--ink);
+  flex:0 1 38px;min-width:0;height:40px;border-radius:13px;font-family:var(--head);font-weight:700;font-size:27.5px;line-height:1;color:var(--ink);
   background:var(--c);box-shadow:inset 0 -4px 0 rgba(44,27,74,.13),inset 0 2px 0 rgba(255,255,255,.55),0 3px 8px -3px rgba(56,40,88,.35);
   transition:transform .14s ease,background-color .2s;
 }
@@ -123,63 +123,63 @@ h1 .u{background:linear-gradient(transparent 68%,rgba(171,148,196,.55) 68%,rgba(
 .chip:active{transform:scale(.9) translateY(2px)}
 .chip.pop{animation:pop .32s cubic-bezier(.3,1.6,.5,1)}
 @keyframes pop{0%{transform:scale(.7)}100%{transform:scale(1)}}
-.chips-empty{font-size:13px;color:var(--ink-soft);font-weight:700}
+.chips-empty{font-size:17px;color:var(--ink-soft);font-weight:700}
 .chip.shape{display:grid;place-items:center;padding:0}.chip.shape svg{width:74%;height:74%;max-width:28px;display:block}
 svg.shp{display:block}
-.place-tag{text-align:center;font-size:12px;font-weight:800;color:var(--ink2);background:rgba(255,255,255,.6);padding:0 10px 9px;margin-top:-4px}
+.place-tag{text-align:center;font-size:15.5px;font-weight:800;color:var(--ink2);background:rgba(255,255,255,.6);padding:0 10px 9px;margin-top:-4px}
 .place-tag[hidden]{display:none}
 
 /* ---------- cards ---------- */
 .card{background:var(--paper);border-radius:var(--r-lg);padding:16px 16px 18px;margin-top:12px;box-shadow:var(--shadow);border:1.5px solid var(--line)}
-.card h2{font-family:var(--head);font-weight:600;font-size:18.5px;margin:0 0 12px;display:flex;align-items:center;gap:8px;color:var(--ink)}
-.card h2 .num{width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;font-size:14px;font-weight:700;background:var(--lav-soft);color:var(--ink2);flex:none}
-.card h2 .sel{margin-left:auto;font-family:var(--body);font-size:13px;font-weight:800;color:var(--ink-soft)}
-.note{font-size:12.5px;color:var(--ink-soft);margin:10px 0 0;font-weight:700}
+.card h2{font-family:var(--head);font-weight:600;font-size:24px;margin:0 0 12px;display:flex;align-items:center;gap:8px;color:var(--ink)}
+.card h2 .num{width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;font-size:18px;font-weight:700;background:var(--lav-soft);color:var(--ink2);flex:none}
+.card h2 .sel{margin-left:auto;font-family:var(--body);font-size:17px;font-weight:800;color:var(--ink-soft)}
+.note{font-size:16px;color:var(--ink-soft);margin:10px 0 0;font-weight:700}
 
 .name-row{position:relative}
 #nameInput{
   width:100%;height:60px;border-radius:20px;border:2.5px solid var(--lav);background:var(--cream2);
-  font-family:var(--head);font-weight:700;font-size:28px;letter-spacing:.14em;text-align:center;color:var(--ink);
+  font-family:var(--head);font-weight:700;font-size:36.5px;letter-spacing:.14em;text-align:center;color:var(--ink);
   text-transform:uppercase;padding:0 58px;outline:none;transition:border-color .2s,box-shadow .2s;
 }
-#nameInput::placeholder{color:#B9AACF;letter-spacing:.06em;font-weight:500;font-size:19px;text-transform:none}
+#nameInput::placeholder{color:#B9AACF;letter-spacing:.06em;font-weight:500;font-size:24.5px;text-transform:none}
 #nameInput:focus{border-color:var(--lilac);box-shadow:0 0 0 5px rgba(171,148,196,.28)}
-.counter{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:12.5px;font-weight:800;color:var(--ink-soft);background:#fff;border-radius:999px;padding:3px 8px;border:1.5px solid var(--line)}
-.name-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;font-size:12.5px;color:var(--ink-soft);font-weight:700}
-.pill-butter{background:var(--butter);color:var(--ink);font-weight:800;font-size:12px;padding:4px 11px;border-radius:999px;white-space:nowrap}
+.counter{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:16px;font-weight:800;color:var(--ink-soft);background:#fff;border-radius:999px;padding:3px 8px;border:1.5px solid var(--line)}
+.name-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;font-size:16px;color:var(--ink-soft);font-weight:700}
+.pill-butter{background:var(--butter);color:var(--ink);font-weight:800;font-size:15.5px;padding:4px 11px;border-radius:999px;white-space:nowrap}
 
 .charm-pick{margin-top:14px;padding-top:12px;border-top:2px dashed var(--line)}
-.charm-pick h3{font-family:var(--head);font-weight:600;font-size:16.5px;margin:0;display:flex;align-items:baseline;gap:8px;color:var(--ink)}
-.charm-pick h3 small{font-family:var(--body);font-size:12px;font-weight:800;color:var(--ink-soft)}
+.charm-pick h3{font-family:var(--head);font-weight:600;font-size:21.5px;margin:0;display:flex;align-items:baseline;gap:8px;color:var(--ink)}
+.charm-pick h3 small{font-family:var(--body);font-size:15.5px;font-weight:800;color:var(--ink-soft)}
 .slot{margin-top:11px}
-.slot-l{font-size:13px;font-weight:800;color:var(--ink2);margin-bottom:6px;display:flex;justify-content:space-between;gap:8px}
+.slot-l{font-size:17px;font-weight:800;color:var(--ink2);margin-bottom:6px;display:flex;justify-content:space-between;gap:8px}
 .slot-l .slot-v{color:var(--ink-soft)}
 .shape-row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .shape-btn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0 5px;border-radius:16px;background:var(--cream2);border:2.5px solid var(--line);
-  font-size:11px;font-weight:800;color:var(--ink2);transition:border-color .18s,background .18s,transform .12s}
+  font-size:14.5px;font-weight:800;color:var(--ink2);transition:border-color .18s,background .18s,transform .12s}
 .shape-btn:active{transform:scale(.94)}
 .shape-btn svg{width:30px;height:30px;color:#BFB2D3}
 .shape-btn[aria-pressed="true"]{background:#fff;border-color:var(--ink2);box-shadow:0 6px 14px -8px rgba(56,40,88,.5)}
 .shape-btn[aria-pressed="true"] svg{color:var(--c,#BFB2D3);filter:drop-shadow(0 1.5px 0 rgba(44,27,74,.28))}
-.col-row{display:flex;align-items:center;gap:10px;margin-top:9px;font-size:12px;font-weight:800;color:var(--ink-soft)}
+.col-row{display:flex;align-items:center;gap:10px;margin-top:9px;font-size:15.5px;font-weight:800;color:var(--ink-soft)}
 .col-row[hidden]{display:none}
 .cdot{width:38px;height:38px;border-radius:50%;background:var(--c);box-shadow:inset 0 -4px 0 rgba(44,27,74,.1),inset 0 2px 0 rgba(255,255,255,.5),0 0 0 1.5px rgba(44,27,74,.12);transition:transform .14s}
 .cdot:active{transform:scale(.9)}
 .cdot[aria-pressed="true"]{box-shadow:inset 0 -4px 0 rgba(44,27,74,.1),0 0 0 3px #fff,0 0 0 5.5px var(--ink2)}
 .place{margin-top:12px;padding-top:12px;border-top:2px dashed var(--line)}
 .place[hidden]{display:none}
-.place-q{font-family:var(--head);font-weight:600;font-size:16px;margin-bottom:8px;color:var(--ink)}
-.place .seg button{font-size:13.5px;height:40px;padding:0 4px}
+.place-q{font-family:var(--head);font-weight:600;font-size:21px;margin-bottom:8px;color:var(--ink)}
+.place .seg button{font-size:17.5px;height:40px;padding:0 4px}
 .photos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .photo{position:relative;margin:10px 0 0;border-radius:18px;overflow:hidden;background:#fff;border:2px solid var(--line);animation:pop .3s cubic-bezier(.3,1.4,.5,1)}
 .photo.leash{grid-column:1}.photo.harness{grid-column:2}
 .photo img{display:block;width:100%;height:150px;object-fit:cover;background:#fff}
-.photo figcaption{font-size:11.5px;font-weight:800;color:var(--ink2);padding:6px 8px 7px;line-height:1.2}
-.photo figcaption small{display:block;font-size:10.5px;color:var(--ink-soft);font-weight:800}
-.photo-x{position:absolute;right:6px;top:6px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.92);border:1.5px solid var(--line);font:800 17px/1 var(--body);color:var(--ink2);display:grid;place-items:center}
+.photo figcaption{font-size:15px;font-weight:800;color:var(--ink2);padding:6px 8px 7px;line-height:1.2}
+.photo figcaption small{display:block;font-size:13.5px;color:var(--ink-soft);font-weight:800}
+.photo-x{position:absolute;right:6px;top:6px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.92);border:1.5px solid var(--line);font:800 22px/1 var(--body);color:var(--ink2);display:grid;place-items:center}
 
 .swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 4px}
-.swatch{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--ink2);padding:3px 0;border-radius:14px}
+.swatch{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:15.5px;font-weight:800;color:var(--ink2);padding:3px 0;border-radius:14px}
 .swatch .dot{
   width:46px;height:46px;border-radius:50%;background:var(--c);position:relative;
   box-shadow:inset 0 -5px 0 rgba(44,27,74,.1),inset 0 3px 0 rgba(255,255,255,.5),0 0 0 1.5px rgba(44,27,74,.1),0 5px 10px -5px rgba(56,40,88,.45);
@@ -191,59 +191,59 @@ svg.shp{display:block}
 .swatches.dim .swatch .dot{opacity:.8}
 
 .seg{display:flex;background:var(--lav-soft);border-radius:999px;padding:4px;gap:2px}
-.seg button{flex:1;height:42px;border-radius:999px;font-weight:800;font-size:14.5px;color:var(--ink2);transition:background .18s,box-shadow .18s,transform .12s;white-space:nowrap}
+.seg button{flex:1;height:42px;border-radius:999px;font-weight:800;font-size:19px;color:var(--ink2);transition:background .18s,box-shadow .18s,transform .12s;white-space:nowrap}
 .seg button:active{transform:scale(.95)}
-.seg button[data-s="XS"]{flex:1.9;line-height:1.05}.seg button .cats{font-size:10.5px;font-weight:800;color:var(--ink-soft)}
+.seg button[data-s="XS"]{flex:1.9;line-height:1.05}.seg button .cats{font-size:13.5px;font-weight:800;color:var(--ink-soft)}
 .seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 3px 10px -3px rgba(56,40,88,.35),inset 0 0 0 2px var(--lilac)}
 .mode{margin-bottom:14px}
-.mix-tag{display:none;margin:-4px 0 12px;font-size:12.5px;font-weight:800;color:var(--ink2);background:#FFF3C9;border-radius:12px;padding:6px 11px}
+.mix-tag{display:none;margin:-4px 0 12px;font-size:16px;font-weight:800;color:var(--ink2);background:#FFF3C9;border-radius:12px;padding:6px 11px}
 .mix-tag.on{display:block}
 
 .addons{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .addon{position:relative;text-align:left;border-radius:20px;padding:13px 12px 12px;background:var(--cream2);border:2.5px solid var(--line);transition:border-color .18s,background .18s,transform .12s;display:flex;flex-direction:column;gap:7px}
 .addon:active{transform:scale(.97)}
-.addon .ico{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:22px;color:var(--ink)}
+.addon .ico{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:28.5px;color:var(--ink)}
 .addon.leash .ico,.addon.harness .ico{background:var(--collar)}
-.addon .t{font-family:var(--head);font-weight:600;font-size:17px;line-height:1.1}
-.addon .p{display:inline-block;align-self:flex-start;font-weight:800;font-size:13px;padding:3px 10px;border-radius:999px;background:#fff;border:1.5px solid var(--line)}
-.addon .p small{font-size:10px;font-weight:800;margin-right:2px}
-.addon .tick{position:absolute;right:11px;top:11px;width:26px;height:26px;border-radius:50%;border:2.5px solid var(--lav);background:#fff;display:grid;place-items:center;color:transparent;font-size:14px;transition:all .18s}
+.addon .t{font-family:var(--head);font-weight:600;font-size:22px;line-height:1.1}
+.addon .p{display:inline-block;align-self:flex-start;font-weight:800;font-size:17px;padding:3px 10px;border-radius:999px;background:#fff;border:1.5px solid var(--line)}
+.addon .p small{font-size:13px;font-weight:800;margin-right:2px}
+.addon .tick{position:absolute;right:11px;top:11px;width:26px;height:26px;border-radius:50%;border:2.5px solid var(--lav);background:#fff;display:grid;place-items:center;color:transparent;font-size:18px;transition:all .18s}
 .addon[aria-pressed="true"]{background:#fff;border-color:var(--ink2);box-shadow:0 8px 18px -10px rgba(56,40,88,.5)}
 .addon[aria-pressed="true"] .tick{background:var(--ink2);border-color:var(--ink2);color:#fff}
-.trio-note{margin-top:12px;border-radius:16px;padding:10px 12px;font-size:13px;font-weight:800;background:var(--lav-soft);color:var(--ink2);display:flex;gap:8px;align-items:center}
+.trio-note{margin-top:12px;border-radius:16px;padding:10px 12px;font-size:17px;font-weight:800;background:var(--lav-soft);color:var(--ink2);display:flex;gap:8px;align-items:center}
 .trio-note.on{background:linear-gradient(100deg,#FCE0E9,#FFF3C9 55%,#DDF3E8);color:var(--ink)}
-.trio-note svg{font-size:17px;color:var(--blush)}
+.trio-note svg{font-size:22px;color:var(--blush)}
 
 .summary .rows{margin:0;padding:0;list-style:none}
-.summary .rows li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:15px;font-weight:700;border-bottom:1.5px dashed var(--line)}
+.summary .rows li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:19.5px;font-weight:700;border-bottom:1.5px dashed var(--line)}
 .summary .rows li span:last-child{font-weight:800;white-space:nowrap}
-.summary .rows li small{display:block;font-size:12px;color:var(--ink-soft);font-weight:700}
+.summary .rows li small{display:block;font-size:15.5px;color:var(--ink-soft);font-weight:700}
 .total-row{display:flex;justify-content:space-between;align-items:baseline;padding-top:12px;font-family:var(--head)}
-.total-row .l{font-size:17px;font-weight:600}
-.total-row .v{font-size:30px;font-weight:700;letter-spacing:-.3px}
-.badge-delivery{display:inline-flex;align-items:center;gap:7px;background:#F7E6B0;color:var(--ink);font-weight:800;font-size:13px;padding:6px 13px;border-radius:999px}
-.badge-delivery svg{font-size:17px}
+.total-row .l{font-size:22px;font-weight:600}
+.total-row .v{font-size:39px;font-weight:700;letter-spacing:-.3px}
+.badge-delivery{display:inline-flex;align-items:center;gap:7px;background:#F7E6B0;color:var(--ink);font-weight:800;font-size:17px;padding:6px 13px;border-radius:999px}
+.badge-delivery svg{font-size:22px}
 .summary-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
-.design-line{font-size:12.5px;color:var(--ink-soft);font-weight:700}
+.design-line{font-size:16px;color:var(--ink-soft);font-weight:700}
 
-.btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:54px;border-radius:999px;font-family:var(--head);font-weight:600;font-size:17.5px;transition:transform .12s,box-shadow .18s;text-decoration:none}
+.btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:54px;border-radius:999px;font-family:var(--head);font-weight:600;font-size:23px;transition:transform .12s,box-shadow .18s;text-decoration:none}
 .btn:active{transform:scale(.97) translateY(1px)}
 .btn-wa{background:linear-gradient(180deg,#4FE38C,var(--wa));color:var(--wa-ink);box-shadow:inset 0 2px 0 rgba(255,255,255,.5),inset 0 -4px 0 rgba(8,54,28,.16),0 0 0 4px rgba(168,224,200,.55),0 12px 22px -10px rgba(37,211,102,.75)}
-.btn-wa svg{font-size:23px}
+.btn-wa svg{font-size:30px}
 .btn-share{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2.5px var(--lav),0 8px 16px -10px rgba(56,40,88,.4);margin-top:14px}
-.btn-share svg{font-size:19px;color:var(--ink2)}
+.btn-share svg{font-size:24.5px;color:var(--ink2)}
 .btn[disabled]{opacity:.6;pointer-events:none}
 
 /* ---------- trust + footer ---------- */
 .trust{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:22px;text-align:center}
-.trust div{font-size:11.5px;font-weight:800;line-height:1.2;color:var(--ink2)}
+.trust div{font-size:15px;font-weight:800;line-height:1.2;color:var(--ink2)}
 .trust .tc{width:54px;height:54px;border-radius:50%;margin:0 auto 7px;display:grid;place-items:center;border:3px solid #fff;box-shadow:0 5px 12px -6px rgba(56,40,88,.4);color:var(--ink)}
 .trust .tc svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 footer{margin-top:24px;text-align:center}
 .links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.links a{display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border-radius:999px;background:#fff;border:2px solid var(--lav);color:var(--ink);font-weight:800;font-size:14px;text-decoration:none}
-.links a svg{font-size:18px;color:var(--ink2)}
-footer p{font-size:12.5px;color:var(--ink-soft);font-weight:700;margin:14px 0 0}
+.links a{display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border-radius:999px;background:#fff;border:2px solid var(--lav);color:var(--ink);font-weight:800;font-size:18px;text-decoration:none}
+.links a svg{font-size:23.5px;color:var(--ink2)}
+footer p{font-size:16px;color:var(--ink-soft);font-weight:700;margin:14px 0 0}
 
 /* ---------- sticky order bar ---------- */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:0 8px;pointer-events:none}
@@ -252,46 +252,46 @@ footer p{font-size:12.5px;color:var(--ink-soft);font-weight:700;margin:14px 0 0}
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:26px 26px 0 0;border:1.5px solid var(--line);border-bottom:0;
   box-shadow:0 -12px 30px -14px rgba(56,40,88,.35)}
 .bar .tot{flex:none;min-width:98px}
-.bar .tot .k{font-size:11px;font-weight:800;color:var(--ink-soft);display:flex;align-items:center;gap:4px;white-space:nowrap}
-.bar .tot .k svg{color:#C79A12;font-size:13px}
-.bar .tot .v{font-family:var(--head);font-weight:700;font-size:25px;line-height:1.1;white-space:nowrap}
+.bar .tot .k{font-size:14.5px;font-weight:800;color:var(--ink-soft);display:flex;align-items:center;gap:4px;white-space:nowrap}
+.bar .tot .k svg{color:#C79A12;font-size:17px}
+.bar .tot .v{font-family:var(--head);font-weight:700;font-size:32.5px;line-height:1.1;white-space:nowrap}
 .bump{animation:bump .3s cubic-bezier(.3,1.6,.5,1)}
 @keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.1)}100%{transform:scale(1)}}
-.bar .btn{flex:1;height:56px;font-size:16.5px}
+.bar .btn{flex:1;height:56px;font-size:21.5px}
 
 /* ---------- toast + fallback sheet ---------- */
 .toast{position:fixed;left:50%;bottom:calc(var(--bar-h) + 22px + env(safe-area-inset-bottom));z-index:40;transform:translate(-50%,24px);opacity:0;pointer-events:none;
-  background:var(--ink);color:#fff;font-weight:800;font-size:14.5px;padding:13px 20px;border-radius:999px;box-shadow:0 14px 30px -10px rgba(44,27,74,.6);
+  background:var(--ink);color:#fff;font-weight:800;font-size:19px;padding:13px 20px;border-radius:999px;box-shadow:0 14px 30px -10px rgba(44,27,74,.6);
   transition:transform .3s cubic-bezier(.3,1.4,.5,1),opacity .25s;max-width:calc(100vw - 28px);text-align:center}
 .toast.on{transform:translate(-50%,0);opacity:1}
 .sheet-bg{position:fixed;inset:0;z-index:50;background:rgba(44,27,74,.45);display:flex;align-items:flex-end;justify-content:center;padding:12px}
 .sheet-bg[hidden]{display:none}
 .sheet{width:100%;max-width:440px;background:var(--cream);border-radius:26px;padding:18px 16px 16px;box-shadow:0 20px 50px rgba(44,27,74,.4)}
-.sheet h3{font-family:var(--head);font-weight:600;font-size:19px;margin:0 0 4px}
-.sheet p{font-size:13.5px;margin:0 0 10px;color:var(--ink-soft);font-weight:700}
-.sheet textarea{width:100%;height:210px;border-radius:16px;border:2px solid var(--lav);background:#fff;padding:12px;font:600 13.5px/1.45 var(--body);color:var(--ink);resize:none;-webkit-user-select:text;user-select:text}
+.sheet h3{font-family:var(--head);font-weight:600;font-size:24.5px;margin:0 0 4px}
+.sheet p{font-size:17.5px;margin:0 0 10px;color:var(--ink-soft);font-weight:700}
+.sheet textarea{width:100%;height:210px;border-radius:16px;border:2px solid var(--lav);background:#fff;padding:12px;font:600 17.5px/1.45 var(--body);color:var(--ink);resize:none;-webkit-user-select:text;user-select:text}
 .sheet .row{display:flex;gap:8px;margin-top:10px}
-.sheet .row .btn{height:48px;font-size:15.5px;margin:0}
+.sheet .row .btn{height:48px;font-size:20px;margin:0}
 /* order sheet: picture + actions */
 .sheet.order{position:relative;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow-y:auto;-webkit-overflow-scrolling:touch;padding-top:16px}
-.sheet-x{position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:50%;background:#fff;border:2px solid var(--line);font:800 20px/1 var(--body);color:var(--ink2);display:grid;place-items:center}
+.sheet-x{position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:50%;background:#fff;border:2px solid var(--line);font:800 26px/1 var(--body);color:var(--ink2);display:grid;place-items:center}
 .sheet.order h3{padding-right:40px}
 .order-img{display:block;width:100%;max-height:52vh;object-fit:contain;border-radius:18px;background:#fff;border:2px solid var(--line);margin:4px 0 10px;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
-.steps{margin:0 0 6px;padding:0 0 0 20px;font-size:13.5px;font-weight:700;color:var(--ink2);line-height:1.45}
+.steps{margin:0 0 6px;padding:0 0 0 20px;font-size:17.5px;font-weight:700;color:var(--ink2);line-height:1.45}
 .steps li{margin:2px 0}
 .sheet .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.sheet .grid2 .btn{height:46px;font-size:14.5px;margin:0;padding:0 8px}
+.sheet .grid2 .btn{height:46px;font-size:19px;margin:0;padding:0 8px}
 .sheet .grid2 .btn[hidden]{display:none}
-.sheet .btn-wa.full{display:flex;width:100%;height:52px;margin-top:10px;font-size:16px}
-.btn-ziina{display:flex;width:100%;height:50px;margin-top:8px;font-size:15.5px;background:#fff;border:2.5px solid var(--ink2);color:var(--ink)}
+.sheet .btn-wa.full{display:flex;width:100%;height:52px;margin-top:10px;font-size:21px}
+.btn-ziina{display:flex;width:100%;height:50px;margin-top:8px;font-size:20px;background:#fff;border:2.5px solid var(--ink2);color:var(--ink)}
 .btn-ziina[hidden],.zi-note[hidden]{display:none}
-.zi-note{font-size:12.5px !important;margin:6px 0 0 !important}
+.zi-note{font-size:16px !important;margin:6px 0 0 !important}
 .sheet details{margin-top:10px}
-.sheet summary{font-size:13px;font-weight:800;color:var(--ink-soft);cursor:pointer}
+.sheet summary{font-size:17px;font-weight:800;color:var(--ink-soft);cursor:pointer}
 .sheet details textarea{margin-top:8px;height:180px}
 .sheet.view .steps,.sheet.view #sheetWa{display:none}
 body.order-view #orderBtn,body.order-view #orderPicBtn{display:none !important}
-.linkbtn{display:block;margin:10px auto 0;background:none;border:0;font:800 13.5px var(--body);color:var(--ink2);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px}
+.linkbtn{display:block;margin:10px auto 0;background:none;border:0;font:800 17.5px var(--body);color:var(--ink2);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px}
 
 @media (max-height:640px){.stage-card{position:relative;top:0}}
 @media (min-width:700px){
@@ -305,13 +305,13 @@ body.order-view #orderBtn,body.order-view #orderPicBtn{display:none !important}
 /* compact first screen: logo, 3D, name field and both "Before / After the name" rows fit above the always-on Order bar */
 header.hero{padding:2px 6px 4px}
 .wordmark{min-height:40px}.wordmark img{height:40px}
-.tagline{margin:4px auto 0;padding:3px 12px;font-size:11.5px}
-h1{font-size:clamp(20px,5.6vw,25px);margin:6px 0 0}
+.tagline{margin:4px auto 0;padding:3px 12px;font-size:15px}
+h1{font-size:clamp(26px,6.72vw,32.5px);margin:6px 0 0}
 .stage{height:clamp(175px,22vh,210px)}
 .chips{padding:6px 10px 7px;min-height:50px}
 .card{padding:12px 14px 14px;margin-top:10px}
-.card h2{margin:0 0 8px;font-size:17.5px}
-#nameInput{height:50px;font-size:26px}
+.card h2{margin:0 0 8px;font-size:23px}
+#nameInput{height:50px;font-size:34px}
 .name-meta{margin-top:6px}
 .charm-pick{margin-top:9px;padding-top:8px}
 .slot{margin-top:7px}
@@ -327,6 +327,49 @@ h1{font-size:clamp(20px,5.6vw,25px);margin:6px 0 0}
 .col-row>span{display:none}
 .col-row .cdot{width:28px;height:28px}
 .slot:has(.col-row:not([hidden])) .slot-v{display:none}
+
+/* ---------- v4: bigger controls, bundle pricing, poop bag holder, two-column studio when embedded on desktop ---------- */
+body{font-size:16px}
+.seg button{height:48px}
+.place .seg button{height:46px}
+.seg button[data-s="XS"]{flex:2.3}
+.swatches{gap:14px 4px}
+.shape-btn{padding:6px 0 5px}
+.card h2{flex-wrap:wrap}
+.card h2 .sel{margin-left:auto}
+.addons{grid-template-columns:1fr 1fr}
+.addon.holder{grid-column:1/-1;flex-direction:row;align-items:center;gap:12px;padding-right:48px}
+.addon.holder .ico{background:var(--holder,#A9D4F5);flex:none}
+.addon.holder .t{flex:1}
+.addon .p s{font-weight:800;opacity:.6;margin-right:4px}
+.addon .p.deal{background:#FBE8A6;border-color:#3B2822;color:#3B2822}
+.holder-cols{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:12px;padding:10px 12px;border-radius:16px;background:var(--cream2);border:2px dashed var(--line);font-size:15px;font-weight:800;color:var(--ink2)}
+.holder-cols[hidden]{display:none}
+.holder-cols .cdot{width:40px;height:40px}
+.holder-cols .hc-name{margin-left:auto;color:var(--ink-soft)}
+.summary .rows li.bundle span:first-child{font-family:var(--head);font-weight:600}
+.summary .rows li s{font-weight:700;opacity:.6;margin-right:6px}
+.summary .rows li.save{border-bottom:0;background:#FBE8A6;border-radius:14px;padding:9px 12px;margin-top:8px;color:#3B2822}
+.total-row .v s{font-size:.55em;font-weight:600;opacity:.6;margin-right:8px}
+.bar .tot .v s{display:block;font-size:.5em;font-weight:700;opacity:.6;line-height:1}
+.bar .tot{min-width:112px}
+@media (min-width:900px){
+  body.pawstel-embed main.app{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);column-gap:18px;align-items:start;padding:14px 18px 110px !important}
+  body.pawstel-embed .stage-card{grid-column:1;grid-row:1 / span 12;position:sticky;top:14px;margin-top:0}
+  body.pawstel-embed .stage{height:min(56vh,460px)}
+  body.pawstel-embed main.app > .card{grid-column:2}
+  body.pawstel-embed main.app > .card:first-of-type{margin-top:0}
+  body.pawstel-embed .bar-in{max-width:720px}
+}
+/* embedded order bar: total on the left, two equal buttons, nothing overlaps at any width */
+.bar-in.embed-dual{display:flex;flex-wrap:nowrap;gap:10px;align-items:center}
+.bar-in.embed-dual .tot{flex:0 0 auto;display:block;min-width:112px}
+.bar-in.embed-dual .btn{flex:1 1 0;width:auto;min-width:0;height:52px;padding:0 12px;font-size:17px;white-space:nowrap}
+@media (max-width:520px){
+  .bar-in.embed-dual{flex-wrap:wrap}
+  .bar-in.embed-dual .tot{flex:1 1 100%;display:flex;justify-content:space-between;align-items:center}
+  .bar .tot .v s{display:inline;margin-right:8px}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
 }
@@ -432,21 +475,28 @@ window.PAWSTEL_LOGO="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAjAAAAC6CAMAA
 
   <!-- 5 add-ons -->
   <section class="card">
-    <h2><span class="num">5</span>Make it a set</h2>
+    <h2><span class="num">5</span>Make it a set <span class="sel">bundle prices apply by themselves</span></h2>
     <div class="addons">
       <button type="button" class="addon leash" id="addLeash" aria-pressed="false">
         <span class="tick"><svg class="i"><use href="#i-check"/></svg></span>
         <span class="ico" aria-hidden="true">🦮</span>
         <span class="t">Matching leash</span>
-        <span class="p"><small>AED</small>79</span>
+        <span class="p" id="priceLeash"><small>AED</small>79</span>
       </button>
       <button type="button" class="addon harness" id="addHarness" aria-pressed="false">
         <span class="tick"><svg class="i"><use href="#i-check"/></svg></span>
         <span class="ico" aria-hidden="true">🎀</span>
         <span class="t">Matching harness</span>
-        <span class="p"><small>AED</small>130</span>
+        <span class="p" id="priceHarness"><small>AED</small>130</span>
+      </button>
+      <button type="button" class="addon holder" id="addHolder" aria-pressed="false">
+        <span class="tick"><svg class="i"><use href="#i-check"/></svg></span>
+        <span class="ico" aria-hidden="true">🦴</span>
+        <span class="t">Squishy poop bag holder<small style="display:block;font-family:var(--body);font-size:13px;font-weight:800;color:var(--ink-soft);margin-top:2px">Bone-shaped, with 2 free charms</small></span>
+        <span class="p" id="priceHolder"><small>AED</small>59</span>
       </button>
     </div>
+    <div class="holder-cols" id="holderCols" role="group" aria-label="Poop bag holder colour" hidden><span>Holder colour</span><span class="hc-name" id="holderColName">Sky Blue</span></div>
     <div class="photos" id="photos"></div>
     <div class="trio-note" id="trioNote" aria-live="polite"></div>
     <div class="place" id="placeBox" hidden>
@@ -524,6 +574,7 @@ window.PAWSTEL_LOGO="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAjAAAAC6CAMAA
 <!-- =====================================================================
      1) APP LOGIC (works without WebGL)
      ===================================================================== -->
+<script src="pricing.js"></script>
 <script>
 /* WhatsApp: the Order button opens Yasmina's chat (+971 54 344 4881) with the full order already typed.
    The customer still taps Send; a web page cannot send for them or attach a picture to the link.
@@ -537,7 +588,23 @@ const WEBSITE_URL  = "https://pawstel.sitesplaced.site/";
    Leave empty = no Pay button. Never put a guessed or placeholder link here. */
 const ZIINA_URL = "";
 
-const PRICES = { COLLAR: 105, LETTER: 5, LEASH: 79, HARNESS: 130, TRIO: 290 };
+/* Prices and bundles come from the shared engine in pricing.js (also used by the shop and the bag). */
+const PP = window.PawstelPricing;
+const PRICES = { COLLAR: PP.SINGLES.collar, LETTER: PP.LETTER, LEASH: PP.SINGLES.leash, HARNESS: PP.SINGLES.harness, HOLDER: PP.SINGLES.holder };
+/* Bone-shaped squishy poop bag holder: its own colours, 2 free charms (bear + flower) clipped on. */
+const HOLDER_COLOURS = [
+  { name: "Sky Blue", hex: "#9FCDF0" },
+  { name: "Lilac",    hex: "#C9B6EA" },
+  { name: "Mint",     hex: "#BCE6CF" },
+  { name: "Yellow",   hex: "#F7DC62" }
+];
+const HOLDER_HEX = {}; HOLDER_COLOURS.forEach(c => HOLDER_HEX[c.name] = c.hex);
+const HOLDER_CODE = { "Sky Blue": "s", "Lilac": "l", "Mint": "m", "Yellow": "y" };
+const unitsOf = s => ({ collar: 1, leash: s.leash ? 1 : 0, harness: s.harness ? 1 : 0, holder: s.holder ? 1 : 0 });
+const PART_WORD = { collar: "collar", leash: "leash", harness: "harness", holder: "poop bag holder" };
+function addonWords(s) { const a = []; if (s.leash) a.push("leash"); if (s.harness) a.push("harness"); if (s.holder) a.push("poop bag holder"); return a; }
+const addonNote = s => "+ matching " + addonWords(s).join(" + ");
+function addonLabel(s, p) { const a = addonWords(s); return !a.length ? "None" : p.bundleNames.length ? p.bundleNames.join(" + ") : "Matching " + a.join(" + "); }
 const MAX_LETTERS = 10;
 
 /* In-stock colours only (Dec 2026), sampled from the real product photos. Gear = collar, leash, harness. Charms = the 4 silicone colours. */
@@ -676,20 +743,20 @@ const placeLabel = s => { const a = placeItems(s).join(" + "); return a.charAt(0
 function calcPrice(s, leash, harness) {
   if (!s || typeof s !== "object") s = { name: s, leash, harness };
   const letters = sanitizeName(s.name).length, shapes = (s.sStart ? 1 : 0) + (s.sEnd ? 1 : 0), n = letters + shapes;
-  const items = [];
-  if (s.leash && s.harness) {
-    items.push({ label: "Trio set", sub: "Collar + leash + harness", amount: PRICES.TRIO });
-  } else {
-    items.push({ label: "Collar", amount: PRICES.COLLAR });
-    if (s.leash)   items.push({ label: "Leash",   amount: PRICES.LEASH });
-    if (s.harness) items.push({ label: "Harness", amount: PRICES.HARNESS });
-  }
+  /* the cheapest mix of bundles + single items for what is switched on (collar is always in) */
+  const deal = PP.describe(unitsOf(s)), items = [];
+  deal.bundles.forEach(b => {
+    const parts = PP.KINDS.filter((k, i) => b.units[i]).map(k => PART_WORD[k]).join(" + ");
+    items.push({ label: b.name, sub: parts.charAt(0).toUpperCase() + parts.slice(1), amount: b.price, was: b.was, bundle: true });
+  });
+  PP.KINDS.forEach(k => { if (deal.singles[k]) items.push({ label: k === "holder" ? "Poop bag holder" : k.charAt(0).toUpperCase() + k.slice(1), sub: k === "holder" ? s.holderCol + ", 2 free charms" : "", amount: PP.SINGLES[k] }); });
   /* every item that carries the name needs its own set of charms; a charm is always AED 5 */
   const where = n ? placeItems(s) : ["collar"], each = "AED " + PRICES.LETTER + " each";
   const mix = shapes ? (letters ? letters + " letter" + (letters > 1 ? "s" : "") + " + " : "") + shapes + " shape" + (shapes > 1 ? "s" : "") + ", " : "";
   if (where.length === 1 && where[0] === "collar") items.push({ label: "Charms × " + n, sub: n ? mix + each : "", amount: n * PRICES.LETTER });
   else where.forEach(w => items.push({ label: "Charms on " + w + " × " + n, sub: (where.length === 1 ? mix : "") + each, amount: n * PRICES.LETTER }));
-  return { letters, shapes, charms: n, where, items, total: items.reduce((a, i) => a + i.amount, 0), trio: !!(s.leash && s.harness) };
+  const total = items.reduce((a, i) => a + i.amount, 0);
+  return { letters, shapes, charms: n, where, items, total, original: total + deal.saving, saving: deal.saving, deal, bundleNames: deal.names, trio: !!(s.leash && s.harness) };
 }
 const aed = v => "AED " + v;
 const rainbowAt = i => RAINBOW[i % RAINBOW.length];
@@ -704,6 +771,7 @@ const state = {
   size: "M",
   leash: false,
   harness: false,
+  holder: false, holderCol: "Sky Blue",   // bone-shaped squishy poop bag holder
   sStart: "", sStartCol: "Butter",   // shape charm before the name ("" = none)
   sEnd: "",   sEndCol: "Butter",     // shape charm after the name
   place: "collar",                   // collar | leash | all (= collar + leash) : where the name & charms go
@@ -740,6 +808,7 @@ function normPlace()   {                        // valid places: collar, leash, 
 }
 function toggle(k)     { state.legacyHarness = false; state[k] = !state[k]; if (state[k] && typeof photoOff === "object") photoOff[k] = false; normPlace(); edit(); }
 function setPlace(p)   { state.legacyHarness = false; state.place = p; normPlace(); edit(); }
+function setHolderColour(c) { if (HOLDER_HEX[c]) { state.holderCol = c; edit(); } }
 const slotKey = slot => slot === "start" ? "sStart" : "sEnd";
 function setShape(slot, type) {
   if (type && !SHAPE[type]) return;
@@ -775,10 +844,12 @@ function buildSummary(s, meta) {
   if (p.charms && placeShown(s)) L.push("Name & charms go on: " + placeLabel(s));
   L.push("Collar colour: " + s.collar);
   L.push("Size: " + sizeLabel(s.size));
-  L.push("Add-ons: " + (p.trio ? "Trio set (collar + leash + harness)" : s.leash ? "Matching leash" : s.harness ? "Matching harness" : "None"));
+  L.push("Add-ons: " + (addonWords(s).length ? "Matching " + addonWords(s).join(" + ") : "None"));
+  if (s.holder) L.push("Poop bag holder colour: " + s.holderCol + " (2 free charms)");
   if (s.leash || s.harness) L.push((s.leash && s.harness ? "Leash & harness" : s.leash ? "Leash" : "Harness") + " colour: " + s.collar + ", matching the collar");
   L.push("");
-  p.items.forEach(it => L.push(it.label + (it.sub ? " (" + it.sub + ")" : "") + ": " + aed(it.amount)));
+  p.items.forEach(it => L.push(it.label + (it.sub ? " (" + it.sub + ")" : "") + ": " + aed(it.amount) + (it.was ? " instead of " + aed(it.was) : "")));
+  if (p.saving) L.push("Bundle applied: " + p.bundleNames.join(" + ") + ". You save " + aed(p.saving));
   L.push("Total: " + aed(p.total));
   L.push("Free UAE delivery");
   if (meta && meta.link) { L.push(""); L.push("See my design & order picture:"); L.push(meta.link); }
@@ -800,7 +871,7 @@ const MIN_T = 29440800, MAX_T = 68000000;        // minutes since 1970: 1 Jan 20
 function encodeOrder(s, meta) {
   const name = s.name || "-";
   const lets = s.name ? s.letters.map(c => LETTER_CODE[c]).join("") : "-";
-  const flags = (s.leash ? 1 : 0) + (s.harness ? 2 : 0);
+  const flags = String((s.leash ? 1 : 0) + (s.harness ? 2 : 0) + (s.holder ? 4 : 0)) + (s.holder ? HOLDER_CODE[s.holderCol] : "");
   const sh = (s.sStart ? SHAPE_CODE[s.sStart] + LETTER_CODE[s.sStartCol] : "xx") + (s.sEnd ? SHAPE_CODE[s.sEnd] + LETTER_CODE[s.sEndCol] : "xx");
   const where = (s.name || s.sStart || s.sEnd) ? placeItems(s) : ["collar"];
   const pc = where.length > 1 ? "a" : where[0].charAt(0);
@@ -816,11 +887,11 @@ function decodeOrder(str) {
   const collar = fromCode(COLLAR_CODE, cc); if (!collar) return null;
   const lets = lc === "-" ? "" : lc;
   if (!/^[lbyp]*$/.test(lets) || lets.length !== name.length || (lc === "-") !== !name) return null;
-  if (!/^[0-4]$/.test(si) || !/^[0-3]$/.test(fl)) return null;
+  if (!/^[0-4]$/.test(si) || !/^([0-3]|[4-7][slmy])$/.test(fl)) return null;
   if (!/^[2-9A-HJ-NP-Z]{5}$/.test(id)) return null;
   if (!/^[0-9a-z]{1,8}$/.test(tm)) return null;
   const t = parseInt(tm, 36); if (!(t >= MIN_T && t <= MAX_T)) return null;
-  const s = { name, collar, letters: lets.split("").map(c => fromCode(LETTER_CODE, c)), size: SIZES[+si], leash: !!(+fl & 1), harness: !!(+fl & 2),
+  const s = { name, collar, letters: lets.split("").map(c => fromCode(LETTER_CODE, c)), size: SIZES[+si], leash: !!(+fl[0] & 1), harness: !!(+fl[0] & 2), holder: !!(+fl[0] & 4), holderCol: fromCode(HOLDER_CODE, fl[1]) || "Sky Blue",
               sStart: "", sStartCol: "Butter", sEnd: "", sEndCol: "Butter", place: "collar", legacyHarness: false };
   if (v === "2") {
     const sh = f[6], pc = f[7];
@@ -842,7 +913,7 @@ function orderLink(s, meta) { return pageBase() + "?o=" + encodeOrder(s, meta); 
 
 /* expose for the 3D module and for quick self-checks in the console */
 window.Pawstel = {
-  state, PRICES, COLLAR_COLOURS, LETTER_COLOURS, RAINBOW, HEX, SIZES,
+  state, PRICES, COLLAR_COLOURS, LETTER_COLOURS, HOLDER_COLOURS, HOLDER_HEX, RAINBOW, HEX, SIZES, unionPts, setHolderColour,
   SHAPES, SHAPE, shapeGeo, shapeSvg, GLYPHS, pawPads, charmSeq, placeItems, placeLabel, ASSETS: window.PAWSTEL_ASSETS || {},
   sanitizeName, calcPrice, buildSummary, encodeOrder, decodeOrder, setName, setCollar, setMode, setSingle, cycleLetter, setSize, toggle,
   setShape, setShapeColour, cycleShape, setPlace,
@@ -893,6 +964,14 @@ $("modeSingle").addEventListener("click", () => setMode("single"));
 $("modeRainbow").addEventListener("click", () => setMode("rainbow"));
 $("addLeash").addEventListener("click", () => toggle("leash"));
 $("addHarness").addEventListener("click", () => toggle("harness"));
+$("addHolder").addEventListener("click", () => toggle("holder"));
+HOLDER_COLOURS.forEach(c => {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "cdot"; b.dataset.c = c.name; b.style.setProperty("--c", c.hex);
+  b.setAttribute("aria-label", c.name); b.title = c.name; b.setAttribute("aria-pressed", "false");
+  b.addEventListener("click", () => setHolderColour(c.name));
+  $("holderCols").insertBefore(b, $("holderColName"));
+});
 
 /* charm picker: None / Heart / Star / Paw / Flower + one of the 4 charm colours, for each end of the name */
 const NONE_SVG = '<svg class="shp" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="8.2"/><path d="M6.300 17.700 17.700 6.300"/></g></svg>';
@@ -922,8 +1001,9 @@ $("photos").addEventListener("click", e => {
 let prevKey = null, prevSeq = [], prevTotal = null, prevPlaceKey = null, prevPhotoKey = null;
 const PLACE_OPTS = { collar: "Collar", leash: "Leash", harness: "Harness" };
 function renderUI(s) {
-  const p = calcPrice(s), seq = charmSeq(s), addOn = s.leash || s.harness;
+  const p = calcPrice(s), seq = charmSeq(s), addOn = s.leash || s.harness || s.holder;
   document.documentElement.style.setProperty("--collar", HEX[s.collar]);
+  document.documentElement.style.setProperty("--holder", HOLDER_HEX[s.holderCol]);
 
   // chips (rebuilt only when the charms change, recoloured otherwise)
   const chips = $("chips"), ids = seq.map(c => c.shape || c.ch), key = ids.join(",");
@@ -961,7 +1041,7 @@ function renderUI(s) {
     ? '<span class="s" style="color:' + HEX[c.col] + '">' + shapeSvg(c.shape) + "</span>"
     : '<span style="color:' + HEX[c.col] + '">' + c.ch + "</span>").join("");
   $("c2dNote").textContent = addOn
-    ? (p.trio ? "+ matching leash + harness" : s.leash ? "+ matching leash" : "+ matching harness") + (seq.length && placeShown(s) ? " · name on " + placeLabel(s).toLowerCase() : "")
+    ? addonNote(s) + (seq.length && placeShown(s) ? " · name on " + placeLabel(s).toLowerCase() : "")
     : "";
 
   // name
@@ -997,13 +1077,28 @@ function renderUI(s) {
   // add-ons
   $("addLeash").setAttribute("aria-pressed", String(s.leash));
   $("addHarness").setAttribute("aria-pressed", String(s.harness));
-  const tn = $("trioNote"), save = PRICES.COLLAR + PRICES.LEASH + PRICES.HARNESS - PRICES.TRIO;
-  tn.classList.toggle("on", p.trio);
-  tn.innerHTML = '<svg class="i"><use href="#i-heart"/></svg><span>' + (p.trio
-    ? "Trio set unlocked: collar + leash + harness for AED " + PRICES.TRIO + ". You save AED " + save + "."
-    : (s.leash || s.harness)
-      ? "Add the " + (s.leash ? "harness" : "leash") + " too and it becomes the Trio set for AED " + PRICES.TRIO + "."
-      : "Pick both for the Trio set: AED " + PRICES.TRIO + " instead of AED " + (PRICES.TRIO + save) + ".") + "</span>";
+  $("addHolder").setAttribute("aria-pressed", String(s.holder));
+  $("holderCols").hidden = !s.holder;
+  $("holderColName").textContent = s.holderCol;
+  Array.prototype.forEach.call($("holderCols").querySelectorAll(".cdot"), b => b.setAttribute("aria-pressed", String(b.dataset.c === s.holderCol)));
+  /* live bundle urgency: each add-on shows what it really costs on top of what is already picked */
+  const units = unitsOf(s), tn = $("trioNote");
+  let bestNext = null;
+  [["leash", "priceLeash"], ["harness", "priceHarness"], ["holder", "priceHolder"]].forEach(pair => {
+    const k = pair[0], without = Object.assign({}, units); without[k] = 0;
+    const m = PP.marginal(without, k), el = $(pair[1]), dealOn = !units[k] && m.price < m.single;   // picked items show their list price; the saving is in the note and the summary
+    el.classList.toggle("deal", dealOn);
+    el.innerHTML = dealOn ? "<s><small>AED</small>" + m.single + "</s><small>AED</small>" + m.price : "<small>AED</small>" + m.single;
+    el.setAttribute("aria-label", dealOn ? "AED " + m.price + " instead of AED " + m.single : "AED " + m.single);
+    if (!units[k] && dealOn && m.unlocks && (!bestNext || m.saving > bestNext.saving)) bestNext = m;
+  });
+  tn.classList.toggle("on", p.saving > 0);
+  tn.innerHTML = '<svg class="i"><use href="#i-heart"/></svg><span>' + (p.saving > 0
+    ? p.bundleNames.join(" + ") + " applied: " + aed(p.total - p.charms * PRICES.LETTER * p.where.length) + " instead of " + aed(p.original - p.charms * PRICES.LETTER * p.where.length) + ". You save " + aed(p.saving) + "."
+      + (bestNext ? " Add the " + PART_WORD[bestNext.kind] + " for " + aed(bestNext.price) + " to unlock the " + bestNext.unlocks.name + "." : "")
+    : bestNext
+      ? "Bundle price unlocked! Add the " + PART_WORD[bestNext.kind] + " for " + aed(bestNext.price) + " instead of " + aed(bestNext.single) + " (" + bestNext.unlocks.name + ")."
+      : "Add a leash, harness or holder and the best bundle price is applied for you.") + "</span>";
 
   // real product photos of the chosen colour (only when the build step has inlined them)
   const A = window.PAWSTEL_ASSETS || {}, shots = [];
@@ -1043,10 +1138,12 @@ function renderUI(s) {
 
   // summary
   $("rows").innerHTML = p.items.map(it =>
-    "<li><span>" + it.label + (it.sub ? "<small>" + it.sub + "</small>" : "") + "</span><span>" + aed(it.amount) + "</span></li>").join("");
+    "<li" + (it.bundle ? ' class="bundle"' : "") + "><span>" + it.label + (it.sub ? "<small>" + it.sub + "</small>" : "") + "</span><span>" + (it.was ? "<s>" + aed(it.was) + "</s>" : "") + aed(it.amount) + "</span></li>").join("")
+    + (p.saving ? '<li class="save"><span>You save with ' + p.bundleNames.join(" + ") + "</span><span>" + aed(p.saving) + "</span></li>" : "");
   $("designLine").textContent = s.collar + " collar · Size " + sizeLabel(s.size) + (placeShown(s) && seq.length ? " · name on " + placeLabel(s).toLowerCase() : "");
-  const t = aed(p.total);
-  $("total").textContent = t; $("total2").textContent = t;
+  const t = aed(p.total), was = p.saving ? "<s>" + aed(p.original) + "</s>" : "";
+  $("total").innerHTML = was + t; $("total2").innerHTML = was + t;
+  $("total").dataset.total = p.total;
   if (prevTotal !== null && prevTotal !== p.total) {
     const el = $("total"); el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump");
   }
@@ -1101,7 +1198,7 @@ function copyText(text, onFail) {
   return ok || !!pending;
 }
 let lastOrder = null;
-const designKey = s => [s.name, s.collar, s.letters.join(","), s.size, s.leash, s.harness, s.sStart, s.sStartCol, s.sEnd, s.sEndCol, placeItems(s).join("+")].join("|");
+const designKey = s => [s.name, s.collar, s.letters.join(","), s.size, s.leash, s.harness, s.holder, s.holderCol, s.sStart, s.sStartCol, s.sEnd, s.sEndCol, placeItems(s).join("+")].join("|");
 function prepareOrder(reuse) {
   // the same design keeps the same order id, so the text, the link and the picture always match
   if (reuse && lastOrder && lastOrder.key === designKey(state)) return lastOrder;
@@ -1278,9 +1375,9 @@ function drawCollar2D(ctx, cx, cy, w, s) {     // used when the 3D snapshot is u
     ctx.fillStyle = "rgba(44,27,74,.2)"; ctx.fillText(c.ch, x0 + i * step, cy + fs * .1);
     ctx.fillStyle = HEX[c.col]; ctx.fillText(c.ch, x0 + i * step, cy + fs * .03);
   });
-  if (s.leash || s.harness) {
+  if (s.leash || s.harness || s.holder) {
     ctx.font = "800 " + Math.round(w * .036) + "px Nunito, sans-serif"; ctx.fillStyle = "#6A5A8C";
-    ctx.fillText((p.trio ? "+ matching leash + harness" : s.leash ? "+ matching leash" : "+ matching harness") + (p.charms && placeShown(s) ? "  ·  name on " + placeLabel(s).toLowerCase() : ""), cx, y + h + w * .09);
+    ctx.fillText(addonNote(s) + (p.charms && placeShown(s) ? "  ·  name on " + placeLabel(s).toLowerCase() : ""), cx, y + h + w * .09);
   }
   ctx.restore();
 }
@@ -1323,7 +1420,7 @@ function buildShareCard() {
 
   // detail pills
   const pills = [[s.collar + (s.leash || s.harness ? "" : " collar"), HEX[s.collar]], ["Size " + sizeLabel(s.size), "#EFE7F8"]];
-  if (p.trio) pills.push(["Trio set", "#FCD3E0"]); else { if (s.leash) pills.push(["+ Leash", "#CFEFE0"]); if (s.harness) pills.push(["+ Harness", "#E4D0EE"]); }
+  if (p.bundleNames.length) pills.push([p.bundleNames[0], "#FCD3E0"]); else { if (s.leash) pills.push(["+ Leash", "#CFEFE0"]); if (s.harness) pills.push(["+ Harness", "#E4D0EE"]); if (s.holder) pills.push(["+ Holder", HOLDER_HEX[s.holderCol]]); }
   ctx.font = "800 34px Nunito, sans-serif"; ctx.textBaseline = "middle";
   const ws = pills.map(pl => ctx.measureText(pl[0]).width + 60), gap = 18, tot = ws.reduce((a, b) => a + b, 0) + gap * (pills.length - 1);
   let x = W / 2 - tot / 2;
@@ -1454,7 +1551,7 @@ function buildOrderCard(meta) {
   label("Size", top + oSize); value(sizeLabel(s.size), VX, top + oSize);
   // add-ons
   label("Add-ons", top + oAdd);
-  value(p.trio ? "Trio set: collar + leash + harness" : s.leash ? "Matching leash" : s.harness ? "Matching harness" : "None", VX, top + oAdd);
+  value(addonLabel(s, p) + (s.holder && !p.bundleNames.length ? " (" + s.holderCol + ")" : ""), VX, top + oAdd);
   if (s.leash || s.harness) {
     ctx.font = "700 26px Nunito, sans-serif"; ctx.fillStyle = SOFT; ctx.textAlign = "left";
     ctx.fillText((s.leash && s.harness ? "Leash & harness" : s.leash ? "Leash" : "Harness") + " in " + s.collar + ", matching the collar", VX, top + oAddNote);
@@ -2007,6 +2104,64 @@ function init() {
   const sets = { collar: makeSet(collar), leash: makeSet(leash), harness: makeSet(harness) };
   const allCharms = sets.collar.concat(sets.leash, sets.harness);
 
+  /* ---------- bone-shaped squishy poop bag holder (modelled on the real one): puffy rounded bone, charm holes,
+     a silver oval carabiner on a short strap loop, and 2 clip-on charms (a bear face and a yellow / white flower) ---------- */
+  const holder = new THREE.Group(); holder.visible = false; collar.add(holder);
+  const holderMat = matte(0.74), holderHoleMat = matte(0.9);
+  const solid = (hex, r) => { const m = matte(r || 0.6); m.color.set(hex); m.emissive.copy(m.color).multiplyScalar(EMISSIVE_LIFT); return m; };
+  const HOLD_S = 0.78, HOLD_Y = -1.5; let holderBorn = -1e9;
+  (function buildHolder() {
+    const body = new THREE.Group(); holder.add(body);
+    /* silhouette: four round knobs joined by a fat middle, traced as the outer edge of overlapping circles */
+    const circles = [[-0.62, 0.3, 0.37], [-0.62, -0.3, 0.37], [0.62, 0.3, 0.37], [0.62, -0.3, 0.37], [0, 0, 0.45], [-0.32, 0, 0.43], [0.32, 0, 0.43]];
+    const outline = P.unionPts(circles, 200, 5).map(p => new THREE.Vector2(p[0], p[1]));
+    const DEPTH = 0.2, BT = 0.15, BS = 0.14;
+    const geo = new THREE.ExtrudeGeometry(new THREE.Shape(outline), { depth: DEPTH, steps: 1, curveSegments: 12, bevelEnabled: true, bevelThickness: BT, bevelSize: BS, bevelOffset: -BS, bevelSegments: 8 });
+    geo.translate(0, 0, -DEPTH / 2); geo.computeVertexNormals();
+    body.add(new THREE.Mesh(geo, holderMat));
+    const FRONT = DEPTH / 2 + BT, on = (mesh, x, y, z) => { mesh.position.set(x, y, z); body.add(mesh); return mesh; };
+    /* circular charm holes, front and back (a shade darker, like looking into the holder) */
+    [[-0.2, 0.22], [0.12, 0.27], [0.46, 0.2], [-0.5, -0.2], [-0.16, -0.14], [0.58, -0.1], [0.3, 0.02]].forEach(h => {
+      [1, -1].forEach(side => {
+        const d = on(new THREE.Mesh(new THREE.CircleGeometry(0.068, 28), holderHoleMat), h[0] * side, h[1], side * (FRONT + 0.002));
+        if (side < 0) d.rotation.y = Math.PI;
+        const rim = on(new THREE.Mesh(new THREE.TorusGeometry(0.068, 0.014, 8, 28), holderMat), h[0] * side, h[1], side * (FRONT - 0.004));
+        rim.scale.z = 0.6;
+      });
+    });
+    /* moulded loop on top, the silver oval carabiner and the short strap loop it clips to */
+    on(new THREE.Mesh(new THREE.TorusGeometry(0.115, 0.045, 12, 32), holderMat), 0.1, 0.5, 0);
+    const clip = new THREE.Group(); clip.position.set(0.1, 0.56, 0); clip.rotation.z = -0.2; body.add(clip);
+    const oval = []; for (let i = 0; i < 40; i++) { const a = i / 40 * Math.PI * 2, c = Math.cos(a), sn = Math.sin(a); oval.push(new THREE.Vector3(0.125 * Math.sign(c) * Math.pow(Math.abs(c), 0.75), 0.3 + 0.3 * Math.sign(sn) * Math.pow(Math.abs(sn), 0.6), 0)); }
+    clip.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(oval, true), 80, 0.024, 10, true), metalMat));
+    const gate = new THREE.Mesh(new THREE.CylinderGeometry(0.017, 0.017, 0.36, 10), metalMat); gate.position.set(0.085, 0.3, 0); gate.rotation.z = 0.2; clip.add(gate);
+    const loop = new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.03, 10, 40), bandMat);          // short strap loop, in the gear colour
+    loop.position.set(0, 0.72, 0); loop.scale.set(0.82, 1.2, 3.2); loop.rotation.y = Math.PI / 2; clip.add(loop);
+    /* charm 1: bear face */
+    const navy = solid("#4658AE", 0.55), pink = solid("#F6A9C6", 0.55), dark = solid("#2C2450", 0.5), white = solid("#FFFFFF", 0.5), yellow = solid("#F8DA4E", 0.55);
+    const ball = (r, mat, sx, sy, sz) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 28, 18), mat); m.scale.set(sx || 1, sy || 1, sz || 1); return m; };
+    const bear = new THREE.Group(); bear.position.set(-0.6, 0.27, FRONT - 0.01); bear.rotation.z = 0.12; body.add(bear);
+    bear.add(ball(0.2, navy, 1, 0.94, 0.42));
+    [-1, 1].forEach(sx => {
+      const ear = ball(0.085, navy, 1, 1, 0.5); ear.position.set(sx * 0.155, 0.15, 0.01); bear.add(ear);
+      const inner = ball(0.045, pink, 1, 1, 0.4); inner.position.set(sx * 0.155, 0.15, 0.045); bear.add(inner);
+      const eye = ball(0.026, dark, 1, 1, 0.6); eye.position.set(sx * 0.082, 0.045, 0.082); bear.add(eye);
+    });
+    const muzzle = ball(0.1, pink, 1, 0.82, 0.5); muzzle.position.set(0, -0.055, 0.06); bear.add(muzzle);
+    const nose = ball(0.032, dark, 1.2, 0.8, 0.6); nose.position.set(0, -0.025, 0.11); bear.add(nose);
+    /* charm 2: yellow flower with a white centre */
+    const flower = new THREE.Group(); flower.position.set(0.2, -0.24, FRONT - 0.01); flower.rotation.z = -0.2; body.add(flower);
+    for (let i = 0; i < 5; i++) { const a = Math.PI / 2 + i * Math.PI * 2 / 5, pt = ball(0.1, yellow, 1, 1, 0.4); pt.position.set(0.115 * Math.cos(a), 0.115 * Math.sin(a), 0); flower.add(pt); }
+    const eyeC = ball(0.075, white, 1, 1, 0.6); eyeC.position.set(0, 0, 0.03); flower.add(eyeC);
+    holder.rotation.set(0.04, 0.2, 0.1);
+    holder.scale.setScalar(HOLD_S);
+  })();
+  function setHolderColour(hex) {
+    const base = new THREE.Color(hex);
+    tint(holderMat, base);
+    tint(holderHoleMat, base.clone().offsetHSL(0, 0.06, -0.2));
+  }
+
   /* ---------- layout ---------- */
   let R = R0, BW = BAND_H, curSize = null, curKey = null;
   const place = (obj, th, rad) => { obj.position.set(rad * Math.sin(th), 0, rad * Math.cos(th)); obj.rotation.y = th; };
@@ -2067,7 +2222,9 @@ function init() {
   }
   function layoutAddons(s) {
     leash.visible = !!s.leash; harness.visible = !!s.harness;
-    shadow.visible = !s.leash && !s.harness;
+    if (!!s.holder !== holder.visible) { holder.visible = !!s.holder; if (holder.visible) holderBorn = performance.now(); }
+    holder.position.set(-(R + 0.62), HOLD_Y, 0.25);               // hangs low on the left, clear of the leash and harness
+    shadow.visible = !s.leash && !s.harness && !s.holder;
     ringPivot.rotation.y = s.leash ? 0 : -1.42;                    // lies back over the strap; swings out when the leash is clipped on
     harness.position.set(s.leash ? -0.75 : 0.35, HARN_Y, HARN_Z);
   }
@@ -2086,8 +2243,9 @@ function init() {
   const tanF = Math.tan(THREE.MathUtils.degToRad(FOV / 2));
   function frameGoal(s, aspect) {
     let halfW = Math.max(R0, R) + 0.5, ty = -0.04, halfH = 0.95;   // follows the collar size so L / XL hardware is never cropped
-    if (s.leash || s.harness) {
+    if (s.leash || s.harness || s.holder) {
       let yMin = -0.6; const yMax = 0.78;
+      if (s.holder) { yMin = Math.min(yMin, HOLD_Y - 0.62); halfW = Math.max(halfW, R + 0.62 + 0.92); }
       if (s.leash) { yMin = Math.min(yMin, leashBottom); const lx = leash.position.x; halfW = Math.max(halfW, Math.abs(lx + 3.5 * leashDir) + 0.25, Math.abs(lx) + 0.4); }
       if (s.harness) { yMin = Math.min(yMin, HARN_Y - HARN_H * HARN_S); halfW = Math.max(halfW, (s.leash ? 0.75 : 0.35) + 1.4 * HARN_S + 0.2); }
       yMin -= 0.3;                                                   // room for the labels at the bottom of the stage
@@ -2107,6 +2265,7 @@ function init() {
     const now = performance.now();
     if (s.size !== curSize) { curSize = s.size; layoutCollar(s.size); }
     setCollarColour(P.HEX[s.collar]);
+    setHolderColour(P.HOLDER_HEX[s.holderCol]);
     layoutAddons(s);
     const k = [s.name, s.letters.join(","), s.sStart, s.sStartCol, s.sEnd, s.sEndCol, P.placeItems(s).join("+"), s.leash, s.harness].join("|");
     if (k !== curKey) {
@@ -2165,7 +2324,8 @@ function init() {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     const still = reduceMotion.matches;
     /* with a leash / harness in the picture the set sways gently instead of turning right round, so it all stays readable */
-    const set = leash.visible || harness.visible, sway = set && !still && !returning && now > holdUntil;
+    const set = leash.visible || harness.visible || holder.visible, sway = set && !still && !returning && now > holdUntil;
+    if (holder.visible) { const kh = still ? 1 : Math.min(1, (now - holderBorn) / 460); holder.scale.setScalar(HOLD_S * (kh >= 1 ? 1 : 0.5 + 0.5 * easeOutBack(kh))); }
     if ((returning || sway) && !dragging) {                     // ease the camera round to the front view
       const want = HOME.az + (sway ? 0.36 * Math.sin(now / 1000 * 0.55) : 0);
       let d = want - controls.getAzimuthalAngle();
@@ -2195,6 +2355,7 @@ function init() {
     const keep = { pos: camera.position.clone(), quat: camera.quaternion.clone(), aspect: camera.aspect, pr: renderer.getPixelRatio() };
     const size = renderer.getSize(new THREE.Vector2());
     tweens.forEach(t => { t.mat.color.copy(t.target); t.mat.emissive.copy(t.target).multiplyScalar(EMISSIVE_LIFT); });
+    if (holder.visible) holder.scale.setScalar(HOLD_S);
     allCharms.forEach(m => { if (m.visible) { if (m.userData.t) { m.material.color.copy(m.userData.t); m.material.emissive.copy(m.userData.t).multiplyScalar(EMISSIVE_LIFT); } m.scale.setScalar(m.userData.s); } });
     renderer.setPixelRatio(1); renderer.setSize(w, h, false);
     camera.aspect = w / h; camera.updateProjectionMatrix();
@@ -2214,7 +2375,7 @@ function init() {
   canvas.addEventListener("webglcontextrestored", () => { stage.classList.add("is3d"); P.scene = api; });
 
   /* ---------- boot: build the gear and show it (charm outlines are embedded) ---------- */
-  const api = { snapshot, camera, collar, letters: sets.collar, sets, leash, harness, hardware: hw, renderer, scene, ready: false };
+  const api = { snapshot, camera, collar, letters: sets.collar, sets, leash, harness, holder, hardware: hw, renderer, scene, ready: false };
   P.subscribe(sync);
   font = true;                                     // charm outlines are embedded: no font download, render right away
   sync(P.state);
@@ -2240,7 +2401,7 @@ body.pawstel-embed { background: transparent !important; }
 .btn-bag-embed:hover { filter: brightness(1.06); transform: translateY(-1px); }
 .bar-in.embed-dual { display: flex; gap: 8px; align-items: center; }
 .bar-in.embed-dual .tot { flex: 1; min-width: 0; }
-.bar-in.embed-dual .btn { flex: 0 0 auto; padding: 0 18px; height: 46px; font-size: 14px; }
+.bar-in.embed-dual .btn { flex: 0 0 auto; padding: 0 18px; height: 46px; font-size: 18px; }
 @media (max-width: 520px) {
   .bar-in.embed-dual { flex-wrap: wrap; }
   .bar-in.embed-dual .tot { flex: 1 1 100%; display: flex; justify-content: space-between; align-items: center; }
@@ -2265,28 +2426,23 @@ body.pawstel-embed { background: transparent !important; }
       orderBtn.textContent = "WhatsApp";
       addBagBtn.addEventListener("click", function() {
         try {
-          const totalText = (document.getElementById("total")?.textContent || "AED 105").replace(/[^0-9.]/g, "");
-          const price = Number(totalText) || 105;
-          const nameVal = (document.getElementById("nameInput")?.value || "").trim().toUpperCase();
-          const collarCol = document.getElementById("collarSel")?.textContent || "Lilac Dream";
-          const letterCol = document.getElementById("letterSel")?.textContent || "Rainbow";
-          const activeSizeBtn = document.querySelector("#sizes button[aria-pressed='true']");
-          const sizeVal = activeSizeBtn ? activeSizeBtn.textContent.trim() : "M";
-          const addLeash = document.getElementById("addLeash")?.getAttribute("aria-pressed") === "true";
-          const addHarness = document.getElementById("addHarness")?.getAttribute("aria-pressed") === "true";
-          const rows = Array.from(document.querySelectorAll("#rows li")).map(li => li.textContent.replace(/\s+/g, " ").trim());
+          /* The parent bag prices everything with pricing.js, so the studio only says what was designed. */
+          const S = state, pr = calcPrice(S), where = pr.charms ? placeItems(S) : [];
+          const charmsOn = k => where.indexOf(k) >= 0 ? pr.charms : 0;
+          const parts = [{ kind: "collar", charms: charmsOn("collar") }];
+          if (S.leash) parts.push({ kind: "leash", charms: charmsOn("leash") });
+          if (S.harness) parts.push({ kind: "harness", charms: charmsOn("harness") });
+          if (S.holder) parts.push({ kind: "holder", color: S.holderCol, charms: 0 });
+          const fancy = S.mode === "custom" || pr.shapes > 0;
           const item = {
             id: "custom-3d-" + Date.now(),
-            name: nameVal ? ("Custom 3D Collar — " + nameVal) : "Custom 3D Pawstel Collar",
-            price: price,
-            qty: 1,
-            color: collarCol,
-            size: sizeVal,
-            petName: nameVal || "No name",
-            letterStyle: letterCol,
-            addons: [addLeash ? "Matching Leash" : null, addHarness ? "Matching Harness" : null].filter(Boolean),
-            summaryLines: rows,
-            image: "assets/gallery/01.jpg",
+            parts: parts,
+            color: S.collar,
+            size: S.size,
+            petName: S.name,
+            letterStyle: S.mode === "rainbow" ? "Rainbow mix" : S.mode === "single" ? S.single : "Custom mix",
+            charmText: fancy ? charmText(S).replace(/[^\x20-\x7E]+/g, " ").replace(/\s+/g, " ").trim() : "",
+            total: pr.total,
             isCustom3D: true
           };
           window.parent.postMessage({ type: "PAWSTEL_ADD_TO_BAG", item }, "*");
