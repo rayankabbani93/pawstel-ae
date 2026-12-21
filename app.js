@@ -62,7 +62,7 @@ const S5 = ["XS", "S", "M", "L", "XL"], S4 = ["XS", "S", "M", "L"], S3 = ["XS", 
 const CLASSIC = { "Lilac Dream": S4, "Sunshine Yellow": S4, "Cornflower Blue": S5 };   // XL is made in Cornflower Blue
 const ALL5 = { "Lilac Dream": S5, "Sunshine Yellow": S5, "Cornflower Blue": S5 };
 const P = "assets/products/";
-DIMS["assets/gallery/leashes-maxmochitedy.jpg"] = [864, 1152]; DIMS["assets/gallery/husky-full-set.jpg"] = [1024, 1024];
+DIMS["assets/gallery/leashes-maxmochitedy.jpg"] = [864, 1152]; DIMS["assets/gallery/husky-full-set.jpg"] = [1024, 1024]; DIMS[P + "addon-charms-main.jpg"] = [1024, 1024]; DIMS[P + "gift-wrap-addon.jpg"] = [864, 1152];
 const img2 = (slug, d1, d2) => { DIMS[P + slug + "-1.jpg"] = d1; DIMS[P + slug + "-2.jpg"] = d2; return [P + slug + "-1.jpg", P + slug + "-2.jpg"]; };
 const WAS = PR.WAS_BY_PRODUCT;
 
@@ -94,14 +94,14 @@ const PRODUCTS = [
     blurb: "Letter charms that spell their name. AED 5 per letter, never discounted.",
     nameOnly: true, sizes: S3, sizeLabel: "Letter size (match your gear)" },
   { id: "add-on-charms-collection", name: "Add-on Charms", full: "Add-on Charms Collection", price: 3, unit: "each", tag: "Add-on", stage: "accessories",
-    images: img2("add-on-charms-collection", [1024, 1024], [1024, 1024]),
-    alt: "A smiling white cloud cartoon charm", alt2: "A pink strawberry donut cartoon charm",
+    images: [P + "addon-charms-main.jpg", P + "add-on-charms-collection-2.jpg"],
+    alt: "Five Pawstel add-on charms: a pink donut, a heart rainbow, a smiling cloud, a bone and a checkered heart", alt2: "A pink strawberry donut cartoon charm",
     blurb: "Cartoon and shape charms to add to your Pawstel gear.",
     styles: ["Checkered Heart", "Bone", "Rainbow Love", "Kawaii Cloud", "Strawberry Donut"] },
-  { id: "festive-gift-box", name: "Festive Gift Box", full: "Festive Gift Box", price: 7, tag: "Gift", stage: "accessories",
-    images: img2("festive-gift-box", [1032, 1200], [1024, 1024]),
-    alt: "A dog sniffing a festive gift box with a Pawstel collar inside", alt2: "A pink gift box holding a lilac collar and leash with two cartoon charms",
-    blurb: "Add a festive gift box to your order, with an optional message on the card.",
+  { id: "festive-gift-box", name: "Gift Wrap Add-on", full: "Gift Wrap Add-on", price: 7, tag: "Gift", stage: "accessories",
+    images: [P + "gift-wrap-addon.jpg", P + "festive-gift-box-2.jpg"],
+    alt: "A Pawstel gift wrapped in colorful checkered paper with a lilac satin ribbon bow", alt2: "A pink gift box holding a lilac collar and leash with two cartoon charms",
+    blurb: "Signature Pawstel gift wrap, shredded paper, and a personal gift note—ideal for every occasion.",
     giftNote: true },
 
   { id: "pawstel-duo-offer", name: "Pawstel Duo Offer", full: "Pawstel Duo Offer", price: 160, was: WAS["pawstel-duo-offer"], stage: "bundles",
@@ -181,7 +181,7 @@ function sanitizeItem(raw) {
     key: clip(raw.key || raw.id || "item", 240), id, kind, name: clip(raw.name, 90) || "Pawstel item",
     price, qty: Math.min(Math.max(qty, 1), 20), image: img,
     color: clip(raw.color, 40), size: clip(raw.size, 12), petName: clip(raw.petName, 24), letterStyle: clip(raw.letterStyle, 30),
-    style: clip(raw.style, 40), note: clip(raw.note, 200), letters,
+    style: clip(raw.style, 40), note: clip(raw.note, 200), occasion: clip(raw.occasion, 40), letters,
     summaryLines: Array.isArray(raw.summaryLines) ? raw.summaryLines.slice(0, 12).map(a => clip(a, 110)).filter(Boolean) : [],
     from3d: !!(raw.from3d || raw.isCustom3D)
   };
@@ -193,6 +193,7 @@ function loadBag() {
   } catch (e) { return []; }
 }
 let bag = loadBag();
+bag.forEach(i => { if (i.id === "festive-gift-box") { i.name = "Gift Wrap Add-on"; i.image = "assets/products/gift-wrap-addon.jpg"; } });
 let prefs = (() => { try { const p = JSON.parse(localStorage.getItem(PREFS_KEY) || "{}"); return { emirate: clip(p.emirate, 30), note: clip(p.note, 300) }; } catch (e) { return { emirate: "", note: "" }; } })();
 const saveBag = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(bag)); } catch (e) { /* private mode: bag lives for this visit only */ } };
 const savePrefs = () => { try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch (e) {} };
@@ -327,7 +328,7 @@ const duo = PR.BUNDLES.find(b => b.id === "duo"), hduo = PR.BUNDLES.find(b => b.
 const STAGE_EXTRAS = {
   collars: {
     photo: { src: "assets/gallery/maeve-collar.jpg", w: 832, h: 1176, alt: "A golden retriever wearing a Cornflower Blue Pawstel collar that spells MAEVE in Blush Pink letter charms", cap: "MAEVE, wearing Cornflower Blue with Blush Pink letters" },
-    note: { fill: "c-sky", doodle: "d-collar", title: "Made to be named", list: ["Sizes XS to XL, for necks 22 to 66 cm", "Three pastel straps, colour-matched buckle", `Letter charms AED ${LETTER_PRICE} each, up to 10`], cta: `<button type="button" class="btn btn-white btn-sm" data-pop="classic-collars">Add Their Name</button>` }
+    note: { fill: "c-sky", doodle: "d-collar", title: "Made to be named", list: ["Sizes XS to XL, for necks 22 to 66 cm", "Three strap colors, colour-matched buckle", `Letter charms AED ${LETTER_PRICE} each, up to 10`], cta: `<button type="button" class="btn btn-white btn-sm" data-pop="classic-collars">Add Their Name</button>` }
   },
   leashes: {
     photo: { src: "assets/gallery/leashes-maxmochitedy.jpg", w: 864, h: 1152, alt: "A hand holding three Pawstel leashes in yellow, lilac and blue with the names MAX, MOCHI and TEDY in letter charms", cap: "MAX, MOCHI & TEDY leashes" },
@@ -335,7 +336,7 @@ const STAGE_EXTRAS = {
   },
   harnesses: {
     photo: { src: "assets/gallery/husky-full-set-hd.jpg", w: 1024, h: 768, alt: "A husky on a lilac striped cushion wearing a yellow Pawstel collar, harness and leash with lilac MAX letters and a lilac poop bag holder", cap: "MAX in the full Sunshine Yellow set" },
-    note: { fill: "c-lav", doodle: "d-harness", title: "Walk-ready comfort", list: ["Strong nylon core inside the waterproof coat", "Sizes XS to L in every pastel, XL in Cornflower Blue", `Harness + leash is ${aed(hduo.price)} as a Duo, you save ${aed(hduo.save)}`], cta: `<a class="btn btn-white btn-sm" href="#bundles">See Bundle Offers</a>` }
+    note: { fill: "c-lav", doodle: "d-harness", title: "Walk-ready comfort", list: ["Strong nylon core inside the waterproof coat", "Sizes XS to L in every color, XL in Cornflower Blue", `Harness + leash is ${aed(hduo.price)} as a Duo, you save ${aed(hduo.save)}`], cta: `<a class="btn btn-white btn-sm" href="#bundles">See Bundle Offers</a>` }
   }
 };
 function extrasHtml(key) {
@@ -503,6 +504,8 @@ if (document.fonts && document.fonts.load) document.fonts.load("700 92px Fredoka
 
 /* ------------------------------------------------------------------ product popup */
 const popBody = $("#popBody");
+const GIFT_ID = "festive-gift-box";
+const GIFT_OCCASIONS = ["Birthday", "Thank You", "Gotcha / Adoption Day", "Thanksgiving", "Christmas", "Eid", "Valentine's Day", "Just Because", "Other"];
 let pv = null;   // { p, colour, size, name, letterColour, style, note, qty, img, tried }
 
 function galleryOf(p, colour) {
@@ -514,7 +517,7 @@ function galleryOf(p, colour) {
 function openPopup(id, wantSize) {
   const p = BY_ID[id]; if (!p) return;
   const colours = coloursOf(p), picked = cardColour[id];
-  pv = { p, colour: picked || colours[0] || "", size: "", name: "", letterColour: LETTER_COLOURS[0], style: p.styles ? p.styles[0] : "", note: "", qty: 1, tried: false };
+  pv = { p, colour: picked || colours[0] || "", size: "", name: "", letterColour: LETTER_COLOURS[0], style: p.styles ? p.styles[0] : "", note: "", occasion: "", qty: 1, tried: false };
   pv.img = picked ? primaryFor(p, picked) : p.images[0];
   const sizes = sizesOf(p);
   if (sizes.length === 1) pv.size = sizes[0];
@@ -573,8 +576,10 @@ function renderPopup() {
       ${p.styles ? `<fieldset class="opt"><legend>Charm style</legend>
         <div class="opt-row">${p.styles.map(s => `<button type="button" class="pill" data-style="${esc(s)}" aria-pressed="${s === pv.style}">${esc(s)}</button>`).join("")}</div></fieldset>` : ""}
 
-      ${p.giftNote ? `<div class="opt"><label for="popGift">Message on the card (optional)</label>
-        <textarea id="popGift" name="gift-message" rows="2" maxlength="160" autocomplete="off" placeholder="Happy birthday, Luna…"></textarea></div>` : ""}
+      ${p.giftNote ? `<div class="opt"><label for="popOccasion">Choose occasion type</label>
+        <select id="popOccasion" name="gift-occasion" class="gift-select"><option value="">Choose occasion type</option>${GIFT_OCCASIONS.map(o => `<option${o === pv.occasion ? " selected" : ""}>${esc(o)}</option>`).join("")}</select></div>
+      <div class="opt"><label for="popGift">Gift note / thank-you card message (optional)</label>
+        <textarea id="popGift" name="gift-message" rows="3" maxlength="200" autocomplete="off" placeholder="Write the message for the thank-you card…"></textarea></div>` : ""}
 
       <p class="pop-error" id="popError" role="alert" hidden></p>
       <div class="pop-foot">
@@ -602,6 +607,8 @@ function renderPopup() {
   }
   const gift = $("#popGift", popBody);
   if (gift) gift.addEventListener("input", () => { pv.note = gift.value; });
+  const occ = $("#popOccasion", popBody);
+  if (occ) occ.addEventListener("change", () => { pv.occasion = occ.value; });
   $("#popAdd", popBody).addEventListener("click", submitPopup);
   c2dShown = "";
   updatePopup(false);
@@ -666,10 +673,10 @@ function submitPopup() {
   const p = pv.p, n = pvLetters(), hasName = (p.letters || p.nameOnly) && n > 0;
   const item = {
     id: p.id, kind: p.kind || "", name: p.full, price: pvUnit(), qty: pv.qty, image: p.images[0],
-    color: pv.colour, size: pv.size, style: pv.style, note: pv.note,
+    color: pv.colour, size: pv.size, style: pv.style, note: pv.note, occasion: p.giftNote ? (pv.occasion || "") : "",
     petName: hasName ? pv.name : "", letterStyle: hasName ? pv.letterColour : "", letters: hasName ? n : 0
   };
-  item.key = [p.id, item.color, item.size, item.style, item.petName, item.letterStyle, item.note].join("|");
+  item.key = [p.id, item.color, item.size, item.style, item.petName, item.letterStyle, item.note, item.occasion].join("|");
   closeDialog(popDialog);
   addToBag(item);
 }
@@ -697,7 +704,8 @@ function lineDetails(i) {
   if (i.style) out.push("Style: " + i.style);
   if (i.petName) out.push(`Pet name: ${i.petName}` + (i.letterStyle ? ` (${i.letterStyle} letters)` : "") + (i.letters ? `, ${i.letters} x AED ${LETTER_PRICE}` : ""));
   else if (i.letters) out.push(`Charms: ${i.letters} x AED ${LETTER_PRICE}`);
-  if (i.note) out.push("Card message: " + i.note);
+  if (i.occasion) out.push("Occasion: " + i.occasion);
+  if (i.note) out.push((i.id === GIFT_ID ? "Gift note: " : "Card message: ") + i.note);
   i.summaryLines.forEach(t => out.push(t));
   return out;
 }
@@ -749,7 +757,13 @@ function renderBag() {
     $("[data-remove]", li).setAttribute("aria-label", "Remove " + i.name);
     const specs = $(".line-specs", li);
     if (i.from3d) { const t = document.createElement("li"); t.className = "tag3d"; t.textContent = "Designed in the 3D Studio"; specs.append(t); }
-    lineDetails(i).forEach(t => { const s = document.createElement("li"); s.textContent = t; specs.append(s); });
+    lineDetails(i).filter(t => !(i.id === GIFT_ID && /^(Occasion|Gift note): /.test(t))).forEach(t => { const s = document.createElement("li"); s.textContent = t; specs.append(s); });
+    if (i.id === GIFT_ID) {
+      const ed = document.createElement("div"); ed.className = "line-gift";
+      ed.innerHTML = `<label>Occasion type<select data-gift-occasion aria-label="Occasion type"><option value="">Choose occasion type</option>${GIFT_OCCASIONS.map(o => `<option${o === i.occasion ? " selected" : ""}>${esc(o)}</option>`).join("")}</select></label>` +
+        `<label>Gift note / thank-you card message<textarea data-gift-note rows="2" maxlength="200" aria-label="Gift note / thank-you card message" placeholder="Write the message for the thank-you card…">${esc(i.note || "")}</textarea></label>`;
+      $(".line-main", li).insertBefore(ed, $(".line-row", li));
+    }
     li.dataset.key = i.key;
     bagItems.append(li);
   });
@@ -794,6 +808,18 @@ bagItems.addEventListener("click", e => {
     ($("[data-remove]", bagItems) || $("[data-close]", bagDialog)).focus();
   }
 });
+/* gift wrap: occasion + note stay editable in the bag (and so at checkout, which sits in the same drawer) */
+function updateGift(el) {
+  const li = el.closest(".line"); if (!li) return;
+  const item = bag.find(i => i.key === li.dataset.key); if (!item) return;
+  if (el.matches("[data-gift-occasion]")) item.occasion = clip(el.value, 40);
+  if (el.matches("[data-gift-note]")) item.note = clip(el.value, 200);
+  item.key = [item.id, item.color, item.size, item.style, item.petName, item.letterStyle, item.note, item.occasion || ""].join("|");
+  li.dataset.key = item.key;
+  saveBag();
+}
+bagItems.addEventListener("change", e => { if (e.target.matches("[data-gift-occasion]")) updateGift(e.target); });
+bagItems.addEventListener("input", e => { if (e.target.matches("[data-gift-note]")) updateGift(e.target); });
 bagUpsells.addEventListener("click", e => { const b = e.target.closest("[data-upsell-add]"); if (b) { addUpsell(b.dataset.upsellAdd); ($("[data-upsell-add]", bagUpsells) || $("#waCheckout")).focus(); } });
 /* delivery details are collected by the checkout form (checkout.js) */
 

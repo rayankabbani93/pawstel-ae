@@ -151,7 +151,7 @@ function itemLines(bag) {
       product: i.name, qty: i.qty, size: i.size || "", color: i.color || "", style: i.style || "",
       petName: i.petName || "", letterStyle: i.letterStyle || "", letters,
       charms: (i.summaryLines || []).filter(s => /^Charms:/.test(s)).map(s => s.replace(/^Charms:\s*/, "")).join("; "),
-      details: (i.summaryLines || []).join("; "), cardMessage: i.note || "",
+      details: (i.summaryLines || []).join("; "), cardMessage: i.note || "", occasion: i.occasion || "", isGiftWrap: i.id === "festive-gift-box",
       designedIn3D: !!i.from3d, unitPrice: r2(i.price), lineTotal: r2(i.price * i.qty)
     };
   });
@@ -186,7 +186,8 @@ function orderSummaryText(o) {
     if (i.petName) L.push("   Pet name: " + i.petName + (i.letterStyle ? " (" + i.letterStyle + " letters)" : "") + (i.letters ? ", " + i.letters + " x AED " + LETTER : ""));
     else if (i.letters) L.push("   Letter charms: " + i.letters + " x AED " + LETTER);
     if (i.charms) L.push("   Charms: " + i.charms);
-    if (i.cardMessage) L.push("   Card message: " + i.cardMessage);
+    if (i.occasion) L.push("   Occasion: " + i.occasion);
+    if (i.cardMessage) L.push((i.isGiftWrap ? "   Gift note (thank-you card): " : "   Card message: ") + i.cardMessage);
     L.push("   Line total: " + aed(i.lineTotal));
   });
   L.push("");
@@ -224,7 +225,8 @@ function itemsSummary(o) {
     if (i.petName) bits.push("Pet name: " + i.petName + (i.letterStyle ? " (" + i.letterStyle + " letters)" : ""));
     if (i.letters) bits.push("Letter charms: " + i.letters + " x AED " + LETTER);
     if (i.charms) bits.push("Charms: " + i.charms);
-    if (i.cardMessage) bits.push("Card message: " + i.cardMessage);
+    if (i.occasion) bits.push("Occasion: " + i.occasion);
+    if (i.cardMessage) bits.push((i.isGiftWrap ? "Gift note (thank-you card): " : "Card message: ") + i.cardMessage);
     if (i.designedIn3D) bits.push("Designed in 3D Studio");
     bits.push("Line: AED " + i.lineTotal);
     return (n + 1) + ") " + bits.join(" | ");
@@ -338,7 +340,7 @@ function buildPopup() {
     '<div class="f5-paw">🐾</div>' +
     '<p class="f5-kicker">Welcome to Pawstel</p>' +
     '<h2 id="f5Title">Unlock <span>5% extra off</span> your first order!</h2>' +
-    '<p class="f5-text">Join our list for pastel drops and get code <b>FIRST5</b> for your first order.</p>' +
+    '<p class="f5-text">Join our list for Pawstel drops and get code <b>FIRST5</b> for your first order.</p>' +
     '<form id="f5Form" novalidate><label class="sr-only" for="f5Email" style="position:absolute;left:-9999px">Email address</label>' +
     '<input id="f5Email" type="email" inputmode="email" autocomplete="email" placeholder="Your email address" maxlength="120" required>' +
     '<button type="submit" class="btn btn-butter btn-block" id="f5Submit">Unlock 5% Off</button>' +
@@ -399,10 +401,13 @@ function initShop() {
   $("#ziinaCheckout").addEventListener("click", payWithZiina);
   $$("#checkoutForm input, #checkoutForm select, #checkoutForm textarea").forEach(el => el.addEventListener("input", () => { el.classList.remove("invalid"); refreshWhatsApp(); }));
   const wa = $("#waCheckout");
+  let waBusy = 0;
   if (wa) wa.addEventListener("click", e => {
     // WhatsApp orders also need the delivery details; log them too (best effort) and include them in the message.
     const d = validate();
     if (!d) { e.preventDefault(); return; }
+    if (waBusy && Date.now() - waBusy < 8000) { e.preventDefault(); return; }   // double-tap guard: never log the same WhatsApp order twice
+    waBusy = Date.now();
     let o = buildOrder(d, "WhatsApp");
     try { const last = JSON.parse(ls.get(LAST_ORDER_KEY) || "null"); if (false) o.orderId = last.orderId; /* every Pay tap is a new order with its own ID */ } catch (err) {}
     ls.set(LAST_ORDER_KEY, JSON.stringify({ orderId: o.orderId, sig: bagSig(), details: JSON.stringify(d) }));
