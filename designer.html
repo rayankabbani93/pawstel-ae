@@ -595,11 +595,10 @@ const PRICES = { COLLAR: PP.SINGLES.collar, LETTER: PP.LETTER, LEASH: PP.SINGLES
 const HOLDER_COLOURS = [
   { name: "Sky Blue", hex: "#9FCDF0" },
   { name: "Lilac",    hex: "#C9B6EA" },
-  { name: "Mint",     hex: "#BCE6CF" },
   { name: "Yellow",   hex: "#F7DC62" }
 ];
 const HOLDER_HEX = {}; HOLDER_COLOURS.forEach(c => HOLDER_HEX[c.name] = c.hex);
-const HOLDER_CODE = { "Sky Blue": "s", "Lilac": "l", "Mint": "m", "Yellow": "y" };
+const HOLDER_CODE = { "Sky Blue": "s", "Lilac": "l", "Yellow": "y" };
 const unitsOf = s => ({ collar: 1, leash: s.leash ? 1 : 0, harness: s.harness ? 1 : 0, holder: s.holder ? 1 : 0 });
 const PART_WORD = { collar: "collar", leash: "leash", harness: "harness", holder: "poop bag holder" };
 function addonWords(s) { const a = []; if (s.leash) a.push("leash"); if (s.harness) a.push("harness"); if (s.holder) a.push("poop bag holder"); return a; }

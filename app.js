@@ -27,8 +27,8 @@ const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
 /* ------------------------------------------------------------------ colours (matched to the real straps and letter charms) */
 const HEX = {
   "Lilac Dream": "#C5B0EC", "Sunshine Yellow": "#F7D84A", "Cornflower Blue": "#7C9BEA",
-  "Pastel Green": "#BCE3CF", "Light Blue": "#B5D9F3", "Baby Blue": "#A9D4F5",
-  "Sky Blue": "#A9D4F5", "Lilac": "#D2C2F5", "Mint": "#BCE3CF", "Yellow": "#F7D84A", "Blue": "#7C9BEA",
+  "Light Blue": "#B5D9F3", "Baby Blue": "#A9D4F5",
+  "Sky Blue": "#A9D4F5", "Lilac": "#D2C2F5", "Yellow": "#F7D84A", "Blue": "#7C9BEA",
   "Butter Yellow": "#FBE38E", "Blush Pink": "#F7B8CC"
 };
 const LETTER_COLOURS = ["Rainbow mix", "Lilac", "Baby Blue", "Butter Yellow", "Blush Pink"];
@@ -87,7 +87,7 @@ const PRODUCTS = [
     images: img2("bone-shaped-squishy-poop-bag-holders", [1024, 1024], [1152, 864]),
     alt: "Bone-shaped silicone poop bag holders in blue, lilac and green decorated with cartoon charms", alt2: "A green bone-shaped poop bag holder with a mushroom and a daisy charm",
     blurb: "Bone-shaped squishy silicone poop bag holder that clips to the leash. Includes 2 free charms.", includes: ["Poop bag holder", "2 free charms"],
-    colours: ["Pastel Green", "Light Blue", "Lilac Dream"] },
+    colours: ["Light Blue", "Lilac Dream"] },
   { id: "personalized-pet-name", name: "Personalised Pet Name", full: "Personalised Pet Name", price: LETTER_PRICE, unit: "per letter", tag: "Personalised", stage: "accessories",
     images: img2("personalized-pet-name", [900, 1200], [1162, 912]),
     alt: "A hand holding two Pawstel collars with names in letter charms by the sea", alt2: "Three collars spelling TEDY, MAX and MOCHI in letter charms",
@@ -334,7 +334,7 @@ const STAGE_EXTRAS = {
     note: { fill: "c-butter", doodle: "d-leash", title: "Better with a collar", list: ["Rinses clean after beach and pool days", "Matches every collar colour", `Collar + leash is ${aed(duo.price)} as a Duo, you save ${aed(duo.save)}`], cta: `<a class="btn btn-white btn-sm" href="#bundles">See Bundle Offers</a>` }
   },
   harnesses: {
-    photo: { src: "assets/gallery/09.jpg", w: 1050, h: 1400, alt: "A fluffy dog on grass wearing a yellow Pawstel harness and a collar with letter charms", cap: "Harness and name collar, matched" },
+    photo: { src: "assets/gallery/husky-full-set-hd.jpg", w: 1024, h: 768, alt: "A husky on a lilac striped cushion wearing a yellow Pawstel collar, harness and leash with lilac MAX letters and a lilac poop bag holder", cap: "MAX in the full Sunshine Yellow set" },
     note: { fill: "c-lav", doodle: "d-harness", title: "Walk-ready comfort", list: ["Strong nylon core inside the waterproof coat", "Sizes XS to L in every pastel, XL in Cornflower Blue", `Harness + leash is ${aed(hduo.price)} as a Duo, you save ${aed(hduo.save)}`], cta: `<a class="btn btn-white btn-sm" href="#bundles">See Bundle Offers</a>` }
   }
 };
@@ -708,7 +708,7 @@ function upsells() {
 }
 function matchFor(p) {              // colour and size borrowed from the gear already in the bag, where the product makes them
   const ref = [...bag].reverse().find(i => i.kind && i.color) || {};
-  const colours = coloursOf(p), alias = { "Sky Blue": "Light Blue", "Lilac": "Lilac Dream", "Mint": "Pastel Green", "Cornflower Blue": "Light Blue", "Sunshine Yellow": "Pastel Green" };
+  const colours = coloursOf(p), alias = { "Sky Blue": "Light Blue", "Lilac": "Lilac Dream", "Cornflower Blue": "Light Blue", "Sunshine Yellow": "Light Blue" };
   let colour = colours.includes(ref.color) ? ref.color : (colours.includes(alias[ref.color]) ? alias[ref.color] : colours[0] || "");
   const sizes = sizesOf(p);
   let size = "";
