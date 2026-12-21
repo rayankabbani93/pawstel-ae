@@ -62,6 +62,7 @@ const S5 = ["XS", "S", "M", "L", "XL"], S4 = ["XS", "S", "M", "L"], S3 = ["XS", 
 const CLASSIC = { "Lilac Dream": S4, "Sunshine Yellow": S4, "Cornflower Blue": S5 };   // XL is made in Cornflower Blue
 const ALL5 = { "Lilac Dream": S5, "Sunshine Yellow": S5, "Cornflower Blue": S5 };
 const P = "assets/products/";
+DIMS["assets/gallery/leashes-maxmochitedy.jpg"] = [864, 1152]; DIMS["assets/gallery/husky-full-set.jpg"] = [1024, 1024];
 const img2 = (slug, d1, d2) => { DIMS[P + slug + "-1.jpg"] = d1; DIMS[P + slug + "-2.jpg"] = d2; return [P + slug + "-1.jpg", P + slug + "-2.jpg"]; };
 const WAS = PR.WAS_BY_PRODUCT;
 
@@ -72,8 +73,8 @@ const PRODUCTS = [
     blurb: "Waterproof coated collar with a strong nylon core. Add their name in letter charms.",
     variants: CLASSIC, letters: true, catNote: true },
   { id: "classic-leashes", name: "Classic Leashes", full: "Classic Leash", price: PR.SINGLES.leash, kind: "leash", tag: "Bestseller", stage: "leashes",
-    images: img2("classic-leashes", [896, 1195], [928, 1152]),
-    alt: "Three Pawstel leashes hanging in yellow, lilac and blue", alt2: "A yellow Pawstel leash coiled with its metal snap hook",
+    images: ["assets/gallery/leashes-maxmochitedy.jpg"].concat(img2("classic-leashes", [896, 1195], [928, 1152])),
+    alt: "A hand holding three Pawstel leashes in yellow, lilac and blue with the names MAX, MOCHI and TEDY in letter charms", alt2: "Three Pawstel leashes hanging in yellow, lilac and blue", alt3: "A yellow Pawstel leash coiled with its metal snap hook",
     blurb: "Waterproof coated leash that rinses clean after the beach or pool.",
     variants: ALL5, letters: true },
   { id: "classic-dog-harness", name: "Classic Dog Harness", full: "Classic Dog Harness", price: PR.SINGLES.harness, kind: "harness", tag: "Bestseller", stage: "harnesses",
@@ -139,8 +140,8 @@ const PRODUCTS = [
     blurb: "The full walk set in one colour.", includes: ["Classic collar", "Classic harness", "Classic leash"],
     variants: CLASSIC, letters: true, catNote: true },
   { id: "ultimate-pawstel-full-set-bundle-offer", name: "Ultimate Full Set", full: "Ultimate Pawstel Full Set - Bundle Offer", price: 335, was: WAS["ultimate-pawstel-full-set-bundle-offer"], stage: "bundles",
-    images: img2("ultimate-pawstel-full-set-bundle-offer", [1024, 1024], [1024, 1024]),
-    alt: "A blue collar, harness, leash and bone-shaped poop bag holder laid flat", alt2: "A lilac collar, harness, leash and pink bone-shaped poop bag holder laid flat",
+    images: ["assets/gallery/husky-full-set.jpg"].concat(img2("ultimate-pawstel-full-set-bundle-offer", [1024, 1024], [1024, 1024])),
+    alt: "A husky on a striped cushion wearing a yellow collar, harness and leash with MAX in letter charms and a lilac poop bag holder", alt2: "A blue collar, harness, leash and bone-shaped poop bag holder laid flat", alt3: "A lilac collar, harness, leash and pink bone-shaped poop bag holder laid flat",
     blurb: "Everything for the walk, matched.", includes: ["Classic collar", "Classic harness", "Classic leash", "Poop bag holder", "2 free charms"],
     variants: { "Lilac Dream": S4, "Sunshine Yellow": S4, "Cornflower Blue": S5, "Baby Blue": S4 }, letters: true, catNote: true }
 ];
@@ -325,11 +326,11 @@ function cardHtml(p) {
 const duo = PR.BUNDLES.find(b => b.id === "duo"), hduo = PR.BUNDLES.find(b => b.id === "harness-duo");
 const STAGE_EXTRAS = {
   collars: {
-    photo: { src: "assets/gallery/13.jpg", w: 867, h: 867, alt: "A schnauzer wearing a lilac Pawstel collar that spells GUS", cap: "GUS, wearing Lilac Dream" },
+    photo: { src: "assets/gallery/maeve-collar.jpg", w: 832, h: 1176, alt: "A golden retriever wearing a Cornflower Blue Pawstel collar that spells MAEVE in Blush Pink letter charms", cap: "MAEVE, wearing Cornflower Blue with Blush Pink letters" },
     note: { fill: "c-sky", doodle: "d-collar", title: "Made to be named", list: ["Sizes XS to XL, for necks 22 to 66 cm", "Three pastel straps, colour-matched buckle", `Letter charms AED ${LETTER_PRICE} each, up to 10`], cta: `<button type="button" class="btn btn-white btn-sm" data-pop="classic-collars">Add Their Name</button>` }
   },
   leashes: {
-    photo: { src: "assets/gallery/02.jpg", w: 1254, h: 1254, alt: "A hand holding three Pawstel leashes in yellow, lilac and blue with names in letter charms", cap: "Leashes take letter charms too" },
+    photo: { src: "assets/gallery/leashes-maxmochitedy.jpg", w: 864, h: 1152, alt: "A hand holding three Pawstel leashes in yellow, lilac and blue with the names MAX, MOCHI and TEDY in letter charms", cap: "MAX, MOCHI & TEDY leashes" },
     note: { fill: "c-butter", doodle: "d-leash", title: "Better with a collar", list: ["Rinses clean after beach and pool days", "Matches every collar colour", `Collar + leash is ${aed(duo.price)} as a Duo, you save ${aed(duo.save)}`], cta: `<a class="btn btn-white btn-sm" href="#bundles">See Bundle Offers</a>` }
   },
   harnesses: {
@@ -396,10 +397,22 @@ if (window.matchMedia("(hover: none)").matches && !reducedMotion.matches && "Int
 }
 
 /* ------------------------------------------------------------------ live 2D collar preview (inline SVG, modelled on the real flat collars) */
-const C2D = { W: 648, H: 132, Y0: 22, cy: 85, zoneX: 300, zoneW: 256, fs: 92, gap: 9 };
+const C2D = { W: 648, H: 132, Y0: 22, cy: 85, zoneX: 300, zoneW: 256, fs: 100, gap: 5, cap: 70 };
+/* letters are drawn from the traced outlines of the real charms, so A, B, D, O, P, Q and R keep their holes (counters) */
+const GLY = window.PAWSTEL_GLYPHS || {};
+const glyphCache = {};
+function glyphOf(ch) {
+  if (glyphCache[ch] !== undefined) return glyphCache[ch];
+  const rings = GLY[ch]; if (!rings || !rings[0]) return (glyphCache[ch] = null);
+  let mx = 1e9, Mx = -1e9; rings[0].forEach(p => { mx = Math.min(mx, p[0]); Mx = Math.max(Mx, p[0]); });
+  const cx = (mx + Mx) / 2, k = C2D.cap;
+  const d = rings.map(r => "M" + r.map(p => ((p[0] - cx) * k).toFixed(1) + " " + (-p[1] * k).toFixed(1)).join("L") + "Z").join("");
+  return (glyphCache[ch] = { d, w: (Mx - mx) * k });
+}
 const measurer = document.createElement("canvas").getContext("2d");
 const ADV_FALLBACK = { I: .32, J: .5, L: .52, M: .82, W: .88, default: .64 };
 function advance(ch) {
+  const gl = glyphOf(ch); if (gl) return gl.w / C2D.fs;
   let w = 0;
   try { measurer.font = `700 100px Fredoka`; if (document.fonts && document.fonts.check("700 100px Fredoka")) w = measurer.measureText(ch).width / 100; } catch (e) { w = 0; }
   return w > 0.1 ? w : (ADV_FALLBACK[ch] || ADV_FALLBACK.default);
@@ -445,9 +458,12 @@ let c2dShown = "";
 function letterNode(ch) {
   const g = document.createElementNS(SVGNS, "g"); g.setAttribute("class", "c2d-letter"); g.dataset.ch = ch;
   const pop = document.createElementNS(SVGNS, "g"); pop.setAttribute("class", "c2d-pop"); pop.setAttribute("filter", "url(#c2dDrop)");
+  const gl = glyphOf(ch);
   ["l-edge", "l-body", "l-gloss"].forEach(cls => {
+    if (gl) { const q = document.createElementNS(SVGNS, "path"); q.setAttribute("class", cls); q.setAttribute("d", gl.d); q.setAttribute("fill-rule", "evenodd");
+      if (cls === "l-edge") q.setAttribute("transform", "translate(0 4)"); pop.append(q); return; }
     const t = document.createElementNS(SVGNS, "text"); t.setAttribute("class", cls); t.setAttribute("text-anchor", "middle");
-    t.setAttribute("y", cls === "l-edge" ? C2D.fs * 0.345 + 5 : C2D.fs * 0.345); t.textContent = ch; pop.append(t);
+    t.setAttribute("y", cls === "l-edge" ? C2D.fs * 0.345 + 3 : C2D.fs * 0.345); t.textContent = ch; pop.append(t);
   });
   g.append(pop); return g;
 }
@@ -600,7 +616,7 @@ function updatePopup(typed) {
   const d = dim(pv.img), host = $("#popGallery", popBody), key = gal.join("|") + "#" + pv.img;
   if (host.dataset.key !== key) {
     host.dataset.key = key;
-    host.innerHTML = `<div class="pop-main"><img src="${pv.img}" alt="${esc(pv.img === p.images[1] ? (p.alt2 || p.alt) : p.alt)}" width="${d[0]}" height="${d[1]}"></div>` +
+    host.innerHTML = `<div class="pop-main"><img src="${pv.img}" alt="${esc(pv.img === p.images[1] ? (p.alt2 || p.alt) : pv.img === p.images[2] ? (p.alt3 || p.alt) : p.alt)}" width="${d[0]}" height="${d[1]}"></div>` +
       (gal.length > 1 ? `<div class="pop-thumbs" role="group" aria-label="Product photos">${gal.map((src, i) => `<button type="button" data-img="${src}" aria-pressed="${src === pv.img}" aria-label="Photo ${i + 1} of ${gal.length}"><img src="${src}" alt="" width="96" height="96"></button>`).join("")}</div>` : "");
   }
   $$(".sw", popBody).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.colour === pv.colour)));
@@ -1043,4 +1059,13 @@ window.addEventListener("storage", e => { if (e.key === STORE_KEY) { bag = loadB
 
 /* small hooks for QA and for the console */
 window.PawstelShop = { get bag() { return bag; }, bagMath, orderText, openPopup, clear() { bag = []; saveBag(); renderBag(); } };
+
+/* pups marquee: load the whole rail (clones included) just before it scrolls into view, so no blank card ever slides in */
+(() => {
+  const rail = $(".pup-rail"); if (!rail) return;
+  const wake = () => $$("img[loading=lazy]", rail).forEach(i => { i.loading = "eager"; });
+  if (!("IntersectionObserver" in window)) return wake();
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { wake(); io.disconnect(); } }, { rootMargin: "900px 0px" });
+  io.observe(rail);
+})();
 })();

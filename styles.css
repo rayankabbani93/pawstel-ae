@@ -305,12 +305,23 @@ s { color: var(--ink-soft); text-decoration-thickness: 2px; }
 
 /* ------------------------------------------------------------ real pups */
 .pups { padding: 96px 0 76px; }
-.pup-rail { display: flex; gap: 20px; padding: 8px max(20px, calc((100% - 1240px) / 2)) 30px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 20px; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: var(--ink) transparent; }
-.pup-rail figure { position: relative; flex: 0 0 clamp(210px, 22vw, 290px); aspect-ratio: 3 / 4; overflow: hidden; border: 2.5px solid var(--ink); border-radius: 28px; background: var(--lav); box-shadow: 5px 6px 0 var(--ink); scroll-snap-align: start; }
+/* seamless marquee: two identical sets on one track, the track slides left by exactly one set */
+.pup-rail { overflow: hidden; padding: 8px 0 30px; }
+.pup-track { display: flex; width: max-content; animation: pupMarquee 52s linear infinite; will-change: transform; }
+.pup-rail:hover .pup-track, .pup-rail:focus-within .pup-track, .pup-rail:focus .pup-track { animation-play-state: paused; }
+.pup-set { display: flex; flex: none; }
+@keyframes pupMarquee { to { transform: translate3d(-50%, 0, 0); } }
+.pup-rail figure { position: relative; flex: 0 0 clamp(210px, 22vw, 290px); margin: 0 20px 0 0; aspect-ratio: 3 / 4; overflow: hidden; border: 2.5px solid var(--ink); border-radius: 28px; background: var(--lav); box-shadow: 5px 6px 0 var(--ink); }
 .pup-rail figure:nth-child(4n+1) { box-shadow: 5px 6px 0 var(--sky); }
 .pup-rail figure:nth-child(4n+2) { box-shadow: 5px 6px 0 #F3D777; transform: rotate(-1deg); }
 .pup-rail figure:nth-child(4n+3) { box-shadow: 5px 6px 0 #CDBDF6; }
 .pup-rail figure:nth-child(4n+4) { box-shadow: 5px 6px 0 #F2B8E7; transform: rotate(1deg); }
+@media (prefers-reduced-motion: reduce) {
+  .pup-rail { overflow-x: auto; padding-inline: max(20px, calc((100% - 1240px) / 2)); scroll-snap-type: x proximity; scroll-padding-inline: 20px; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: var(--ink) transparent; }
+  .pup-track { animation: none; }
+  .pup-set[aria-hidden="true"] { display: none; }
+  .pup-rail figure { scroll-snap-align: start; }
+}
 .pup-rail img { width: 100%; height: 100%; object-fit: cover; }
 .pup-rail figcaption { position: absolute; left: 12px; bottom: 12px; padding: 4px 14px; border: 2px solid var(--ink); border-radius: 999px; background: var(--butter); font-family: var(--head); font-weight: 600; font-size: 15px; letter-spacing: .04em; }
 
@@ -399,10 +410,12 @@ s { color: var(--ink-soft); text-decoration-thickness: 2px; }
 .c2d-mark-lo { fill: var(--white); opacity: .5; }
 .c2d-ghost { font-family: var(--head); font-weight: 500; font-size: 20px; fill: var(--strap-dd); opacity: .8; }
 .c2d-letter { transition: transform .34s cubic-bezier(.3, 1.35, .5, 1); }
-.c2d-letter text { font-family: "Fredoka", "Nunito", sans-serif; font-weight: 700; font-size: 92px; paint-order: stroke fill; stroke-linejoin: round; stroke-linecap: round; transition: fill .3s ease, stroke .3s ease; }
-.c2d-letter .l-edge { fill: var(--cd); stroke: var(--cd); stroke-width: 9.5px; }
-.c2d-letter .l-body { fill: var(--c); stroke: var(--c); stroke-width: 9px; }
-.c2d-letter .l-gloss { fill: url(#c2dGloss); stroke: url(#c2dGloss); stroke-width: 5px; opacity: .8; transition: none; }
+.c2d-letter text { font-family: "Fredoka", "Nunito", sans-serif; font-weight: 700; font-size: 100px; paint-order: stroke fill; stroke-linejoin: round; stroke-linecap: round; transition: fill .3s ease, stroke .3s ease; }
+.c2d-letter .l-edge { fill: var(--cd); stroke: var(--cd); stroke-width: 3px; }
+.c2d-letter .l-body { fill: var(--c); stroke: var(--c); stroke-width: 3px; }
+.c2d-letter .l-gloss { fill: url(#c2dGloss); stroke: none; opacity: .8; transition: none; }
+.c2d-letter path { stroke-linejoin: round; transition: fill .3s ease, stroke .3s ease; }
+.c2d-letter path.l-edge, .c2d-letter path.l-body { stroke-width: 2px; }
 .c2d-pop { transform-box: fill-box; transform-origin: 50% 72%; }
 .c2d-letter.is-new .c2d-pop { animation: c2dPop .6s cubic-bezier(.34, 1.56, .64, 1) both; }
 @keyframes c2dPop {
@@ -639,8 +652,7 @@ dialog::backdrop { background: rgba(59, 40, 34, .5); }
   .kitty-copy { padding: 26px 20px 28px; gap: 14px; }
   .kitty-doodle { width: 60px; height: 60px; }
   .kitty-copy .btn { flex: 1 1 100%; }
-  .pup-rail { gap: 14px; padding-inline: 16px; }
-  .pup-rail figure { flex-basis: 62vw; border-radius: 24px; }
+  .pup-rail figure { flex-basis: 62vw; margin-right: 14px; border-radius: 24px; }
   .foot-top { grid-template-columns: 1fr; gap: 30px; padding: 44px 0 30px; }
   .pop { width: 100%; max-height: 100dvh; margin: 0; }
   .pop-body { max-height: 100dvh; height: 100dvh; border-radius: 0; border: 0; align-content: start; }
