@@ -1200,9 +1200,41 @@ window.PawstelShop = { get bag() { return bag; }, bagMath, orderText, openPopup,
 /* pups marquee: load the whole rail (clones included) just before it scrolls into view, so no blank card ever slides in */
 (() => {
   const rail = $(".pup-rail"); if (!rail) return;
-  const wake = () => $$("img[loading=lazy]", rail).forEach(i => { i.loading = "eager"; });
+  const wake = () => $$(".pup-rail img[loading=lazy]").forEach(i => { i.loading = "eager"; });
   if (!("IntersectionObserver" in window)) return wake();
   const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { wake(); io.disconnect(); } }, { rootMargin: "900px 0px" });
-  io.observe(rail);
+  $$(".pup-rail").forEach(r => io.observe(r));
+})();
+
+/* v13 pups marquees: on iPhone/iPad (incl. Instagram in-app browser) a CSS-transformed marquee track wider than the
+   GPU texture limit (~8192 device px) can paint as a blank strip. There the loop runs on margin-left via rAF instead. */
+(() => {
+  const rails = $$(".pup-marquee"); if (!rails.length) return;
+  rails.forEach(r => $$("img", r).forEach(i => { i.loading = "eager"; }));
+  const ua = navigator.userAgent || "";
+  const isIOS = /iP(hone|ad|od)/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (!isIOS) return;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  rails.forEach(rail => {
+    const track = $(".pup-track", rail), first = $(".pup-set", rail);
+    if (!track || !first) return;
+    rail.classList.add("pup-js");
+    let x = 0, last = 0, paused = false;
+    const speed = 42; // px per second
+    const step = t => {
+      if (!last) last = t;
+      const dt = Math.min(64, t - last); last = t;
+      if (!paused && !reduced.matches) {
+        x -= speed * dt / 1000;
+        const w = first.getBoundingClientRect().width;
+        if (w > 0 && -x >= w) x += w;
+        track.style.marginLeft = x.toFixed(2) + "px";
+      }
+      requestAnimationFrame(step);
+    };
+    rail.addEventListener("touchstart", () => { paused = true; }, { passive: true });
+    rail.addEventListener("touchend", () => { setTimeout(() => { paused = false; }, 1200); }, { passive: true });
+    requestAnimationFrame(step);
+  });
 })();
 })();

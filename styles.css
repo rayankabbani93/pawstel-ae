@@ -762,3 +762,26 @@ dialog::backdrop { background: rgba(59, 40, 34, .5); }
 /* v12: tiered UAE delivery (AED 20 below AED 150, free from AED 150) */
 .ship-sums { margin: 0 0 12px; padding-top: 8px; border-top: 2px dashed var(--ink); }
 .ship-sums .grand-row { margin-top: 4px; }
+
+/* ------------------------------------------------------------ v13: dual real-pup marquees (below 3D Studio + below Instagram link) */
+.pups-strip { padding: 10px 0 26px; background: var(--blush); }
+.pup-marquee { overflow: hidden; padding: 14px 0 26px; }
+.pup-marquee .pup-track { display: flex; width: max-content; animation: pupMarquee 96s linear infinite; will-change: transform; }
+.pup-marquee:hover .pup-track { animation-play-state: paused; }
+.pup-marquee .pup-set { display: flex; flex: none; }
+.pup-marquee figure { flex: 0 0 240px; width: 240px; margin: 0 18px 0 0; aspect-ratio: 3 / 4; border: 2px solid #3B2822; border-radius: 20px; background: var(--lav); }
+.pup-marquee img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 1; visibility: visible; }
+/* iOS / Instagram in-app browser: a CSS-transformed track wider than the GPU texture limit (~8192 device px) paints blank.
+   There the loop is driven by JS via margin-left instead, so the photos always render. */
+.pup-marquee.pup-js .pup-track { animation: none !important; transform: none !important; will-change: auto; }
+@media (max-width: 640px) {
+  .pup-marquee figure { flex-basis: 186px; width: 186px; margin-right: 12px; border-radius: 20px; }
+  .pup-marquee { padding: 10px 0 22px; }
+  .pups-strip { padding: 0 0 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pup-marquee { overflow-x: auto; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
+  .pup-marquee .pup-track { animation: none; margin-left: 0 !important; }
+  .pup-marquee .pup-set[aria-hidden="true"] { display: none; }
+  .pup-marquee figure { scroll-snap-align: start; }
+}
