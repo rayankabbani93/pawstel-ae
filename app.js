@@ -164,7 +164,9 @@ const dim = src => DIMS[src] || [1000, 1000];
 const SIZE_INFO = { XS: [22, 27], S: [26, 32], M: [31, 40], L: [39, 55], XL: [46, 66], "S/M": [26, 40], "L/XL": [39, 66] };
 const rangeText = (size, sep = "-") => SIZE_INFO[size] ? SIZE_INFO[size][0] + sep + SIZE_INFO[size][1] : "";
 const GROUPED = { S: "S/M", M: "S/M", L: "L/XL", XL: "L/XL" };
-const SIZE_CHART = { src: "assets/brand/size-guide-chart.jpg", w: 864, h: 1231, alt: "Pawstel breed sizing chart. XS 22 to 27 cm, S 26 to 32 cm, M 31 to 40 cm, L 39 to 55 cm, XL 46 to 66 cm, with example breeds for each size." };
+const COLLAR_CHART = { key: "collar", label: "Collar Size Guide", src: "assets/brand/collar-size-guide.jpg", w: 864, h: 1231, alt: "Pawstel collar size guide and breed sizing chart. XS 22 to 27 cm, S 26 to 32 cm, M 31 to 40 cm, L 39 to 55 cm, XL 46 to 66 cm, with example breeds for each size." };
+const HARNESS_CHART = { key: "harness", label: "Harness Size Chart", src: "assets/brand/harness-size-chart.jpg", w: 1024, h: 1024, alt: "Pawstel harness size chart. Neck and chest in cm: XS neck 22-30, chest 34-44; S neck 26-38, chest 43-58; M neck 32-44, chest 57-72; L neck 38-52, chest 71-88; XL neck 48-66, chest 87-108." };
+const SIZE_CHART = COLLAR_CHART;
 
 /* ------------------------------------------------------------------ bag state */
 function sanitizeItem(raw) {
@@ -542,6 +544,9 @@ const HOLDER_COLOURS = ["Light Blue", "Pastel Green", "Lilac Dream"];
 const charmHex = c => CHARM_HEX[c] || HEX[c] || HEX.Lilac;
 const hasLeash = p => p.id === "classic-leashes" || (p.includes || []).some(x => /leash/i.test(x));
 const hasCollar = p => p.id === "classic-collars" || (p.includes || []).some(x => /collar/i.test(x));
+const hasHarness = p => p.id === "classic-dog-harness" || (p.includes || []).some(x => /harness/i.test(x));
+/* which size guide(s) a product shows: harness-only -> harness chart, collar + harness bundles -> both, everything else that has a size -> collar guide */
+const sizeGuidesFor = p => { const c = hasCollar(p), h = hasHarness(p); return c && h ? [COLLAR_CHART, HARNESS_CHART] : h ? [HARNESS_CHART] : [COLLAR_CHART]; };
 const pvShapes = () => pv ? { start: pv.sStart, startCol: charmHex(pv.sStartCol), end: pv.sEnd, endCol: charmHex(pv.sEndCol) } : null;
 const pvShapeCount = () => (pv.sStart ? 1 : 0) + (pv.sEnd ? 1 : 0);
 const pvCharms = () => (pv.p.letters || pv.p.nameOnly ? pv.name.length : 0) + (pv.p.letters ? pvShapeCount() : 0);
@@ -620,7 +625,7 @@ function renderPopup() {
         <div class="opt-row">${colours.map(c => `<button type="button" class="sw sw-lg" data-colour="${esc(c)}" aria-pressed="${c === pv.colour}" aria-label="${esc(c)}" title="${esc(c)}"><i style="${swatchStyle(c)}"></i></button>`).join("")}</div></fieldset>` : ""}
 
       ${sizes.length ? `<fieldset class="opt"><legend>${esc(p.sizeLabel || "Size")} <b>neck in cm</b>
-        <button type="button" class="text-link" data-size-guide>${icon("ruler")}Size Guide</button></legend>
+        <button type="button" class="text-link" data-size-guide="${sizeGuidesFor(p).map(g => g.key).join(",")}">${icon("ruler")}Size Guide${sizeGuidesFor(p).length > 1 ? "s" : ""}</button></legend>
         <div class="opt-row">${sizes.map(s => `<button type="button" class="pill" data-size="${s}" aria-pressed="${s === pv.size}" aria-label="${s}, neck ${rangeText(s, " to ")} cm">${s}<small>${rangeText(s)} cm</small></button>`).join("")}</div>
         <p class="opt-help" id="popSizeHelp"></p></fieldset>` : ""}
 
@@ -1062,7 +1067,8 @@ const lbImg = $("#lbImg"), lbScroll = $("#lbScroll"), lbLevel = $("#lbLevel"), l
 const LB_STEPS = [1, 1.5, 2, 3, 4];
 let lbZoom = 1, lbBase = 0;
 function lbFit() {
-  const nw = Number(lbImg.getAttribute("width")) || lbImg.naturalWidth || 864, nh = Number(lbImg.getAttribute("height")) || lbImg.naturalHeight || 1231;
+  const ref = lbImg.hidden && lbCharts.length ? lbCharts[0] : null;
+  const nw = ref ? ref.w : Number(lbImg.getAttribute("width")) || lbImg.naturalWidth || 864, nh = ref ? ref.h : Number(lbImg.getAttribute("height")) || lbImg.naturalHeight || 1231;
   const cs = getComputedStyle(lbScroll);
   const availW = lbScroll.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
   const availH = lbScroll.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
@@ -1073,6 +1079,7 @@ function lbApply(focus) {
   const fx = focus ? (focus.x - before.left) / before.width : .5, fy = focus ? (focus.y - before.top) / before.height : 0;
   lbImg.style.width = Math.round(lbBase * lbZoom) + "px";
   lbImg.classList.toggle("zoomed", lbZoom > 1);
+  if (lbStack && !lbStack.hidden) $$("img", lbStack).forEach(im => { im.style.width = Math.round(lbBase * lbZoom) + "px"; im.classList.toggle("zoomed", lbZoom > 1); });
   lbLevel.textContent = Math.round(lbZoom * 100) + "%";
   lbOut.disabled = lbZoom <= LB_STEPS[0]; lbIn.disabled = lbZoom >= LB_STEPS[LB_STEPS.length - 1];
   if (!focus) return;
@@ -1088,7 +1095,35 @@ function lbStep(dir, focus) {
   const i = LB_STEPS.findIndex(s => s >= lbZoom - .01);
   lbSet(LB_STEPS[Math.min(Math.max((i < 0 ? 0 : i) + dir, 0), LB_STEPS.length - 1)], focus);
 }
+/* size guide lightbox: one chart, or collar + harness charts stacked with jump tabs */
+const lbTabs = $("#lbTabs"), lbStack = $("#lbStack");
+let lbCharts = [];
+function lbShowChart(g) {
+  lbImg.src = g.src; lbImg.alt = g.alt || ""; lbImg.width = g.w; lbImg.height = g.h;
+}
+function openSizeGuide(keys) {
+  const charts = (keys || "").split(",").map(k => k.trim() === "harness" ? HARNESS_CHART : k.trim() === "collar" ? COLLAR_CHART : null).filter(Boolean);
+  const list = charts.length ? charts : [COLLAR_CHART, HARNESS_CHART];   // general links (nav, menu, FAQ, footer) show both
+  lbCharts = list;
+  const both = list.length > 1;
+  lbTabs.hidden = !both; lbStack.hidden = !both; lbImg.hidden = both;
+  if (both) {
+    lbStack.innerHTML = list.map(g => `<figure class="lb-fig" id="lbFig-${g.key}"><figcaption>${g.label}</figcaption><img src="${g.src}" alt="${g.alt}" width="${g.w}" height="${g.h}" decoding="async"></figure>`).join("");
+    lbTabs.innerHTML = list.map((g, i) => `<button type="button" role="tab" data-lb-jump="${g.key}" aria-selected="${i === 0}">${g.label}</button>`).join("");
+  } else lbShowChart(list[0]);
+  if (menuDialog.open) closeDialog(menuDialog);
+  openDialog(lbDialog, { stack: true });
+  $("#lbTitle").textContent = both ? "Size Guides" : list[0].label;
+  $("#lbTip").hidden = false;
+  $("#lbTip span").textContent = list.length === 1 && list[0] === HARNESS_CHART
+    ? "Use a soft tape measure around the neck and the widest part of the chest. In between two sizes? Size up for the most comfort."
+    : "Measure their neck with a soft tape and keep two fingers between the tape and the neck. In between two sizes? Take the larger one.";
+  lbDialog.classList.toggle("lb-multi", both);
+  lbZoom = 1; lbFit(); lbApply(); lbScroll.scrollTop = 0; lbScroll.scrollLeft = 0;
+}
 function openLightbox({ src, alt, w, h, title, tip }) {
+  lbCharts = []; lbTabs.hidden = true; lbStack.hidden = true; lbStack.innerHTML = ""; lbImg.hidden = false; lbDialog.classList.remove("lb-multi");
+  $("#lbTip span").textContent = "Measure their neck with a soft tape and keep two fingers between the tape and the neck. In between two sizes? Take the larger one.";
   lbImg.src = src; lbImg.alt = alt || ""; lbImg.width = w; lbImg.height = h;
   $("#lbTitle").textContent = title || "Image viewer";
   $("#lbTip").hidden = !tip;
@@ -1099,17 +1134,23 @@ function openLightbox({ src, alt, w, h, title, tip }) {
 document.addEventListener("click", e => {
   if (e.target.closest("[data-size-guide]")) {
     e.preventDefault();
-    return openLightbox({ src: SIZE_CHART.src, alt: SIZE_CHART.alt, w: SIZE_CHART.w, h: SIZE_CHART.h, title: "Size Guide", tip: true });
+    return openSizeGuide(e.target.closest("[data-size-guide]").getAttribute("data-size-guide"));
   }
   const b = e.target.closest("[data-lightbox]");
   if (b) openLightbox({ src: b.dataset.lightbox, alt: b.dataset.lightboxAlt, w: Number(b.dataset.lightboxW) || 1000, h: Number(b.dataset.lightboxH) || 1000, title: "Collar materials, up close" });
+});
+lbTabs.addEventListener("click", e => {
+  const b = e.target.closest("[data-lb-jump]"); if (!b) return;
+  $$("[data-lb-jump]", lbTabs).forEach(x => x.setAttribute("aria-selected", String(x === b)));
+  const fig = $("#lbFig-" + b.dataset.lbJump, lbStack); if (!fig) return;
+  lbScroll.scrollTo({ top: lbScroll.scrollTop + fig.getBoundingClientRect().top - lbScroll.getBoundingClientRect().top - 8, behavior: reducedMotion.matches ? "auto" : "smooth" });
 });
 lbIn.addEventListener("click", () => lbStep(1));
 lbOut.addEventListener("click", () => lbStep(-1));
 let lbDragged = false;
 lbScroll.addEventListener("click", e => {
   if (lbDragged) { lbDragged = false; return; }
-  if (e.target === lbImg) lbSet(lbZoom > 1 ? 1 : 2, { x: e.clientX, y: e.clientY });   // tap the image to zoom in and out
+  if (e.target === lbImg || (lbStack && lbStack.contains(e.target) && e.target.tagName === "IMG")) lbSet(lbZoom > 1 ? 1 : 2, { x: e.clientX, y: e.clientY });   // tap the image to zoom in and out
   else closeDialog(lbDialog);                                                             // tap the dark area to close
 });
 lbScroll.addEventListener("wheel", e => {
