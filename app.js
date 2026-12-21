@@ -664,7 +664,7 @@ function renderPopup() {
           </div>
           <button type="button" class="btn btn-blue btn-lg" id="popAdd">Add to Bag <span id="popTotal"></span></button>
         </div>
-        <p class="pop-ship">${icon("truck")}Free UAE delivery in 3 to 5 business days</p>
+        <p class="pop-ship">${icon("truck")}Free shipping above 150 AED in UAE (3 to 5 business days)</p>
       </div>
     </div>`;
   const nameInput = $("#popPetName", popBody);
@@ -948,8 +948,10 @@ function orderText() {
   }
   L.push("Delivery emirate: " + (prefs.emirate || "to be confirmed"));
   if (prefs.note.trim()) L.push("Delivery note: " + clip(prefs.note, 300));
-  L.push("Delivery: Free UAE delivery (3-5 business days)");
-  L.push(`Total: ${aed(math.total)}`);
+  const ship = math.total > 0 && math.total < 150 ? 20 : 0;
+  if (ship) L.push(`Subtotal: ${aed(math.total)}`);
+  L.push(ship ? "Delivery: AED 20" : "Shipping: Free");
+  L.push(`Total: ${aed(math.total + ship)}`);
   return L.join("\n");
 }
 function whatsappUrl() {

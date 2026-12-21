@@ -758,3 +758,7 @@ dialog::backdrop { background: rgba(59, 40, 34, .5); }
 .c2d-place { margin-top: 12px; padding-top: 10px; border-top: 2px dashed #EADFF5; }
 .c2d-letter .l-pads { fill: rgba(59,40,34,.2); stroke: none; }
 @media (max-width: 420px) { .shape-btn { font-size: 11.5px; } .shape-btn .shp { width: 24px; height: 24px; } }
+
+/* v12: tiered UAE delivery (AED 20 below AED 150, free from AED 150) */
+.ship-sums { margin: 0 0 12px; padding-top: 8px; border-top: 2px dashed var(--ink); }
+.ship-sums .grand-row { margin-top: 4px; }

@@ -512,7 +512,7 @@ window.PAWSTEL_LOGO="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAjAAAAC6CAMAA
     <ul class="rows" id="rows"></ul>
     <div class="total-row"><span class="l">Total</span><span class="v" id="total2">AED 105</span></div>
     <div class="summary-foot">
-      <span class="badge-delivery"><svg class="i"><use href="#i-truck"/></svg>Free UAE delivery</span>
+      <span class="badge-delivery"><svg class="i"><use href="#i-truck"/></svg>Free shipping above 150 AED in UAE</span>
       <span class="design-line" id="designLine"></span>
     </div>
     <button type="button" class="btn btn-share" id="shareBtn"><svg class="i"><use href="#i-share"/></svg>Share my design</button>
@@ -539,7 +539,7 @@ window.PAWSTEL_LOGO="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAjAAAAC6CAMAA
 <div class="bar">
   <div class="bar-in">
     <div class="tot">
-      <div class="k"><svg class="i"><use href="#i-truck"/></svg>Free UAE delivery</div>
+      <div class="k"><svg class="i"><use href="#i-truck"/></svg>AED 20 UAE delivery · Free above AED 150</div>
       <div class="v" id="total" aria-live="polite">AED 105</div>
     </div>
     <button type="button" class="btn btn-wa" id="orderBtn"><svg class="i"><use href="#i-wa"/></svg>Order on WhatsApp</button>
@@ -856,7 +856,7 @@ function buildSummary(s, meta) {
   p.items.forEach(it => L.push(it.label + (it.sub ? " (" + it.sub + ")" : "") + ": " + aed(it.amount) + (it.was ? " instead of " + aed(it.was) : "")));
   if (p.saving) L.push("Bundle applied: " + p.bundleNames.join(" + ") + ". You save " + aed(p.saving));
   L.push("Total: " + aed(p.total));
-  L.push("Free UAE delivery");
+  L.push(p.total > 0 && p.total < 150 ? "Delivery: AED 20" : "Shipping: Free");
   if (meta && meta.link) { L.push(""); L.push("See my design & order picture:"); L.push(meta.link); }
   return L.join("\n");
 }
@@ -1438,7 +1438,7 @@ function buildShareCard() {
   ctx.textBaseline = "alphabetic"; ctx.fillStyle = "#2C1B4A"; ctx.font = "700 96px Fredoka, sans-serif";
   ctx.fillText(aed(p.total), W / 2, 1186);
   ctx.font = "800 32px Nunito, sans-serif"; ctx.textBaseline = "middle";
-  const d = "Free UAE delivery", dw = ctx.measureText(d).width + 64;
+  const d = "Free shipping above 150 AED in UAE", dw = ctx.measureText(d).width + 64;
   ctx.fillStyle = "#F0D58C"; rr(ctx, W / 2 - dw / 2, 1212, dw, 62, 31); ctx.fill();
   ctx.fillStyle = "#2C1B4A"; ctx.fillText(d, W / 2, 1245);
   ctx.font = "800 28px Nunito, sans-serif"; ctx.fillStyle = "#6A5A8C";
@@ -1579,7 +1579,7 @@ function buildOrderCard(meta) {
   ctx.textAlign = "left"; ctx.fillStyle = INK; ctx.font = "700 46px Fredoka, sans-serif"; ctx.fillText("Total", LX, y);
   ctx.textAlign = "right"; ctx.font = "700 64px Fredoka, sans-serif"; ctx.fillText(aed(p.total), cx0 + cw - 44, y);
   y += 62;
-  ctx.font = "800 26px Nunito, sans-serif"; const d = "Free UAE delivery", dw = ctx.measureText(d).width + 48;
+  ctx.font = "800 26px Nunito, sans-serif"; const d = "Free shipping above 150 AED in UAE", dw = ctx.measureText(d).width + 48;
   ctx.fillStyle = "#F0D58C"; rr(ctx, cx0 + cw - 44 - dw, y - 24, dw, 48, 24); ctx.fill();
   ctx.fillStyle = INK; ctx.textAlign = "center"; ctx.fillText(d, cx0 + cw - 44 - dw / 2, y);
   ctx.textAlign = "left"; ctx.font = "700 24px Nunito, sans-serif"; ctx.fillStyle = SOFT; ctx.fillText("Charms AED 5 each", LX, y);

@@ -62,9 +62,15 @@ function priceNow() {
   const charms = r2(pr.items.filter(i => /^Charms/.test(i.label)).reduce((n, i) => n + i.amount, 0));
   const gear = r2(Math.max(0, pr.total - charms));
   const promoDiscount = promo === "FIRST5" ? r2(gear * 0.05) : 0;
-  return { X, S: X.state, pr, charms, gear, promoDiscount, final: r2(pr.total - promoDiscount),
+  const final = r2(pr.total - promoDiscount);
+  // UAE delivery: AED 20 when the discounted order subtotal is below AED 150, free from AED 150.
+  const shipping = final > 0 && final < FREE_SHIP_FROM ? DELIVERY_FEE : 0;
+  return { X, S: X.state, pr, charms, gear, promoDiscount, final, shipping, grand: r2(final + shipping),
     charmCount: pr.charms * (pr.charms ? X.where.length : 1) };
 }
+const FREE_SHIP_FROM = 150, DELIVERY_FEE = 20;
+const shipText = fee => fee > 0 ? "Delivery: AED " + fee : "Shipping: Free";
+const payOf = p => p ? p.grand : 0;
 const amountParam = n => r2(n).toFixed(2).replace(/\.00$/, "");
 const ziinaUrl = n => ZIINA_PAY + "?amount=" + amountParam(n);
 
@@ -126,6 +132,8 @@ const CSS = `
 .sz-lines li small{display:block;font-weight:700;color:#6B554B;font-size:13px}
 .sz-lines li.sz-promo{color:#1f7a4d;font-weight:800}
 .sz-total{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;padding-top:8px;border-top:2px solid #3B2822;font-family:var(--head);font-weight:700;font-size:21px}
+.sz-ship,.sz-grand{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:800;font-size:16px;margin-top:6px}
+.sz-grand{font-family:var(--head);font-weight:700;font-size:21px;margin-top:8px;padding-top:8px;border-top:2px dashed #3B2822}
 .sz-free{margin:4px 0 0;font-size:13.5px;font-weight:800;color:#6B554B;text-align:right}
 .sz-promo-row{display:flex;gap:8px;margin-top:6px}
 .sz-promo-row input{flex:1;min-width:0;text-transform:uppercase}
@@ -165,15 +173,17 @@ function buildModal() {
   bg.innerHTML = `
   <div class="sz-modal" role="dialog" aria-modal="true" aria-labelledby="szTitle">
     <button type="button" class="sz-x" id="szClose" aria-label="Close checkout">&times;</button>
-    <div class="sz-head"><h2 id="szTitle">Checkout · Pay with Ziina</h2><p>Your 3D Studio design, free UAE delivery, secure payment on Ziina.</p></div>
+    <div class="sz-head"><h2 id="szTitle">Checkout · Pay with Ziina</h2><p>Your 3D Studio design, secure payment on Ziina. Free shipping above 150 AED in UAE.</p></div>
     <div class="sz-body">
       <section class="sz-card" aria-label="Your 3D design">
         <h3>Your 3D design 🐾</h3>
         <dl class="sz-dl" id="szDesign"></dl>
         <div class="sz-letters" id="szLetters" aria-label="Charm colors"></div>
         <ul class="sz-lines" id="szLines"></ul>
-        <div class="sz-total"><span>Total to pay</span><span id="szTotal">AED 0</span></div>
-        <p class="sz-free">Delivery: free across the UAE (3-5 business days)</p>
+        <div class="sz-total"><span>Total</span><span id="szTotal">AED 0</span></div>
+        <div class="sz-ship"><span id="szShipLabel">Delivery charge</span><span id="szShipFee">AED 20</span></div>
+        <div class="sz-grand"><span>Total to pay</span><span id="szGrand">AED 0</span></div>
+        <p class="sz-free">AED 20 UAE delivery below AED 150, free from AED 150 (3-5 business days)</p>
       </section>
       <section class="sz-card" aria-label="Promo code">
         <h3><label for="szPromo">Promo code</label></h3>
@@ -221,9 +231,9 @@ function buildModal() {
 let modal = null;
 function renderButtons() {
   const p = priceNow(); if (!p) return;
-  $$(".sz-pay-amt").forEach(el => { el.textContent = aed(p.final); });
+  $$(".sz-pay-amt").forEach(el => { el.textContent = aed(p.grand); });
   const sheet = $("#sheetZiina");
-  if (sheet && !embedded && !sheet.hidden) sheet.textContent = "Pay with Ziina · " + aed(p.final);
+  if (sheet && !embedded && !sheet.hidden) sheet.textContent = "Pay with Ziina · " + aed(p.grand);
 }
 function renderSummary() {
   const p = priceNow(); if (!p || !modal) return;
@@ -246,7 +256,10 @@ function renderSummary() {
   if (promo === "FIRST5") L.push('<li class="sz-promo"><span>-5% (FIRST5) on gear, not on charms</span><span>-' + aed(p.promoDiscount) + "</span></li>");
   $("#szLines").innerHTML = L.join("");
   $("#szTotal").textContent = aed(p.final);
-  $("#szPayAmt").textContent = aed(p.final);
+  $("#szShipLabel").textContent = p.shipping > 0 ? "Delivery charge" : "Shipping";
+  $("#szShipFee").textContent = p.shipping > 0 ? aed(p.shipping) : "Free";
+  $("#szGrand").textContent = aed(p.grand);
+  $("#szPayAmt").textContent = aed(p.grand);
   if (promo === "FIRST5") {
     const inp = $("#szPromo"); if (!inp.value) inp.value = "FIRST5";
     const m = $("#szPromoMsg"); m.textContent = "FIRST5 applied: 5% off gear (letter charms stay AED " + LETTER + " each). You save " + aed(p.promoDiscount) + "."; m.className = "sz-msg ok";
@@ -341,7 +354,9 @@ function buildPayload(d, orderId) {
     "Designed in 3D Studio", "Design link: " + link, "Line: AED " + pr.total].filter(Boolean).join(" | ")];
   if (pr.bundleNames && pr.bundleNames.length) lines.push("Bundles: " + pr.bundleNames.join(", ") + " (bundle saving AED " + pr.saving + ")");
   if (promo === "FIRST5") lines.push("Promo FIRST5: -AED " + p.promoDiscount);
-  lines.push("Total: AED " + p.final);
+  if (p.shipping > 0) lines.push("Subtotal: AED " + p.final);
+  lines.push(shipText(p.shipping));
+  lines.push("Total: AED " + p.grand);
   const units = { collars: 1, leashes: S.leash ? 1 : 0, harnesses: S.harness ? 1 : 0, holders: S.holder ? 1 : 0, charms: p.charmCount };
   const phoneN = normPhone(d.phone);
   return {
@@ -349,9 +364,11 @@ function buildPayload(d, orderId) {
     emirate: d.emirate, area: d.area, street: d.street, building: d.building, floor: d.unit, note: d.note,
     itemsSummary: lines.join("\n"), items: [item],
     promoCode: promo === "FIRST5" ? "FIRST5" : "", discount: p.promoDiscount,
-    subtotal: r2(pr.original || pr.total), total: p.final,
+    subtotal: r2(pr.original || pr.total), total: p.grand,
+    shipping: p.shipping, delivery_fee: p.shipping, deliveryCharge: p.shipping,
+    shippingLabel: p.shipping > 0 ? "Delivery charge AED 20" : "Free", itemsTotal: p.final,
     channel: "Website", paymentMethod: "Ziina", status: "Pending Ziina Payment",
-    ziinaUrl: ziinaUrl(p.final), units, bundleDiscount: r2(pr.saving || 0), promoDiscount: p.promoDiscount,
+    ziinaUrl: ziinaUrl(p.grand), units, bundleDiscount: r2(pr.saving || 0), promoDiscount: p.promoDiscount,
     website: ($("#szWebsite") || {}).value || "", source: "3D Studio (designer.html)"
   };
 }
@@ -362,7 +379,9 @@ function waText(o, d) {
   if (S.name) L.push("Pet name: " + S.name + " (" + letterStyleOf(S) + " letters)");
   const ct = charmTextPlain(S, p.pr); if (ct) L.push("Charms: " + ct);
   if (promo === "FIRST5") L.push("Promo FIRST5: -" + aed(p.promoDiscount));
-  L.push("Total: " + aed(p.final), "Design: " + designLink());
+  if (p.shipping > 0) L.push("Subtotal: " + aed(p.final));
+  L.push(shipText(p.shipping));
+  L.push("Total: " + aed(p.grand), "Design: " + designLink());
   if (d && d.name) {
     L.push("", "Name: " + d.name, "Mobile/WhatsApp: " + d.phone);
     if (d.email) L.push("Email: " + d.email);
@@ -528,7 +547,7 @@ function boot() {
   if (window.Pawstel && window.Pawstel.subscribe) window.Pawstel.subscribe(() => { renderButtons(); if (modal && !modal.hidden) renderSummary(); });
   // the studio's own sheet code writes "Pay AED x with Ziina" when the sheet opens: keep our "Pay with Ziina · AED x" label
   if (sheetBtn) new MutationObserver(() => {
-    const want = "Pay with Ziina · " + aed((priceNow() || { final: 0 }).final);
+    const want = "Pay with Ziina · " + aed((priceNow() || { grand: 0 }).grand);
     if (!sheetBtn.hidden && sheetBtn.textContent !== want) sheetBtn.textContent = want;
   }).observe(sheetBtn, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
   renderButtons();

@@ -43,8 +43,15 @@ function totals() {
   const charms = Math.min(charmValue(bag), m.total);
   const gear = Math.max(0, m.total - charms);
   const promoDiscount = promo === "FIRST5" ? r2(gear * 0.05) : 0;
-  return { bag, math: m, charms: r2(charms), gear: r2(gear), promoDiscount, final: r2(m.total - promoDiscount) };
+  const final = r2(m.total - promoDiscount);
+  // UAE delivery: AED 20 when the discounted order subtotal is below AED 150, free from AED 150.
+  const shipping = final > 0 && final < FREE_SHIP_FROM ? DELIVERY_FEE : 0;
+  return { bag, math: m, charms: r2(charms), gear: r2(gear), promoDiscount, final, shipping, grand: r2(final + shipping) };
 }
+const FREE_SHIP_FROM = 150, DELIVERY_FEE = 20;
+const shipLabel = fee => fee > 0 ? "Delivery charge" : "Shipping";
+const shipValue = fee => fee > 0 ? aed(fee) : "Free";
+const shipText = fee => fee > 0 ? "Delivery: AED " + fee : "Shipping: Free";
 const amountParam = n => (Math.round(n * 100) / 100).toFixed(2).replace(/\.00$/, "");
 const ziinaUrl = n => ZIINA_PAY + "?amount=" + amountParam(n);
 
@@ -56,10 +63,13 @@ function renderTotals() {
     box.innerHTML = promo === "FIRST5"
       ? '<dl class="sums co-promo-sums"><div><dt>Letter charms (never discounted)</dt><dd>' + aed(t.charms) + '</dd></div>' +
         '<div class="promo-line"><dt>-5% (FIRST5) on gear</dt><dd>-' + aed(t.promoDiscount) + '</dd></div>' +
-        '<div class="sums-total"><dt>Total to pay</dt><dd>' + aed(t.final) + '</dd></div></dl>'
+        '<div class="sums-total"><dt>Total after promo</dt><dd>' + aed(t.final) + '</dd></div></dl>'
       : "";
   }
-  const amt = $("#ziinaAmt"); if (amt) amt.textContent = aed(t.final);
+  const sl = $("#shipLabel"); if (sl) sl.textContent = shipLabel(t.shipping);
+  const sf = $("#shipFee"); if (sf) sf.textContent = shipValue(t.shipping);
+  const gt = $("#grandTotal"); if (gt) gt.textContent = aed(t.grand);
+  const amt = $("#ziinaAmt"); if (amt) amt.textContent = aed(t.grand);
   const input = $("#promoInput");
   if (input && promo === "FIRST5" && !input.value) input.value = "FIRST5";
   const msg = $("#promoMsg");
@@ -184,8 +194,8 @@ function buildOrder(d, method) {
     items: itemLines(t.bag), units,
     pricing: { itemsAtSinglePrices: r2(t.math.original), bundleDiscount: r2(t.math.saving),
       bundles: (t.math.bundles || []).map(b => PR.bundleLabel(b) + " (AED " + b.price + ")"),
-      bagTotal: r2(t.math.total), letterCharmsValue: t.charms, promoCode: promo === "FIRST5" ? "FIRST5" : "", promoDiscount: t.promoDiscount, finalTotal: t.final },
-    delivery: "Free UAE delivery (3-5 business days)", website: ($("#coWebsite") || {}).value || ""
+      bagTotal: r2(t.math.total), letterCharmsValue: t.charms, promoCode: promo === "FIRST5" ? "FIRST5" : "", promoDiscount: t.promoDiscount, finalTotal: t.final, shipping: t.shipping, grandTotal: t.grand },
+    delivery: t.shipping > 0 ? "Delivery charge AED 20 (UAE, orders below AED 150; 3-5 business days)" : "Free shipping (UAE orders of AED 150 and above; 3-5 business days)", website: ($("#coWebsite") || {}).value || ""
   };
 }
 function orderSummaryText(o) {
@@ -205,7 +215,9 @@ function orderSummaryText(o) {
   L.push("");
   if (o.pricing.bundleDiscount > 0) L.push("Bundle saving: -" + aed(o.pricing.bundleDiscount));
   if (o.pricing.promoCode) L.push("Promo " + o.pricing.promoCode + ": -" + aed(o.pricing.promoDiscount));
-  L.push("Total: " + aed(o.pricing.finalTotal));
+  if (o.pricing.shipping > 0) L.push("Subtotal: " + aed(o.pricing.finalTotal));
+  L.push(shipText(o.pricing.shipping));
+  L.push("Total: " + aed(o.pricing.grandTotal));
   L.push("");
   const c = o.customer;
   L.push("Name: " + c.name, "Mobile/WhatsApp: " + c.phone);
@@ -246,7 +258,9 @@ function itemsSummary(o) {
   });
   if (o.pricing.bundles.length) L.push("Bundles: " + o.pricing.bundles.join(", ") + " (bundle saving AED " + o.pricing.bundleDiscount + ")");
   if (o.pricing.promoCode) L.push("Promo " + o.pricing.promoCode + ": -AED " + o.pricing.promoDiscount);
-  L.push("Total: AED " + o.pricing.finalTotal);
+  if (o.pricing.shipping > 0) L.push("Subtotal: AED " + o.pricing.finalTotal);
+  L.push(shipText(o.pricing.shipping));
+  L.push("Total: AED " + o.pricing.grandTotal);
   return L.join("\n");
 }
 function apiPayload(o) {
@@ -257,10 +271,12 @@ function apiPayload(o) {
     itemsSummary: itemsSummary(o),
     items: o.items.map(i => Object.assign({}, i)),
     promoCode: o.pricing.promoCode, discount: o.pricing.promoDiscount,
-    subtotal: o.pricing.itemsAtSinglePrices, total: o.pricing.finalTotal,
+    subtotal: o.pricing.itemsAtSinglePrices, total: o.pricing.grandTotal,
+    shipping: o.pricing.shipping, delivery_fee: o.pricing.shipping, deliveryCharge: o.pricing.shipping,
+    shippingLabel: o.pricing.shipping > 0 ? "Delivery charge AED 20" : "Free", itemsTotal: o.pricing.finalTotal,
     channel: "Website", paymentMethod: o.paymentMethod,
     status: o.paymentMethod === "Ziina" ? "Pending Ziina Payment" : "WhatsApp Order - To Confirm",
-    ziinaUrl: ziinaUrl(o.pricing.finalTotal),
+    ziinaUrl: ziinaUrl(o.pricing.grandTotal),
     units: o.units, bundleDiscount: o.pricing.bundleDiscount, promoDiscount: o.pricing.promoDiscount, website: o.website
   };
 }
@@ -288,17 +304,17 @@ function hideOverlay() { const el = $("#coOverlay"); if (el) el.hidden = true; i
 
 function showSaved(o, url) {
   showOverlay('<div class="co-paw">🐾</div><h2 id="coOvTitle">Order ' + o.orderId + ' saved!</h2>' +
-    '<p class="co-big">Total to pay: <b>' + aed(o.pricing.finalTotal) + '</b></p>' +
+    '<p class="co-big">Total to pay: <b>' + aed(o.pricing.grandTotal) + '</b></p>' +
     '<p>' + confirmMsg(o.orderId) + '</p>' +
     '<p class="co-redir">Redirecting to Ziina…</p>' +
-    '<a class="btn btn-butter btn-lg btn-block" id="coPayNow" href="' + url + '">Tap to Pay ' + aed(o.pricing.finalTotal) + ' on Ziina</a>' +
+    '<a class="btn btn-butter btn-lg btn-block" id="coPayNow" href="' + url + '">Tap to Pay ' + aed(o.pricing.grandTotal) + ' on Ziina</a>' +
     '<a class="btn btn-blue btn-block co-wa" target="_blank" rel="noopener" href="https://wa.me/' + WHATSAPP_PHONE + '?text=' + encodeURIComponent(orderSummaryText(o)) + '">Send order on WhatsApp</a>');
 }
 function showProblem(o, message) {
   const el = showOverlay('<div class="co-paw">🐾</div><h2 id="coOvTitle">We couldn\'t save your order automatically</h2>' +
     '<p>' + message + '</p>' +
     '<a class="btn btn-blue btn-lg btn-block" target="_blank" rel="noopener" href="https://wa.me/' + WHATSAPP_PHONE + '?text=' + encodeURIComponent(orderSummaryText(o)) + '">Send this order on WhatsApp</a>' +
-    '<a class="btn btn-butter btn-block" href="' + ziinaUrl(o.pricing.finalTotal) + '">Pay ' + aed(o.pricing.finalTotal) + ' on Ziina anyway</a>' +
+    '<a class="btn btn-butter btn-block" href="' + ziinaUrl(o.pricing.grandTotal) + '">Pay ' + aed(o.pricing.grandTotal) + ' on Ziina anyway</a>' +
     '<button type="button" class="btn btn-white btn-block" id="coBack">Back to bag</button>');
   $("#coBack", el).addEventListener("click", hideOverlay);
 }
@@ -319,8 +335,8 @@ async function payWithZiina() {
     const r = await postBackend(apiPayload(o));
     if (r.orderId) o.orderId = r.orderId;
     ls.set(LAST_ORDER_KEY, JSON.stringify({ orderId: o.orderId, sig: bagSig(), details: JSON.stringify(d) }));
-    const url = ziinaUrl(o.pricing.finalTotal);
-    ls.set(PENDING_KEY, JSON.stringify({ orderId: o.orderId, total: o.pricing.finalTotal, at: Date.now(), order: o }));
+    const url = ziinaUrl(o.pricing.grandTotal);
+    ls.set(PENDING_KEY, JSON.stringify({ orderId: o.orderId, total: o.pricing.grandTotal, at: Date.now(), order: o }));
     showSaved(o, url);
     setTimeout(() => { window.location.href = url; }, 600);                       // same-tab redirect: never blocked by popup blockers (iPhone Safari included)
   } catch (e) {
