@@ -17,7 +17,7 @@ function designItem() {
     id: "custom-3d-" + Date.now(), parts, color: S.collar, size: S.size, petName: S.name,
     letterStyle: S.mode === "rainbow" ? "Rainbow mix" : S.mode === "single" ? S.single : "Custom mix",
     charmText: fancy ? String(X.charmText || "").replace(/[^\x20-\x7E]+/g, " ").replace(/\s+/g, " ").trim() : "",
-    total: pr.total, isCustom3D: true
+    total: pr.total, isCustom3D: true, checkoutHandoff: true
   };
 }
 function handoff() {

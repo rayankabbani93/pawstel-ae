@@ -859,6 +859,12 @@ const STUDIO_SIZE = s => (String(s || "").trim().toUpperCase().match(/^(XS|XL|S|
    so the bag prices studio designs and shop items together and finds the best bundle across both. */
 function addStudioDesign(d) {
   const parts = Array.isArray(d.parts) ? d.parts.slice(0, 4) : [];
+  if (d.checkoutHandoff) {                   // "Pay with Ziina" handoff: never add the same design twice
+    const pet0 = cleanName(d.petName), size0 = STUDIO_SIZE(d.size), col0 = STUDIO_COLOUR[d.color] || clip(d.color, 40);
+    const ct0 = clip(d.charmText, 110), ls0 = clip(d.letterStyle, 30), w0 = Array.isArray(d.parts) ? d.parts : [];
+    const keys = w0.filter(pt => pt && BY_KIND[pt.kind]).map(pt => { const ch = Math.min(Math.max(Math.round(Number(pt.charms) || 0), 0), 12); const c = pt.kind === "holder" ? clip(pt.color, 40) : col0; return ["3d", pt.kind, c, pt.kind === "holder" ? "" : size0, ch ? pet0 + "/" + ct0 : "", ls0].join("|"); });
+    if (keys.length && keys.every(k => bag.some(i => i.key === k))) { openDialog(bagDialog); return; }
+  }
   const pet = cleanName(d.petName), size = STUDIO_SIZE(d.size), colour = STUDIO_COLOUR[d.color] || clip(d.color, 40);
   const charmText = clip(d.charmText, 110), letterStyle = clip(d.letterStyle, 30);
   let added = 0;
