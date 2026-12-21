@@ -565,8 +565,8 @@ window.PAWSTEL_LOGO="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAjAAAAC6CAMAA
       <button type="button" class="btn btn-share" id="sheetCopy">Copy order text</button>
     </div>
     <a class="btn btn-wa full" id="sheetWa" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>Open WhatsApp</a>
-    <a class="btn btn-ziina" id="sheetZiina" target="_blank" rel="noopener" hidden>Pay with Ziina</a>
-    <p class="zi-note" id="ziinaNote" hidden>After paying, please still send us the picture on WhatsApp so we can make your collar.</p>
+    <button type="button" class="btn btn-ziina" id="sheetZiina">Pay with Ziina</button>
+    <p class="zi-note" id="ziinaNote" hidden>Opens your bag checkout: add your delivery details, then pay the exact total on Ziina.</p>
     <details><summary>Show order text</summary><textarea id="sheetText" readonly aria-label="Your order summary"></textarea></details>
   </div>
 </div>
@@ -1247,9 +1247,9 @@ function openOrderSheet(o, copied, viewOnly) {
       ? "Attach this picture in the same chat: <b>Copy picture</b> and paste it, or <b>Save image</b> and attach it."
       : "Attach this picture in the same chat (tap <b>Save image</b> first, or long-press the picture).";
   if (viewOnly) { $("sheetShare").hidden = true; }
-  const zOk = !viewOnly && /^https:\/\/[^\s"'<>]+$/.test(ZIINA_URL);
+  const zOk = !viewOnly;
   $("sheetZiina").hidden = $("ziinaNote").hidden = !zOk;
-  if (zOk) { $("sheetZiina").href = ZIINA_URL; $("sheetZiina").textContent = "Pay " + aed(o.total) + " with Ziina"; }
+  if (zOk) { $("sheetZiina").textContent = "Pay " + aed(o.total) + " with Ziina"; }
   $("sheet").hidden = false;
   $("sheet").querySelector(".sheet").scrollTop = 0;
 }
@@ -1602,6 +1602,7 @@ $("shareBtn").addEventListener("click", () => {
 });
 Pawstel.buildShareCard = buildShareCard;
 Pawstel.buildOrderCard = buildOrderCard; Pawstel.prepareOrder = prepareOrder;
+Pawstel.studioExport = function () { return { state: state, price: calcPrice(state), where: placeItems(state), charmText: charmText(state) }; };
 </script>
 
 <!-- =====================================================================
@@ -2483,5 +2484,6 @@ body.pawstel-embed { background: transparent !important; }
 })();
 </script>
 
+<script src="studio-checkout.js" defer></script>
 </body>
 </html>

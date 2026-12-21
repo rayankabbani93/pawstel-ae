@@ -688,3 +688,46 @@ dialog::backdrop { background: rgba(59, 40, 34, .5); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ------------------------------------------------------------ checkout (Ziina + CRM), promo, FIRST5 popup */
+.hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; }
+.checkout .promo label, .co-f { display: block; margin: 12px 0 0; font-family: var(--head); font-weight: 600; font-size: 15.5px; }
+.promo-row { display: flex; gap: 8px; margin-top: 7px; }
+.promo-row input { flex: 1; min-width: 0; text-transform: uppercase; }
+.promo-msg { margin: 6px 0 0; font-size: 14px; font-weight: 700; }
+.promo-msg.ok { color: #1f7a4d; } .promo-msg.bad { color: #b3261e; }
+.co-title { margin: 20px 0 2px; font-size: 1.25rem; }
+.co-sub { margin: 0 0 4px; font-size: 14px; font-weight: 700; color: var(--ink-soft); }
+.co-f input, .co-f select, .co-f textarea { display: block; width: 100%; margin-top: 6px; min-height: 48px; padding: 10px 16px; border: 2.5px solid var(--ink); border-radius: 18px; background: var(--white); font-weight: 700; font-size: 16px; color: var(--ink); }
+.co-f textarea { border-radius: 18px; resize: vertical; }
+.co-f select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%); background-position: calc(100% - 24px) 55%, calc(100% - 17px) 55%; background-size: 7px 7px; background-repeat: no-repeat; padding-right: 44px; }
+.co-f .invalid { border-color: #d23b3b; background: #fff1f1; }
+.co-error { margin: 12px 0 0; padding: 10px 14px; border: 2px solid #d23b3b; border-radius: 14px; background: #fff1f1; color: #8f1d1d; font-weight: 800; font-size: 14.5px; }
+.co-promo-sums { margin-top: 8px; }
+.co-promo-sums .promo-line { color: #1f7a4d; font-weight: 800; }
+.co-wa { margin-top: 8px; }
+#ziinaCheckout { background: var(--butter); }
+#ziinaCheckout[disabled] { opacity: .7; }
+.co-overlay { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 16px; background: rgba(255, 249, 238, .55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); overflow: auto; }
+.co-overlay[hidden] { display: none; }
+.co-card { width: min(440px, 100%); background: var(--cream); border: 2.5px solid var(--ink); border-radius: 26px; box-shadow: 6px 6px 0 var(--ink); padding: 26px 22px; text-align: center; }
+.co-card h2 { font-size: 1.6rem; margin: 4px 0 10px; }
+.co-card p { margin: 8px 0; font-weight: 700; }
+.co-card .btn { margin-top: 10px; }
+.co-paw { font-size: 34px; }
+.co-big { font-size: 1.2rem; }
+.co-redir { color: var(--ink-soft); }
+.f5-backdrop { position: fixed; inset: 0; z-index: 1100; display: grid; place-items: center; padding: 16px; background: rgba(205, 184, 242, .28); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.f5-backdrop[hidden] { display: none; }
+.f5-card { position: relative; width: min(420px, 100%); background: var(--cream); border: 2.5px solid var(--ink); border-radius: 28px; box-shadow: 6px 6px 0 var(--ink); padding: 28px 22px 22px; text-align: center; }
+.f5-card h2 { font-size: 1.7rem; margin: 4px 0 8px; }
+.f5-card h2 span { background: var(--butter); border-radius: 10px; padding: 0 6px; }
+.f5-paw { font-size: 34px; }
+.f5-kicker { margin: 0; font-family: var(--head); font-weight: 600; color: #6C82CD; }
+.f5-text { margin: 0 0 14px; font-weight: 700; }
+.f5-x { position: absolute; top: 10px; right: 12px; width: 40px; height: 40px; border-radius: 50%; border: 2.5px solid var(--ink); background: var(--white); font-size: 24px; line-height: 1; cursor: pointer; }
+#f5Email { width: 100%; min-height: 50px; padding: 10px 18px; border: 2.5px solid var(--ink); border-radius: 999px; background: var(--white); font-weight: 700; font-size: 16px; margin-bottom: 10px; }
+.f5-msg { color: #b3261e; font-weight: 800; font-size: 14px; margin: 8px 0 0; }
+.f5-code { display: flex; gap: 8px; justify-content: center; align-items: center; margin: 6px 0 12px; }
+.f5-code b { font-family: var(--head); font-size: 1.8rem; letter-spacing: 2px; background: var(--butter); border: 2.5px dashed var(--ink); border-radius: 14px; padding: 4px 18px; }
+.f5-small { font-size: 13px; font-weight: 700; color: var(--ink-soft); }

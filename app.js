@@ -795,11 +795,7 @@ bagItems.addEventListener("click", e => {
   }
 });
 bagUpsells.addEventListener("click", e => { const b = e.target.closest("[data-upsell-add]"); if (b) { addUpsell(b.dataset.upsellAdd); ($("[data-upsell-add]", bagUpsells) || $("#waCheckout")).focus(); } });
-const emirateSel = $("#bagEmirate"), noteArea = $("#bagNote");
-if ([...emirateSel.options].some(o => o.text === prefs.emirate)) emirateSel.value = prefs.emirate;
-noteArea.value = prefs.note;
-emirateSel.addEventListener("change", () => { prefs.emirate = emirateSel.value; savePrefs(); $("#waCheckout").href = whatsappUrl(); });
-noteArea.addEventListener("input", () => { prefs.note = noteArea.value.slice(0, 300); savePrefs(); $("#waCheckout").href = whatsappUrl(); });
+/* delivery details are collected by the checkout form (checkout.js) */
 
 /* ------------------------------------------------------------------ WhatsApp order */
 function orderText() {
@@ -1058,7 +1054,7 @@ renderBag();
 window.addEventListener("storage", e => { if (e.key === STORE_KEY) { bag = loadBag(); renderBag(); } });
 
 /* small hooks for QA and for the console */
-window.PawstelShop = { get bag() { return bag; }, bagMath, orderText, openPopup, clear() { bag = []; saveBag(); renderBag(); } };
+window.PawstelShop = { get bag() { return bag; }, bagMath, orderText, openPopup, addStudioDesign, openBag() { openDialog(bagDialog); }, clear() { bag = []; saveBag(); renderBag(); } };
 
 /* pups marquee: load the whole rail (clones included) just before it scrolls into view, so no blank card ever slides in */
 (() => {
