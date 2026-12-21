@@ -144,6 +144,18 @@ function newOrderId() {
   for (let i = 0; i < 4; i++) s += chars[a[i] % chars.length];
   return "PW-" + dubaiNow().ymd + "-" + s;
 }
+/* every option line for the CRM and the order email: colour, size, pet name, charms, placement, holder colour, gift note */
+function itemDetailLines(i) {
+  const L = [];
+  if (i.color) L.push("Colour: " + i.color);
+  if (i.size) L.push("Size: " + i.size);
+  if (i.style) L.push("Style: " + i.style);
+  if (i.petName) L.push("Pet name: " + i.petName + (i.letterStyle ? " (" + i.letterStyle + " letters)" : ""));
+  (i.summaryLines || []).forEach(t => L.push(t));
+  if (i.occasion) L.push("Occasion: " + i.occasion);
+  if (i.note) L.push((i.id === "festive-gift-box" ? "Gift note: " : "Card message: ") + i.note);
+  return L;
+}
 function itemLines(bag) {
   return bag.map(i => {
     const letters = i.id === "personalized-pet-name" ? (i.letters || 0) : (i.letters || 0);
@@ -151,7 +163,7 @@ function itemLines(bag) {
       product: i.name, qty: i.qty, size: i.size || "", color: i.color || "", style: i.style || "",
       petName: i.petName || "", letterStyle: i.letterStyle || "", letters,
       charms: (i.summaryLines || []).filter(s => /^Charms:/.test(s)).map(s => s.replace(/^Charms:\s*/, "")).join("; "),
-      details: (i.summaryLines || []).join("; "), cardMessage: i.note || "", occasion: i.occasion || "", isGiftWrap: i.id === "festive-gift-box",
+      details: itemDetailLines(i).join("; "), cardMessage: i.note || "", occasion: i.occasion || "", isGiftWrap: i.id === "festive-gift-box",
       designedIn3D: !!i.from3d, unitPrice: r2(i.price), lineTotal: r2(i.price * i.qty)
     };
   });
@@ -225,6 +237,7 @@ function itemsSummary(o) {
     if (i.petName) bits.push("Pet name: " + i.petName + (i.letterStyle ? " (" + i.letterStyle + " letters)" : ""));
     if (i.letters) bits.push("Letter charms: " + i.letters + " x AED " + LETTER);
     if (i.charms) bits.push("Charms: " + i.charms);
+    String(i.details || "").split("; ").filter(t => /^(Name & charms:|Poop bag holder colour:)/.test(t)).forEach(t => bits.push(t));
     if (i.occasion) bits.push("Occasion: " + i.occasion);
     if (i.cardMessage) bits.push((i.isGiftWrap ? "Gift note (thank-you card): " : "Card message: ") + i.cardMessage);
     if (i.designedIn3D) bits.push("Designed in 3D Studio");

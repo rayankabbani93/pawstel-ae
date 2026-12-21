@@ -496,7 +496,7 @@ window.PAWSTEL_LOGO="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAjAAAAC6CAMAA
         <span class="p" id="priceHolder"><small>AED</small>59</span>
       </button>
     </div>
-    <div class="holder-cols" id="holderCols" role="group" aria-label="Poop bag holder colour" hidden><span>Holder colour</span><span class="hc-name" id="holderColName">Sky Blue</span></div>
+    <div class="holder-cols" id="holderCols" role="group" aria-label="Poop bag holder colour" hidden><span>Holder colour</span><span class="hc-name" id="holderColName">Light Blue</span></div>
     <div class="photos" id="photos"></div>
     <div class="trio-note" id="trioNote" aria-live="polite"></div>
     <div class="place" id="placeBox" hidden>
@@ -593,12 +593,14 @@ const PP = window.PawstelPricing;
 const PRICES = { COLLAR: PP.SINGLES.collar, LETTER: PP.LETTER, LEASH: PP.SINGLES.leash, HARNESS: PP.SINGLES.harness, HOLDER: PP.SINGLES.holder };
 /* Bone-shaped squishy poop bag holder: its own colours, 2 free charms (bear + flower) clipped on. */
 const HOLDER_COLOURS = [
-  { name: "Sky Blue", hex: "#9FCDF0" },
-  { name: "Lilac",    hex: "#C9B6EA" },
-  { name: "Yellow",   hex: "#F7DC62" }
+  { name: "Light Blue",    hex: "#9FCDF0" },
+  { name: "Pastel Green",  hex: "#BCE6CF" },
+  { name: "Lilac Dream",   hex: "#C9B6EA" }
 ];
 const HOLDER_HEX = {}; HOLDER_COLOURS.forEach(c => HOLDER_HEX[c.name] = c.hex);
-const HOLDER_CODE = { "Sky Blue": "s", "Lilac": "l", "Yellow": "y" };
+const HOLDER_CODE = { "Light Blue": "s", "Lilac Dream": "l", "Pastel Green": "m" };
+/* older order links used Sky Blue / Lilac / Mint / Yellow: map them onto today's holder colours */
+const HOLDER_LEGACY = { s: "Light Blue", l: "Lilac Dream", m: "Pastel Green", y: "Pastel Green" };
 const unitsOf = s => ({ collar: 1, leash: s.leash ? 1 : 0, harness: s.harness ? 1 : 0, holder: s.holder ? 1 : 0 });
 const PART_WORD = { collar: "collar", leash: "leash", harness: "harness", holder: "poop bag holder" };
 function addonWords(s) { const a = []; if (s.leash) a.push("leash"); if (s.harness) a.push("harness"); if (s.holder) a.push("poop bag holder"); return a; }
@@ -774,7 +776,7 @@ const state = {
   size: "M",
   leash: false,
   harness: false,
-  holder: false, holderCol: "Sky Blue",   // bone-shaped squishy poop bag holder
+  holder: false, holderCol: "Light Blue",   // bone-shaped squishy poop bag holder
   sStart: "", sStartCol: "Butter",   // shape charm before the name ("" = none)
   sEnd: "",   sEndCol: "Butter",     // shape charm after the name
   place: "collar",                   // collar | leash | all (= collar + leash) : where the name & charms go
@@ -894,7 +896,7 @@ function decodeOrder(str) {
   if (!/^[2-9A-HJ-NP-Z]{5}$/.test(id)) return null;
   if (!/^[0-9a-z]{1,8}$/.test(tm)) return null;
   const t = parseInt(tm, 36); if (!(t >= MIN_T && t <= MAX_T)) return null;
-  const s = { name, collar, letters: lets.split("").map(c => fromCode(LETTER_CODE, c)), size: SIZES[+si], leash: !!(+fl[0] & 1), harness: !!(+fl[0] & 2), holder: !!(+fl[0] & 4), holderCol: fromCode(HOLDER_CODE, fl[1]) || "Sky Blue",
+  const s = { name, collar, letters: lets.split("").map(c => fromCode(LETTER_CODE, c)), size: SIZES[+si], leash: !!(+fl[0] & 1), harness: !!(+fl[0] & 2), holder: !!(+fl[0] & 4), holderCol: HOLDER_LEGACY[fl[1]] || "Light Blue",
               sStart: "", sStartCol: "Butter", sEnd: "", sEndCol: "Butter", place: "collar", legacyHarness: false };
   if (v === "2") {
     const sh = f[6], pc = f[7];

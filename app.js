@@ -27,12 +27,12 @@ const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
 /* ------------------------------------------------------------------ colours (matched to the real straps and letter charms) */
 const HEX = {
   "Lilac Dream": "#C5B0EC", "Sunshine Yellow": "#F7D84A", "Cornflower Blue": "#7C9BEA",
-  "Light Blue": "#B5D9F3", "Baby Blue": "#A9D4F5",
+  "Pastel Green": "#BCE3CF", "Light Blue": "#B5D9F3", "Baby Blue": "#A9D4F5",
   "Sky Blue": "#A9D4F5", "Lilac": "#D2C2F5", "Yellow": "#F7D84A", "Blue": "#7C9BEA",
-  "Butter Yellow": "#FBE38E", "Blush Pink": "#F7B8CC"
+  "Butter Yellow": "#FBE38E", "Blush Pink": "#F7B8CC", "Baby Pink": "#F7B8CC"
 };
-const LETTER_COLOURS = ["Rainbow mix", "Lilac", "Baby Blue", "Butter Yellow", "Blush Pink"];
-const RAINBOW = ["Lilac", "Baby Blue", "Butter Yellow", "Blush Pink"];          // alternating, like the real KIVA collar
+const LETTER_COLOURS = ["Rainbow mix", "Baby Blue", "Butter Yellow", "Lilac", "Baby Pink"];
+const RAINBOW = ["Lilac", "Baby Blue", "Butter Yellow", "Baby Pink"];          // alternating, like the real KIVA collar
 const letterHex = (c, i) => HEX[c === "Rainbow mix" ? RAINBOW[i % RAINBOW.length] : c] || HEX.Lilac;
 const swatchStyle = c => c === "Rainbow mix"
   ? `background:conic-gradient(${HEX.Lilac} 0 25%,${HEX["Baby Blue"]} 0 50%,${HEX["Butter Yellow"]} 0 75%,${HEX["Blush Pink"]} 0)`
@@ -87,7 +87,7 @@ const PRODUCTS = [
     images: img2("bone-shaped-squishy-poop-bag-holders", [1024, 1024], [1152, 864]),
     alt: "Bone-shaped silicone poop bag holders in blue, lilac and green decorated with cartoon charms", alt2: "A green bone-shaped poop bag holder with a mushroom and a daisy charm",
     blurb: "Bone-shaped squishy silicone poop bag holder that clips to the leash. Includes 2 free charms.", includes: ["Poop bag holder", "2 free charms"],
-    colours: ["Light Blue", "Lilac Dream"] },
+    colours: ["Light Blue", "Pastel Green", "Lilac Dream"] },
   { id: "personalized-pet-name", name: "Personalised Pet Name", full: "Personalised Pet Name", price: LETTER_PRICE, unit: "per letter", tag: "Personalised", stage: "accessories",
     images: img2("personalized-pet-name", [900, 1200], [1162, 912]),
     alt: "A hand holding two Pawstel collars with names in letter charms by the sea", alt2: "Three collars spelling TEDY, MAX and MOCHI in letter charms",
@@ -99,8 +99,8 @@ const PRODUCTS = [
     blurb: "Cartoon and shape charms to add to your Pawstel gear.",
     styles: ["Checkered Heart", "Bone", "Rainbow Love", "Kawaii Cloud", "Strawberry Donut"] },
   { id: "festive-gift-box", name: "Gift Wrap Add-on", full: "Gift Wrap Add-on", price: 7, tag: "Gift", stage: "accessories",
-    images: [P + "gift-wrap-addon.jpg", P + "festive-gift-box-2.jpg"],
-    alt: "A Pawstel gift wrapped in colorful checkered paper with a lilac satin ribbon bow", alt2: "A pink gift box holding a lilac collar and leash with two cartoon charms",
+    images: [P + "gift-wrap-addon.jpg"],
+    alt: "A Pawstel gift wrapped in colorful checkered paper with a lilac satin ribbon bow",
     blurb: "Signature Pawstel gift wrap, shredded paper, and a personal gift note—ideal for every occasion.",
     giftNote: true },
 
@@ -123,17 +123,17 @@ const PRODUCTS = [
     images: img2("leash-holder-set-duo-offer", [1024, 1024], [1024, 1024]),
     alt: "A blue leash with a blue bone-shaped poop bag holder laid flat", alt2: "A lilac leash with a pink bone-shaped poop bag holder laid flat",
     blurb: "Leash and a squishy poop bag holder.", includes: ["Classic leash", "Poop bag holder", "2 free charms"],
-    variants: { "Lilac Dream": S3, "Sunshine Yellow": S3, "Cornflower Blue": S3 }, letters: true },
+    variants: { "Lilac Dream": S3, "Sunshine Yellow": S3, "Cornflower Blue": S3 }, letters: true, holderPick: true },
   { id: "collar-leash-holder-set-trio-offer", name: "Collar, Leash & Holder Trio", full: "Collar, Leash & Holder Set - Trio Offer", price: 209, was: WAS["collar-leash-holder-set-trio-offer"], stage: "bundles",
     images: img2("collar-leash-holder-set-trio-offer", [1024, 1024], [1024, 1024]),
     alt: "A lilac collar and leash with a pink bone-shaped poop bag holder laid flat", alt2: "A yellow collar and leash with a green bone-shaped poop bag holder laid flat",
     blurb: "Collar, leash and a squishy poop bag holder.", includes: ["Classic collar", "Classic leash", "Poop bag holder", "2 free charms"],
-    variants: CLASSIC, letters: true, catNote: true },
+    variants: CLASSIC, letters: true, catNote: true, holderPick: true },
   { id: "harness-leash-holder-set-trio-offer", name: "Harness, Leash & Holder Trio", full: "Harness, Leash & Holder Set - Trio Offer", price: 239, was: WAS["harness-leash-holder-set-trio-offer"], stage: "bundles",
     images: img2("harness-leash-holder-set-trio-offer", [1024, 1024], [1024, 1024]),
     alt: "A yellow harness and leash with a green bone-shaped poop bag holder laid flat", alt2: "A blue harness and leash with a blue bone-shaped poop bag holder laid flat",
     blurb: "Harness, leash and a squishy poop bag holder.", includes: ["Classic harness", "Classic leash", "Poop bag holder", "2 free charms"],
-    variants: CLASSIC, letters: true },
+    variants: CLASSIC, letters: true, holderPick: true },
   { id: "pawstel-trio-offer", name: "Pawstel Trio Offer", full: "Pawstel Trio Offer", price: 290, was: WAS["pawstel-trio-offer"], stage: "bundles",
     images: img2("pawstel-trio-offer", [900, 1200], [1043, 1200]),
     alt: "A dog on a striped cushion wearing a yellow collar, harness and leash", alt2: "A small dog on a blue court wearing a blue harness, leash and name collar",
@@ -143,7 +143,7 @@ const PRODUCTS = [
     images: ["assets/gallery/husky-full-set.jpg"].concat(img2("ultimate-pawstel-full-set-bundle-offer", [1024, 1024], [1024, 1024])),
     alt: "A husky on a striped cushion wearing a yellow collar, harness and leash with MAX in letter charms and a lilac poop bag holder", alt2: "A blue collar, harness, leash and bone-shaped poop bag holder laid flat", alt3: "A lilac collar, harness, leash and pink bone-shaped poop bag holder laid flat",
     blurb: "Everything for the walk, matched.", includes: ["Classic collar", "Classic harness", "Classic leash", "Poop bag holder", "2 free charms"],
-    variants: { "Lilac Dream": S4, "Sunshine Yellow": S4, "Cornflower Blue": S5, "Baby Blue": S4 }, letters: true, catNote: true }
+    variants: { "Lilac Dream": S4, "Sunshine Yellow": S4, "Cornflower Blue": S5 }, letters: true, catNote: true, holderPick: true }
 ];
 const BY_ID = Object.fromEntries(PRODUCTS.map(p => [p.id, p]));
 const BY_KIND = Object.fromEntries(PRODUCTS.filter(p => p.kind).map(p => [p.kind, p]));
@@ -157,7 +157,7 @@ const saving = p => p.was ? p.was - p.price : 0;
 const needsOptions = p => !!(p.variants || p.sizes || p.nameOnly || p.styles || p.giftNote);
 const colourPhoto = (p, colour) => (p.kind && COLOUR_PHOTOS[p.kind] && COLOUR_PHOTOS[p.kind][colour]) || "";
 const primaryFor = (p, colour) => colourPhoto(p, colour) || p.images[0];
-const hoverFor = (p, colour) => { const a = primaryFor(p, colour); return TWINS[a] === p.images[1] ? p.images[0] : p.images[1]; };
+const hoverFor = (p, colour) => { const a = primaryFor(p, colour); if (!p.images[1]) return p.images[0]; return TWINS[a] === p.images[1] ? p.images[0] : p.images[1]; };
 const dim = src => DIMS[src] || [1000, 1000];
 
 /* neck circumference in cm, from the Pawstel breed sizing chart */
@@ -194,6 +194,7 @@ function loadBag() {
 }
 let bag = loadBag();
 bag.forEach(i => { if (i.id === "festive-gift-box") { i.name = "Gift Wrap Add-on"; i.image = "assets/products/gift-wrap-addon.jpg"; } });
+bag.forEach(i => { const p = BY_ID[i.id]; if (p && p.variants && i.color && !p.variants[i.color]) { i.color = Object.keys(p.variants)[0]; } });
 let prefs = (() => { try { const p = JSON.parse(localStorage.getItem(PREFS_KEY) || "{}"); return { emirate: clip(p.emirate, 30), note: clip(p.note, 300) }; } catch (e) { return { emirate: "", note: "" }; } })();
 const saveBag = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(bag)); } catch (e) { /* private mode: bag lives for this visit only */ } };
 const savePrefs = () => { try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch (e) {} };
@@ -456,40 +457,65 @@ function collarSvg(labelId) {
 /* keyed letter nodes: a newly typed letter is appended (and pops), a deleted one is removed, the rest only slide */
 const SVGNS = "http://www.w3.org/2000/svg";
 let c2dShown = "";
+/* shape charms (paw / flower / star / heart): same traced outlines as the 3D Studio, drawn like the letter charms */
+const SHAPE_IDS = ["paw", "flower", "star", "heart"], SHAPE_LABEL = { paw: "Paw", flower: "Flower", star: "Star", heart: "Heart" };
+const shapeCache = {};
+function shapeGlyph(id) {
+  if (shapeCache[id] !== undefined) return shapeCache[id];
+  const rings = GLY[id]; if (!rings || !rings[0]) return (shapeCache[id] = null);
+  let mx = 1e9, Mx = -1e9, my = 1e9, My = -1e9; rings[0].forEach(q => { mx = Math.min(mx, q[0]); Mx = Math.max(Mx, q[0]); my = Math.min(my, q[1]); My = Math.max(My, q[1]); });
+  const k = C2D.cap * 1.06 / Math.max(Mx - mx, My - my), cx = (mx + Mx) / 2, cy = (my + My) / 2;
+  const d = rings.map(r => "M" + r.map(q => ((q[0] - cx) * k).toFixed(1) + " " + (-(q[1] - cy) * k).toFixed(1)).join("L") + "Z").join("");
+  let pads = "";
+  if (id === "paw" && Array.isArray(GLY._pads)) pads = GLY._pads.map(pd => {
+    const ex = (pd[1] - cx) * k, ey = -(pd[2] - cy) * k, rx = pd[3] * k, ry = pd[4] * k, a = pd[5] || 0;
+    const pts = []; for (let j = 0; j < 28; j++) { const t = j / 28 * Math.PI * 2, x = rx * Math.cos(t), y = ry * Math.sin(t);
+      pts.push((ex + x * Math.cos(a) - y * Math.sin(a)).toFixed(1) + " " + (ey + x * Math.sin(a) + y * Math.cos(a)).toFixed(1)); }
+    return "M" + pts.join("L") + "Z";
+  }).join("");
+  return (shapeCache[id] = { d, pads, w: (Mx - mx) * k });
+}
 function letterNode(ch) {
   const g = document.createElementNS(SVGNS, "g"); g.setAttribute("class", "c2d-letter"); g.dataset.ch = ch;
   const pop = document.createElementNS(SVGNS, "g"); pop.setAttribute("class", "c2d-pop"); pop.setAttribute("filter", "url(#c2dDrop)");
-  const gl = glyphOf(ch);
+  const shape = SHAPE_IDS.includes(ch), gl = shape ? shapeGlyph(ch) : glyphOf(ch);
   ["l-edge", "l-body", "l-gloss"].forEach(cls => {
     if (gl) { const q = document.createElementNS(SVGNS, "path"); q.setAttribute("class", cls); q.setAttribute("d", gl.d); q.setAttribute("fill-rule", "evenodd");
-      if (cls === "l-edge") q.setAttribute("transform", "translate(0 4)"); pop.append(q); return; }
+      if (cls === "l-edge") q.setAttribute("transform", "translate(0 4)"); pop.append(q);
+      if (cls === "l-body" && shape && gl.pads) { const pd = document.createElementNS(SVGNS, "path"); pd.setAttribute("class", "l-pads"); pd.setAttribute("d", gl.pads); pop.append(pd); }
+      return; }
     const t = document.createElementNS(SVGNS, "text"); t.setAttribute("class", cls); t.setAttribute("text-anchor", "middle");
     t.setAttribute("y", cls === "l-edge" ? C2D.fs * 0.345 + 3 : C2D.fs * 0.345); t.textContent = ch; pop.append(t);
   });
   g.append(pop); return g;
 }
-function syncLetters(name, letterColour, animate) {
+function syncLetters(name, letterColour, animate, shapes) {
   const host = $("#c2dLetters", popBody); if (!host) return;
+  /* strap order: shape charm before the name, the letters, shape charm after the name */
+  const seq = [];
+  if (shapes && shapes.start) seq.push({ ch: shapes.start, col: shapes.startCol });
+  [...name].forEach((ch, i) => seq.push({ ch, col: letterHex(letterColour, i), li: i }));
+  if (shapes && shapes.end) seq.push({ ch: shapes.end, col: shapes.endCol });
   const nodes = $$(".c2d-letter", host);
-  let keep = 0; while (keep < name.length && keep < nodes.length && nodes[keep].dataset.ch === name[keep]) keep++;
+  let keep = 0; while (keep < seq.length && keep < nodes.length && nodes[keep].dataset.ch === seq[keep].ch) keep++;
   nodes.slice(keep).forEach(n => n.remove());
-  for (let i = keep; i < name.length; i++) {
-    const n = letterNode(name[i]);
+  for (let i = keep; i < seq.length; i++) {
+    const n = letterNode(seq[i].ch);
     if (animate && !reducedMotion.matches) n.classList.add("is-new");
     host.append(n);
   }
   /* layout: letters sit almost touching, centred on the strap, scaled down together when the name is long */
-  const adv = [...name].map(advance), widths = adv.map(a => a * C2D.fs);
-  const total = widths.reduce((a, b) => a + b, 0) + C2D.gap * Math.max(0, name.length - 1);
+  const adv = seq.map(t => SHAPE_IDS.includes(t.ch) ? ((shapeGlyph(t.ch) || { w: C2D.cap }).w / C2D.fs) : advance(t.ch)), widths = adv.map(a => a * C2D.fs);
+  const total = widths.reduce((a, b) => a + b, 0) + C2D.gap * Math.max(0, seq.length - 1);
   const s = total > C2D.zoneW ? C2D.zoneW / total : 1;
   let x = C2D.zoneX - total * s / 2;
   $$(".c2d-letter", host).forEach((n, i) => {
     const cx = x + widths[i] * s / 2; x += (widths[i] + C2D.gap) * s;
     n.style.transform = `translate(${cx.toFixed(2)}px, ${C2D.cy}px) scale(${s.toFixed(4)})`;
-    const c = letterHex(letterColour, i);
+    const c = seq[i].col;
     n.style.setProperty("--c", c); n.style.setProperty("--cd", shade(c, -0.24));
   });
-  const ghost = $("#c2dGhost", popBody); if (ghost) ghost.style.display = name.length ? "none" : "";
+  const ghost = $("#c2dGhost", popBody); if (ghost) ghost.style.display = seq.length ? "none" : "";
   c2dShown = name;
 }
 function setStrapColour(hex) {
@@ -500,13 +526,50 @@ function setStrapColour(hex) {
   svg.style.setProperty("--strap-dd", shade(hex, -0.26));
   svg.style.setProperty("--strap-l", shade(hex, 0.2));
 }
-if (document.fonts && document.fonts.load) document.fonts.load("700 92px Fredoka").then(() => { if (pv && popDialog.open) syncLetters(pv.name, pv.letterColour, false); }, () => {});
+if (document.fonts && document.fonts.load) document.fonts.load("700 92px Fredoka").then(() => { if (pv && popDialog.open) syncLetters(pv.name, pv.letterColour, false, pvShapes()); }, () => {});
 
 /* ------------------------------------------------------------------ product popup */
 const popBody = $("#popBody");
 const GIFT_ID = "festive-gift-box";
 const GIFT_OCCASIONS = ["Birthday", "Thank You", "Gotcha / Adoption Day", "Thanksgiving", "Christmas", "Eid", "Valentine's Day", "Just Because", "Other"];
-let pv = null;   // { p, colour, size, name, letterColour, style, note, qty, img, tried }
+let pv = null;   // { p, colour, size, name, letterColour, style, note, qty, img, tried, sStart, sStartCol, sEnd, sEndCol, charmCol, place, holderCol }
+
+/* v9: shape charms + charm colours + placement, matching the 3D Studio */
+const CHARM_COLOURS = ["Baby Blue", "Butter Yellow", "Lilac", "Baby Pink"];
+const CHARM_HEX = { "Baby Blue": HEX["Baby Blue"], "Butter Yellow": HEX["Butter Yellow"], "Lilac": HEX.Lilac, "Baby Pink": HEX["Baby Pink"] };
+const SHAPE_DEF_COL = { heart: "Baby Blue", star: "Butter Yellow", paw: "Butter Yellow", flower: "Baby Blue" };   // usual colour of each shape, as in the 3D Studio
+const HOLDER_COLOURS = ["Light Blue", "Pastel Green", "Lilac Dream"];
+const charmHex = c => CHARM_HEX[c] || HEX[c] || HEX.Lilac;
+const hasLeash = p => p.id === "classic-leashes" || (p.includes || []).some(x => /leash/i.test(x));
+const hasCollar = p => p.id === "classic-collars" || (p.includes || []).some(x => /collar/i.test(x));
+const pvShapes = () => pv ? { start: pv.sStart, startCol: charmHex(pv.sStartCol), end: pv.sEnd, endCol: charmHex(pv.sEndCol) } : null;
+const pvShapeCount = () => (pv.sStart ? 1 : 0) + (pv.sEnd ? 1 : 0);
+const pvCharms = () => (pv.p.letters || pv.p.nameOnly ? pv.name.length : 0) + (pv.p.letters ? pvShapeCount() : 0);
+const shapeName = (t, c) => `${SHAPE_LABEL[t]} (${c})`;
+function shapeSlotHtml(slot, label) {
+  const cur = slot === "start" ? pv.sStart : pv.sEnd, col = slot === "start" ? pv.sStartCol : pv.sEndCol;
+  return `<div class="c2d-slot" data-slot="${slot}"><div class="c2d-slot-l"><span>${label}</span><span class="c2d-slot-v" data-slot-v>${cur ? esc(shapeName(cur, col)) : "None"}</span></div>
+    <div class="shape-row" role="group" aria-label="Charm ${label.toLowerCase()}">${[["", "None"]].concat(SHAPE_IDS.map(t => [t, SHAPE_LABEL[t]])).map(([t, l]) =>
+      `<button type="button" class="shape-btn" data-shape="${t}" data-slot="${slot}" aria-pressed="${t === cur}" style="--c:${charmHex(t ? (t === cur ? col : SHAPE_DEF_COL[t]) : col)}">${t ? shapeIcon(t) : NONE_ICON}<span>${l}</span></button>`).join("")}</div>
+    <div class="charm-col-row" data-slot-cols ${cur ? "" : "hidden"}><span>Colour</span>${CHARM_COLOURS.map(c => `<button type="button" class="cdot" data-shape-col="${esc(c)}" data-slot="${slot}" style="--c:${charmHex(c)}" aria-pressed="${c === col}" aria-label="${esc(c)}" title="${esc(c)}"></button>`).join("")}</div></div>`;
+}
+const shapeIconCache = {};
+function shapeIcon(t) {
+  if (!shapeIconCache[t]) {
+    const rings = GLY[t]; if (!rings) return "";
+    let mx = 1e9, Mx = -1e9, my = 1e9, My = -1e9; rings[0].forEach(q => { mx = Math.min(mx, q[0]); Mx = Math.max(Mx, q[0]); my = Math.min(my, q[1]); My = Math.max(My, q[1]); });
+    const k = 1.96 / Math.max(Mx - mx, My - my), cx = (mx + Mx) / 2, cy = (my + My) / 2;
+    const d = rings.map(r => "M" + r.map(q => ((q[0] - cx) * k).toFixed(3) + " " + (-(q[1] - cy) * k).toFixed(3)).join("L") + "Z").join("");
+    let pads = "";
+    if (t === "paw" && Array.isArray(GLY._pads)) pads = GLY._pads.map(pd => {
+      const ex = (pd[1] - cx) * k, ey = -(pd[2] - cy) * k, rx = pd[3] * k, ry = pd[4] * k, a = pd[5] || 0, pts = [];
+      for (let j = 0; j < 28; j++) { const u = j / 28 * Math.PI * 2, x = rx * Math.cos(u), y = ry * Math.sin(u); pts.push((ex + x * Math.cos(a) - y * Math.sin(a)).toFixed(3) + " " + (ey + x * Math.sin(a) + y * Math.cos(a)).toFixed(3)); }
+      return "M" + pts.join("L") + "Z"; }).join("");
+    shapeIconCache[t] = `<svg class="shp" viewBox="-1.08 -1.08 2.16 2.16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${d}"/>${pads ? `<path fill="rgba(44,27,74,.22)" d="${pads}"/>` : ""}</svg>`;
+  }
+  return shapeIconCache[t];
+}
+const NONE_ICON = '<svg class="shp" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="8.2"/><path d="M6.3 17.7 17.7 6.3"/></g></svg>';
 
 function galleryOf(p, colour) {
   const list = [], cp = colourPhoto(p, colour);
@@ -517,7 +580,10 @@ function galleryOf(p, colour) {
 function openPopup(id, wantSize) {
   const p = BY_ID[id]; if (!p) return;
   const colours = coloursOf(p), picked = cardColour[id];
-  pv = { p, colour: picked || colours[0] || "", size: "", name: "", letterColour: LETTER_COLOURS[0], style: p.styles ? p.styles[0] : "", note: "", occasion: "", qty: 1, tried: false };
+  pv = { p, colour: picked || colours[0] || "", size: "", name: "", letterColour: LETTER_COLOURS[0], style: p.styles ? p.styles[0] : "", note: "", occasion: "", qty: 1, tried: false,
+    sStart: "", sStartCol: "Butter Yellow", sEnd: "", sEndCol: "Butter Yellow", charmCol: "",
+    place: p.id === "classic-leashes" || (hasLeash(p) && !hasCollar(p)) ? "Add on Leash" : "Add on Collar",
+    holderCol: HOLDER_COLOURS[0] };
   pv.img = picked ? primaryFor(p, picked) : p.images[0];
   const sizes = sizesOf(p);
   if (sizes.length === 1) pv.size = sizes[0];
@@ -533,7 +599,7 @@ function openPopup(id, wantSize) {
   popBody.scrollTop = 0;
 }
 const pvLetters = () => pv.name.length;
-const pvUnit = () => pv.p.nameOnly ? LETTER_PRICE * pvLetters() : pv.p.price + (pv.p.letters ? LETTER_PRICE * pvLetters() : 0);
+const pvUnit = () => pv.p.nameOnly ? LETTER_PRICE * pvLetters() : pv.p.price + (pv.p.letters ? LETTER_PRICE * pvCharms() : 0);
 
 function renderPopup() {
   const p = pv.p, colours = coloursOf(p), sizes = sizesOf(p), showName = p.letters || p.nameOnly;
@@ -568,10 +634,17 @@ function renderPopup() {
             <span class="name-count" id="popNameCount">0/${MAX_LETTERS}</span>
           </div>
         </div>
-        <fieldset class="opt"><legend>Letter colour <b id="popLcName"></b></legend>
+        <fieldset class="opt"><legend>${p.letters ? "Charm &amp; letter colour" : "Letter colour"} <b id="popLcName"></b></legend>
           <div class="opt-row lc-row">${LETTER_COLOURS.map(c => `<button type="button" class="pill pill-row" data-lc="${esc(c)}" aria-pressed="${c === pv.letterColour}"><i style="${swatchStyle(c)}"></i>${esc(c)}</button>`).join("")}</div></fieldset>
+        ${p.letters ? `<div class="c2d-charms"><h4>Add a charm <small>optional · AED ${LETTER_PRICE} each · tap again to remove</small></h4>
+          ${shapeSlotHtml("start", "Before the name")}${shapeSlotHtml("end", "After the name")}</div>` : ""}
+        ${p.letters && hasLeash(p) ? `<fieldset class="opt c2d-place"><legend>Where do the name &amp; charms go?</legend>
+          <div class="opt-row">${["Add on Collar", "Add on Leash"].map(x => `<button type="button" class="pill pill-row" data-place="${x}" aria-pressed="${x === pv.place}">${x}</button>`).join("")}</div></fieldset>` : ""}
         <p class="c2d-total"><small id="popLetterMath"></small><span id="popLetterTotal"></span></p>
       </section>` : ""}
+
+      ${p.holderPick ? `<fieldset class="opt"><legend>Poop bag holder colour <b id="popHolderName">${esc(pv.holderCol)}</b></legend>
+        <div class="opt-row">${HOLDER_COLOURS.map(c => `<button type="button" class="sw sw-lg" data-holder="${esc(c)}" aria-pressed="${c === pv.holderCol}" aria-label="${esc(c)}" title="${esc(c)}"><i style="${swatchStyle(c)}"></i></button>`).join("")}</div></fieldset>` : ""}
 
       ${p.styles ? `<fieldset class="opt"><legend>Charm style</legend>
         <div class="opt-row">${p.styles.map(s => `<button type="button" class="pill" data-style="${esc(s)}" aria-pressed="${s === pv.style}">${esc(s)}</button>`).join("")}</div></fieldset>` : ""}
@@ -615,7 +688,7 @@ function renderPopup() {
 }
 
 function updatePopup(typed) {
-  const p = pv.p, n = pvLetters(), total = pvUnit() * pv.qty;
+  const p = pv.p, n = pvLetters(), total = pvUnit() * pv.qty, nSh = p.letters ? pvShapeCount() : 0, nAll = n + nSh;
   if (p.variants && pv.size && !sizeOk(p, pv.colour, pv.size)) pv.size = "";
   /* gallery: the whole photo is always visible */
   const gal = galleryOf(p, pv.colour);
@@ -630,6 +703,8 @@ function updatePopup(typed) {
   const cn = $("#popColourName", popBody); if (cn) cn.textContent = pv.colour;
   $$("[data-size]", popBody).forEach(b => { b.disabled = !sizeOk(p, pv.colour, b.dataset.size); b.setAttribute("aria-pressed", String(b.dataset.size === pv.size)); });
   $$("[data-style]", popBody).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.style === pv.style)));
+  $$("[data-holder]", popBody).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.holder === pv.holderCol)));
+  const hn = $("#popHolderName", popBody); if (hn) hn.textContent = pv.holderCol;
   $$("[data-lc]", popBody).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lc === pv.letterColour)));
   const sh = $("#popSizeHelp", popBody);
   if (sh) {
@@ -646,14 +721,23 @@ function updatePopup(typed) {
   }
   if ($("#popPreview", popBody)) {
     setStrapColour(HEX[pv.colour] || HEX["Cornflower Blue"]);
-    syncLetters(pv.name, pv.letterColour, !!typed);
-    $("#c2dLabel", popBody).textContent = n ? `Collar preview with the name ${pv.name} in ${pv.letterColour} letters` : "Collar preview. Type a name to see the letters.";
+    syncLetters(pv.name, pv.letterColour, !!typed, p.letters ? pvShapes() : null);
+    $("#c2dLabel", popBody).textContent = nAll ? `Preview with ${n ? "the name " + pv.name + " in " + pv.letterColour + " letters" : ""}${n && nSh ? " and " : ""}${nSh ? plural(nSh, "shape charm") : ""}` : "Preview. Type a name to see the letters.";
+    ["start", "end"].forEach(slot => {
+      const cur = slot === "start" ? pv.sStart : pv.sEnd, col = slot === "start" ? pv.sStartCol : pv.sEndCol;
+      $$(`.shape-btn[data-slot="${slot}"]`, popBody).forEach(b => { b.setAttribute("aria-pressed", String(b.dataset.shape === cur)); if (b.dataset.shape && b.dataset.shape === cur) b.style.setProperty("--c", charmHex(col)); });
+      const cols = $(`.c2d-slot[data-slot="${slot}"] [data-slot-cols]`, popBody); if (cols) cols.hidden = !cur;
+      $$(`.cdot[data-slot="${slot}"]`, popBody).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.shapeCol === col)));
+      const v = $(`.c2d-slot[data-slot="${slot}"] [data-slot-v]`, popBody); if (v) v.textContent = cur ? shapeName(cur, col) : "None";
+    });
+    $$("[data-place]", popBody).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.place === pv.place)));
     $("#popLcName", popBody).textContent = pv.letterColour;
     $("#popNameCount", popBody).textContent = `${n}/${MAX_LETTERS}`;
-    $("#popLetterMath", popBody).textContent = n
-      ? (p.nameOnly ? `${plural(n, "letter")} x AED ${LETTER_PRICE}` : `${aed(p.price)} + ${plural(n, "letter")} x AED ${LETTER_PRICE}`)
-      : "Letters A to Z, up to 10. Letter charms are never discounted.";
-    $("#popLetterTotal", popBody).textContent = n || !p.nameOnly ? aed(pvUnit()) : "";
+    const bits = []; if (n) bits.push(`${plural(n, "letter")} x AED ${LETTER_PRICE}`); if (nSh) bits.push(`${plural(nSh, "shape charm")} x AED ${LETTER_PRICE}`);
+    $("#popLetterMath", popBody).textContent = nAll
+      ? (p.nameOnly ? bits.join(" + ") : `${aed(p.price)} + ${bits.join(" + ")}`)
+      : (p.letters ? "Letters A to Z, up to 10. Letter and shape charms are AED 5 each, never discounted." : "Letters A to Z, up to 10. Letter charms are never discounted.");
+    $("#popLetterTotal", popBody).textContent = nAll || !p.nameOnly ? aed(pvUnit()) : "";
   }
   $("#popQty", popBody).textContent = pv.qty;
   $("#popTotal", popBody).textContent = total ? aed(total) : "";
@@ -671,12 +755,19 @@ function submitPopup() {
   const v = validatePopup();
   if (!v.ok) { if (v.focus) v.focus.focus(); return; }
   const p = pv.p, n = pvLetters(), hasName = (p.letters || p.nameOnly) && n > 0;
+  const shapes = p.letters ? [pv.sStart ? ["start", pv.sStart, pv.sStartCol] : null, pv.sEnd ? ["end", pv.sEnd, pv.sEndCol] : null].filter(Boolean) : [];
+  const nSh = shapes.length, custom = hasName || nSh > 0;
+  const summaryLines = [];
+  if (nSh) summaryLines.push("Charms: " + shapes.map(x => shapeName(x[1], x[2]) + (x[0] === "start" ? " before the name" : " after the name")).join(", "));
+  if (custom && p.letters && hasLeash(p)) summaryLines.push("Name & charms: " + pv.place);
+  if (p.holderPick) summaryLines.push("Poop bag holder colour: " + pv.holderCol);
   const item = {
     id: p.id, kind: p.kind || "", name: p.full, price: pvUnit(), qty: pv.qty, image: p.images[0],
     color: pv.colour, size: pv.size, style: pv.style, note: pv.note, occasion: p.giftNote ? (pv.occasion || "") : "",
-    petName: hasName ? pv.name : "", letterStyle: hasName ? pv.letterColour : "", letters: hasName ? n : 0
+    petName: hasName ? pv.name : "", letterStyle: custom && (hasName || nSh) ? pv.letterColour : "", letters: custom ? n + nSh : 0,
+    summaryLines
   };
-  item.key = [p.id, item.color, item.size, item.style, item.petName, item.letterStyle, item.note, item.occasion].join("|");
+  item.key = [p.id, item.color, item.size, item.style, item.petName, item.letterStyle, item.note, item.occasion, summaryLines.join(";"), item.letters].join("|");
   closeDialog(popDialog);
   addToBag(item);
 }
@@ -686,7 +777,19 @@ popBody.addEventListener("click", e => {
   if (b.dataset.colour) { pv.colour = b.dataset.colour; pv.img = primaryFor(pv.p, pv.colour); setCardColour(pv.p.id, pv.colour); }
   else if (b.dataset.size) pv.size = b.dataset.size;
   else if (b.dataset.style) pv.style = b.dataset.style;
-  else if (b.dataset.lc) pv.letterColour = b.dataset.lc;
+  else if (b.dataset.lc) {
+    pv.letterColour = b.dataset.lc;
+    /* picking one of the 4 charm colours also colours the shape charms that are on the strap */
+    if (b.dataset.lc !== "Rainbow mix" && pv.p.letters) { pv.charmCol = b.dataset.lc; if (pv.sStart) pv.sStartCol = b.dataset.lc; if (pv.sEnd) pv.sEndCol = b.dataset.lc; }
+  }
+  else if (b.dataset.shape !== undefined) {
+    const slot = b.dataset.slot, K = slot === "start" ? "sStart" : "sEnd", t = b.dataset.shape;
+    if (!t || pv[K] === t) pv[K] = "";                       // None, or tap the chosen charm again to remove it
+    else { pv[K] = t; if (!pv[K + "Set"]) pv[K + "Col"] = pv.charmCol || SHAPE_DEF_COL[t]; }
+  }
+  else if (b.dataset.shapeCol) { const slot = b.dataset.slot; pv[(slot === "start" ? "sStart" : "sEnd") + "Col"] = b.dataset.shapeCol; pv[(slot === "start" ? "sStart" : "sEnd") + "Set"] = true; }
+  else if (b.dataset.place) pv.place = b.dataset.place;
+  else if (b.dataset.holder) pv.holderCol = b.dataset.holder;
   else if (b.dataset.img) pv.img = b.dataset.img;
   else if (b.dataset.qty) pv.qty = Math.min(Math.max(pv.qty + Number(b.dataset.qty), 1), 20);
   else return;
@@ -702,8 +805,12 @@ function lineDetails(i) {
   if (i.color) out.push("Colour: " + i.color);
   if (i.size) out.push("Size: " + i.size);
   if (i.style) out.push("Style: " + i.style);
-  if (i.petName) out.push(`Pet name: ${i.petName}` + (i.letterStyle ? ` (${i.letterStyle} letters)` : "") + (i.letters ? `, ${i.letters} x AED ${LETTER_PRICE}` : ""));
-  else if (i.letters) out.push(`Charms: ${i.letters} x AED ${LETTER_PRICE}`);
+  const nLet = i.petName ? cleanName(i.petName).length : 0, nSh = i.from3d ? 0 : Math.max(0, (i.letters || 0) - nLet);
+  if (i.petName) out.push(`Pet name: ${i.petName}` + (i.letterStyle ? ` (${i.letterStyle} letters)` : "") + (nLet ? `, ${nLet} x AED ${LETTER_PRICE}` : ""));
+  if (nSh && !i.petName && !i.summaryLines.some(t => /^Charms:/.test(t))) out.push(`Charms: ${nSh} x AED ${LETTER_PRICE}`);
+  else if (nSh) out.push(`${plural(nSh, "shape charm")} x AED ${LETTER_PRICE}`);
+  else if (!i.petName && i.letters && !i.summaryLines.some(t => /^Charms:/.test(t))) out.push(`Charms: ${i.letters} x AED ${LETTER_PRICE}`);
+  else if (!i.petName && i.letters && i.from3d) out.push(`Charms: ${i.letters} x AED ${LETTER_PRICE}`);
   if (i.occasion) out.push("Occasion: " + i.occasion);
   if (i.note) out.push((i.id === GIFT_ID ? "Gift note: " : "Card message: ") + i.note);
   i.summaryLines.forEach(t => out.push(t));
