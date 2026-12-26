@@ -93,7 +93,7 @@ function designLink() {
 /* ------------------------------------------------------------------ styles */
 const CSS = `
 .sz-btn{display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;cursor:pointer;
-  font-family:var(--head);font-weight:700;color:#fff;background:#5A82F5;text-decoration:none;
+  font-family:var(--head);font-weight:700;color:#fff;background:#3F66E3;text-decoration:none;
   box-shadow:inset 0 2px 0 rgba(255,255,255,.28),0 10px 20px -10px rgba(59,40,34,.55);transition:transform .12s,filter .15s}
 .sz-btn:active{transform:scale(.97) translateY(1px)}
 .sz-btn[disabled]{opacity:.65;pointer-events:none}
@@ -107,7 +107,7 @@ const CSS = `
 @media (max-width:380px){.bar-in.sz-bar .sz-pay{flex:1 1 100%;font-size:18px;height:48px}.bar-in.sz-bar #orderBtn{flex:1 1 100%;font-size:16px;height:44px}}
 .summary .sz-summary-pay{width:100%;height:56px;margin-top:14px;font-size:21px}
 .sz-note{margin:8px 0 0;text-align:center;font-size:14.5px;font-weight:700;color:var(--ink-soft)}
-#sheetZiina.sz-sheet{background:#5A82F5;color:#fff;border-color:#3B2822}
+#sheetZiina.sz-sheet{background:#3F66E3;color:#fff;border-color:#3B2822}
 
 .sz-bg{position:fixed;inset:0;z-index:80;background:rgba(59,40,34,.5);display:flex;align-items:flex-end;justify-content:center;padding:0}
 .sz-bg[hidden]{display:none}
@@ -154,6 +154,11 @@ const CSS = `
 .sz-foot .sz-btn{width:100%;height:56px;font-size:21px;border:2.5px solid #3B2822}
 .sz-foot .sz-wa{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;margin-top:8px;border-radius:999px;background:#fff;border:2px solid #3B2822;color:#3B2822;font:700 17px var(--head);cursor:pointer}
 .sz-foot-note{margin:8px 0 0;text-align:center;font-size:13px;font-weight:700;color:#6B554B}
+.sz-check{display:flex;align-items:flex-start;gap:10px;margin:14px 0 0;font:700 15px/1.35 var(--body);color:#3B2822;cursor:pointer}
+.sz-check input{flex:none;width:22px;height:22px;margin:0;accent-color:#3F66E3}
+.sz-legal{margin:10px 0 0;font-size:13.5px;font-weight:700;line-height:1.45;color:#6B554B}
+.sz-legal a{color:#3B2822;font-weight:800}
+.sz-modal:focus,.sz-done-card:focus{outline:none}
 html.sz-lock,html.sz-lock body{overflow:hidden}
 .sz-done{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:16px;background:rgba(252,248,238,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .sz-done[hidden]{display:none}
@@ -171,7 +176,7 @@ function buildModal() {
   const bg = document.createElement("div");
   bg.className = "sz-bg"; bg.id = "szCheckout"; bg.hidden = true;
   bg.innerHTML = `
-  <div class="sz-modal" role="dialog" aria-modal="true" aria-labelledby="szTitle">
+  <div class="sz-modal" role="dialog" aria-modal="true" aria-labelledby="szTitle" tabindex="-1">
     <button type="button" class="sz-x" id="szClose" aria-label="Close checkout">&times;</button>
     <div class="sz-head"><h2 id="szTitle">Checkout · Pay with Ziina</h2><p>Your 3D Studio design, secure payment on Ziina. Free shipping above 150 AED in UAE.</p></div>
     <div class="sz-body">
@@ -198,7 +203,7 @@ function buildModal() {
         <p class="sz-msg" style="color:#6B554B">Required before paying, so your order reaches the right door.</p>
         <label class="sz-f">Full name *<input id="szName" autocomplete="name" maxlength="80" required></label>
         <label class="sz-f">Mobile / WhatsApp number *<input id="szPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="05X XXX XXXX" required></label>
-        <label class="sz-f">Email (optional, for your order confirmation)<input id="szEmail" type="email" inputmode="email" autocomplete="email" maxlength="120"></label>
+        <label class="sz-f">Email * (for your order confirmation)<input id="szEmail" type="email" inputmode="email" autocomplete="email" maxlength="120" required></label>
         <label class="sz-f">Emirate *
           <select id="szEmirate" autocomplete="address-level1" required>
             <option value="">Choose an emirate</option>
@@ -209,6 +214,8 @@ function buildModal() {
         <label class="sz-f">Building / villa name &amp; number *<input id="szBuilding" autocomplete="address-line2" maxlength="100" required></label>
         <label class="sz-f">Floor / apartment / unit *<input id="szUnit" autocomplete="address-line3" maxlength="60" required></label>
         <label class="sz-f">Delivery note / Google Maps pin (optional)<textarea id="szNote" rows="2" maxlength="300" placeholder="Landmark, best time to deliver, Maps link…"></textarea></label>
+        <label class="sz-check"><input type="checkbox" id="szRemember"><span>Remember these details on this device for next time</span></label>
+        <p class="sz-legal">By placing your order you agree to our <a href="terms.html" target="_blank" rel="noopener">Terms of Sale</a> and <a href="returns.html" target="_blank" rel="noopener">Refund Policy</a>. We use your details to deliver your order and to contact you about it. See our <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p>
         <p class="sz-err" id="szError" role="alert" hidden></p>
         <input type="text" id="szWebsite" tabindex="-1" autocomplete="off" aria-hidden="true" class="sz-hp">
       </section>
@@ -216,7 +223,7 @@ function buildModal() {
     <div class="sz-foot">
       <button type="button" class="sz-btn" id="szPay">Pay with Ziina · <span id="szPayAmt">AED 0</span></button>
       <button type="button" class="sz-wa" id="szWa">Order on WhatsApp instead</button>
-      <p class="sz-foot-note">Your order is logged when you tap Pay with Ziina. After payment we confirm on WhatsApp (and by email if you entered one).</p>
+      <p class="sz-foot-note">Your order is logged when you tap Pay with Ziina. After payment we confirm on WhatsApp and by email.</p>
     </div>
   </div>`;
   document.body.append(bg);
@@ -298,8 +305,8 @@ function validate() {
   const ph = $("#szPhone"), digits = normPhone(d.phone);
   if (d.phone && !/^9715\d{8}$/.test(digits) && !/^\d{9,15}$/.test(digits)) { ph.classList.add("invalid"); missing.push("a valid UAE mobile number (e.g. 05X XXX XXXX)"); if (!focus) focus = ph; }
   const em = $("#szEmail");
-  if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) { em.classList.add("invalid"); missing.push("a valid email (or leave it empty)"); if (!focus) focus = em; }
-  else em.classList.remove("invalid");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email || "")) { em.classList.add("invalid"); em.setAttribute("aria-invalid", "true"); missing.push("a valid email address"); if (!focus) focus = em; }
+  else { em.classList.remove("invalid"); em.setAttribute("aria-invalid", "false"); }
   const err = $("#szError");
   if (missing.length) {
     err.hidden = false; err.textContent = "Please fill in: " + missing.join(", ") + ".";
@@ -307,12 +314,26 @@ function validate() {
     return null;
   }
   err.hidden = true;
-  ls.set(DETAILS_KEY, JSON.stringify(d));
+  saveDetails(d);
   return d;
 }
+/* Delivery details stay in this tab only, unless the customer ticks "Remember these details on this device" (same rule as the shop checkout). */
+const ss = {
+  get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} },
+  del(k) { try { sessionStorage.removeItem(k); } catch (e) {} }
+};
+function saveDetails(d) {
+  const box = $("#szRemember"), json = JSON.stringify(d);
+  if (box && box.checked) { ls.set(DETAILS_KEY, json); ss.del(DETAILS_KEY); }
+  else { ls.del(DETAILS_KEY); ss.set(DETAILS_KEY, json); }
+}
+let rememberWired = false;
 function restoreDetails() {
   try {
-    const d = JSON.parse(ls.get(DETAILS_KEY) || "null"); if (!d) return;
+    const kept = ls.get(DETAILS_KEY), box = $("#szRemember");
+    if (box) { box.checked = !!kept; if (!rememberWired) { rememberWired = true; box.addEventListener("change", () => { if (!box.checked) ls.del(DETAILS_KEY); }); } }
+    const d = JSON.parse(kept || ss.get(DETAILS_KEY) || "null"); if (!d) return;
     Object.keys(MAP).forEach(id => { const el = $("#" + id); if (el && !el.value && d[MAP[id]]) el.value = d[MAP[id]]; });
   } catch (e) {}
 }
@@ -397,13 +418,42 @@ async function postBackend(payload) {
   return data;
 }
 
+/* ------------------------------------------------------------------ keyboard focus */
+const tabbables = root => $$('a[href], button:not([disabled]), input:not([disabled]):not([tabindex="-1"]), select, textarea, summary', root).filter(n => n.offsetParent !== null || n === document.activeElement);
+function holdFocus(root) {
+  root.addEventListener("keydown", e => {
+    if (e.key !== "Tab" || root.hidden) return;
+    const f = tabbables(root); if (!f.length) { e.preventDefault(); return; }
+    const first = f[0], last = f[f.length - 1], a = document.activeElement;
+    if (e.shiftKey && (a === first || f.indexOf(a) < 0)) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && (a === last || f.indexOf(a) < 0)) { e.preventDefault(); first.focus(); }
+  });
+}
+/* the studio's own "order picture" sheet: focus goes in when it opens, Escape closes it, focus returns to the button that opened it */
+function wireSheet() {
+  const sheet = $("#sheet"), x = $("#sheetClose"); if (!sheet || !x) return;
+  let opener = null;
+  holdFocus(sheet);
+  sheet.addEventListener("keydown", e => { if (e.key === "Escape") x.click(); });
+  new MutationObserver(() => {
+    if (!sheet.hidden) { opener = document.activeElement; try { x.focus({ preventScroll: true }); } catch (e) {} }
+    else if (opener && opener.isConnected && (!modal || modal.hidden)) { try { opener.focus({ preventScroll: true }); } catch (e) {} opener = null; }
+  }).observe(sheet, { attributes: true, attributeFilter: ["hidden"] });
+}
+
 /* ------------------------------------------------------------------ confirmation */
-function showDone(html) { const el = $("#szDone"); el.innerHTML = '<div class="sz-done-card">' + html + "</div>"; el.hidden = false; return el; }
-function hideDone() { const el = $("#szDone"); if (el) el.hidden = true; }
+let doneWired = false;
+function showDone(html) {
+  const el = $("#szDone"); el.innerHTML = '<div class="sz-done-card" tabindex="-1">' + html + "</div>"; el.hidden = false;
+  if (!doneWired) { doneWired = true; holdFocus(el); }
+  const card = $(".sz-done-card", el); if (card) try { card.focus({ preventScroll: true }); } catch (e) {}
+  return el;
+}
+function hideDone() { const el = $("#szDone"); if (el) el.hidden = true; const m = modal && !modal.hidden ? $(".sz-modal", modal) : null; if (m) try { m.focus({ preventScroll: true }); } catch (e) {} }
 function showSaved(o, url) {
   showDone('<div class="sz-paw">🐾</div><h2>Order ' + esc(o.orderId) + " saved!</h2>" +
     '<p style="font-size:19px">Total to pay: <b>' + aed(o.total) + "</b></p>" +
-    "<p>Thank you! Your order #" + esc(o.orderId) + " is logged. Complete payment on Ziina now. Once paid, we'll confirm your order on WhatsApp (and by email if you entered one) with your delivery update.</p>" +
+    "<p>Thank you! Your order #" + esc(o.orderId) + " is logged. Complete payment on Ziina now. Once paid, we'll confirm your order on WhatsApp and by email with your delivery update.</p>" +
     '<p style="color:#6B554B">Redirecting to Ziina…</p>' +
     '<a class="sz-btn" id="szPayNow" href="' + esc(url) + '">Tap to Pay ' + aed(o.total) + ' on Ziina</a>');
 }
@@ -441,7 +491,8 @@ async function pay() {
 /* returning from Ziina with the browser Back button: show the saved order instead of a blank confirmation */
 function checkReturn() {
   let p = null; try { p = JSON.parse(ls.get(PENDING_KEY) || "null"); } catch (e) {}
-  if (!p || Date.now() - p.at > 6 * 3600 * 1000) return;
+  if (p && !(Date.now() - p.at < 6 * 3600 * 1000)) { ls.del(PENDING_KEY); p = null; }   // not kept on the device for more than 6 hours
+  if (!p) return;
   const nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
   if (!nav || nav.type !== "back_forward") return;
   const el = showDone('<div class="sz-paw">🐾</div><h2>Order ' + esc(p.orderId) + "</h2>" +
@@ -461,6 +512,7 @@ function openModal() {
   renderSummary(); restoreDetails();
   modal.hidden = false; document.documentElement.classList.add("sz-lock");
   const body = $(".sz-body", modal); if (body) body.scrollTop = 0;
+  const box = $(".sz-modal", modal); if (box) try { box.focus({ preventScroll: true }); } catch (e) {}
 }
 function closeModal() {
   if (!modal || paying) return;
@@ -489,6 +541,7 @@ function guardWhatsApp() {
 /* ------------------------------------------------------------------ boot */
 function boot() {
   const sheetBtn = $("#sheetZiina");
+  wireSheet();
   if (embedded) {
     if (sheetBtn) sheetBtn.addEventListener("click", handoff);
     guardWhatsApp();
@@ -496,6 +549,7 @@ function boot() {
   }
   const style = document.createElement("style"); style.id = "szStyles"; style.textContent = CSS; document.head.append(style);
   modal = buildModal();
+  holdFocus(modal);
 
   // sticky order bar: Pay with Ziina is the primary button, Order on WhatsApp stays secondary
   const barIn = $(".bar-in"), orderBtn = $("#orderBtn");

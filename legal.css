@@ -1,0 +1,118 @@
+/* Pawstel legal + accessibility layer. Loaded after styles.css on every page. Adds: policy page layout, footer policy links
+   and business details, the storage notice, checkout consent lines, and the contrast / focus fixes (WCAG 2.1 AA). */
+
+/* ------------------------------------------------------------ contrast and focus fixes */
+:root { --blue-btn: #3F66E3; --blue-text: #3A55B8; }
+/* white on the original button blue (#5A82F5) is 3.5:1; this deeper cornflower gives 4.97:1 */
+.btn-blue { background: var(--blue-btn); }
+:focus-visible { outline-color: var(--blue-btn); }
+.f5-kicker { color: var(--blue-text); }
+input::placeholder, textarea::placeholder, .name-row input::placeholder { color: rgba(59, 40, 34, .68); opacity: 1; }
+
+/* ------------------------------------------------------------ footer: policies + business details */
+.foot-biz { display: grid; grid-template-columns: 1fr 1.4fr; gap: 28px 36px; padding: 26px 0 30px; border-top: 2px dashed rgba(59, 40, 34, .35); }
+.foot-biz h3 { font-size: 1.18rem; margin-bottom: 10px; }
+.foot-policies { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: 8px 28px; }
+.foot-policies a { font-weight: 800; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.foot-policies a:hover { text-decoration-color: var(--blue-btn); }
+.biz { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 5px 16px; font-size: 15px; font-weight: 700; }
+.biz dt { color: var(--ink-soft); }
+.biz dd { margin: 0; overflow-wrap: anywhere; }
+.biz a { font-weight: 800; }
+@media (max-width: 760px) {
+  .foot-biz { grid-template-columns: 1fr; gap: 24px; padding: 24px 0 26px; }
+  .foot-policies { grid-template-columns: 1fr; }
+  .biz { grid-template-columns: 1fr; gap: 0; }
+  .biz dt { margin-top: 8px; }
+}
+
+/* ------------------------------------------------------------ checkout: remember box + legal line */
+.co-check { display: flex; align-items: flex-start; gap: 10px; margin: 16px 0 0; font-family: var(--body); font-weight: 700; font-size: 15px; line-height: 1.35; cursor: pointer; }
+.co-check input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--blue-btn); }
+.co-legal { margin: 12px 0 0; font-size: 13.5px; font-weight: 700; line-height: 1.45; color: var(--ink-soft); }
+.co-legal a { color: var(--ink); }
+.f5-legal { margin: 10px 0 0; font-size: 13px; font-weight: 700; line-height: 1.45; color: var(--ink-soft); }
+.f5-legal a { color: var(--ink); font-weight: 800; }
+.f5-no { display: block; margin: 12px auto 0; padding: 8px 12px; font-family: var(--body); font-weight: 800; font-size: 15px; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.f5-card:focus, .co-card:focus { outline: none; }
+
+/* ------------------------------------------------------------ moving photo strips: pause control */
+.pup-ctl { display: flex; justify-content: flex-end; margin-bottom: 4px; }
+.pups-strip .pup-ctl { padding-top: 12px; }
+.pup-marquee.is-paused .pup-track { animation-play-state: paused; }
+
+/* ------------------------------------------------------------ storage notice (not a consent wall: the site sets no tracking cookies) */
+.notice { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 58; display: flex; align-items: center; gap: 14px; width: min(720px, calc(100% - 32px)); margin-inline: auto; padding: 12px 14px 12px 20px; border: 2.5px solid var(--ink); border-radius: 22px; background: var(--white); box-shadow: 0 4px 0 var(--ink), 0 14px 28px rgba(59, 40, 34, .18); font-size: 14.5px; font-weight: 700; line-height: 1.4; }
+.notice p { flex: 1; min-width: 0; }
+.notice a { font-weight: 800; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; text-decoration-color: var(--blue-btn); white-space: nowrap; }
+.notice .btn { flex: none; }
+.notice[hidden] { display: none; }
+@media (max-width: 760px) {
+  .notice { left: 10px; right: 10px; bottom: calc(86px + env(safe-area-inset-bottom)); width: auto; padding: 10px 10px 10px 14px; font-size: 13.5px; gap: 10px; border-radius: 18px; }
+  .legal-page .notice { bottom: calc(12px + env(safe-area-inset-bottom)); }
+  .in-studio .notice { display: none; }
+}
+
+/* ------------------------------------------------------------ policy pages */
+.legal-page { padding-bottom: 0; }
+.legal-bar .bar-in { justify-content: space-between; }
+.legal { padding: 54px 0 84px; }
+.legal-kicker { display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px 5px 10px; border: 2.5px solid var(--ink); border-radius: 999px; background: var(--lav); font-family: var(--head); font-weight: 600; font-size: 15px; }
+.legal-kicker .doodle { width: 20px; height: 20px; }
+.legal h1 { margin-top: 16px; font-weight: 700; font-size: clamp(2.1rem, 6vw, 3.2rem); }
+.legal-updated { margin-top: 10px; font-size: 14.5px; font-weight: 800; color: var(--ink-soft); }
+.legal-lead { margin-top: 18px; font-size: 1.1rem; }
+.legal-card { margin-top: 26px; padding: 20px 22px; border: 2.5px solid var(--ink); border-radius: 26px; background: var(--white); box-shadow: 5px 6px 0 var(--ink); }
+.legal-card.c-sky, .legal-card.c-butter, .legal-card.c-lav, .legal-card.c-blush { background: var(--fill); }
+.legal-card h2 { margin-top: 0; }
+.legal-card > :last-child { margin-bottom: 0; }
+.legal h2 { margin-top: 40px; font-weight: 700; font-size: clamp(1.4rem, 3.6vw, 1.75rem); scroll-margin-top: calc(var(--bar-h) + 16px); }
+.legal h3 { margin-top: 24px; font-size: 1.15rem; }
+.legal p { margin-top: 12px; }
+.legal ul, .legal ol { margin-top: 12px; padding-left: 1.35em; display: grid; gap: 8px; }
+.legal ul { list-style: disc; }
+.legal ol { list-style: decimal; }
+.legal li::marker { color: var(--blue-btn); font-weight: 800; }
+.legal a { font-weight: 800; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; text-decoration-color: var(--blue-btn); }
+.legal a:hover { text-decoration-color: var(--ink); }
+.legal a.btn { text-decoration: none; }
+.legal-toc { margin-top: 26px; padding: 16px 20px; border: 2.5px dashed var(--ink); border-radius: 22px; background: var(--lav-pale); }
+.legal-toc h2 { margin: 0; font-size: 1.1rem; }
+.legal-toc ol { margin-top: 8px; gap: 4px; }
+.legal-table { width: 100%; margin-top: 16px; border-collapse: separate; border-spacing: 0; border: 2.5px solid var(--ink); border-radius: 22px; overflow: hidden; background: var(--white); font-size: 15px; }
+.legal-table th, .legal-table td { padding: 12px 14px; text-align: left; vertical-align: top; font-weight: 700; }
+.legal-table thead th { background: var(--butter); font-family: var(--head); font-weight: 600; border-bottom: 2.5px solid var(--ink); }
+.legal-table tbody tr + tr > * { border-top: 2px dashed var(--line); }
+.legal-table tbody th { font-family: var(--head); font-weight: 600; width: 28%; }
+.legal-table code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; font-weight: 600; color: var(--ink-soft); overflow-wrap: anywhere; }
+.legal-contact { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.legal-foot-links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 44px; padding-top: 22px; border-top: 2px dashed var(--line); }
+@media (max-width: 640px) {
+  .legal { padding: 34px 0 60px; }
+  .legal-card { padding: 16px; border-radius: 22px; box-shadow: 4px 5px 0 var(--ink); }
+  .legal-table, .legal-table tbody, .legal-table tr, .legal-table th, .legal-table td { display: block; width: 100%; }
+  .legal-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .legal-table tbody th { width: 100%; padding-bottom: 2px; }
+  .legal-table tbody td { padding-top: 4px; padding-bottom: 4px; border-top: 0 !important; }
+  .legal-table tbody td:last-child { padding-bottom: 12px; }
+  .legal-table tbody td::before { content: attr(data-label) ": "; font-weight: 800; color: var(--ink-soft); }
+}
+
+/* request form (Your data page) */
+.req { display: grid; gap: 4px; margin-top: 8px; }
+.req label, .req legend { display: block; margin: 14px 0 0; padding: 0; font-family: var(--head); font-weight: 600; font-size: 16px; }
+.req input[type="text"], .req input[type="email"], .req input[type="tel"], .req textarea { display: block; width: 100%; margin-top: 6px; min-height: 48px; padding: 10px 16px; border: 2.5px solid var(--ink); border-radius: 18px; background: var(--white); font-weight: 700; font-size: 16px; color: var(--ink); }
+.req textarea { resize: vertical; min-height: 84px; }
+.req-opts { display: grid; gap: 8px; margin-top: 10px; }
+.req-opts label { display: flex; align-items: flex-start; gap: 10px; margin: 0; padding: 11px 14px; border: 2.5px solid var(--ink); border-radius: 18px; background: var(--white); font-family: var(--body); font-weight: 800; font-size: 15.5px; line-height: 1.35; cursor: pointer; }
+.req-opts input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--blue-btn); }
+.req-opts label:has(input:checked) { background: var(--butter); box-shadow: 0 3px 0 var(--ink); }
+.req-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.req-out { margin-top: 16px; padding: 14px 16px; border: 2.5px dashed var(--ink); border-radius: 18px; background: var(--lav-pale); font-size: 14.5px; font-weight: 700; white-space: pre-wrap; overflow-wrap: anywhere; }
+.req-msg { margin-top: 10px; font-size: 14.5px; font-weight: 800; color: #1f7a4d; min-height: 1.4em; }
+.req-msg.bad { color: #8f1d1d; }
+
+/* draft markers. "todo" = a fact only the owners hold. "proposed" = new wording that is not agreed yet. Both must be gone before going live. */
+.todo { padding: 1px 7px; border: 2px dashed var(--ink); border-radius: 8px; background: #FFE27A; font-weight: 800; }
+.proposed { background: linear-gradient(transparent 58%, #FFE27A 58%); }
+.proposed::after { content: "proposed"; margin-left: 6px; padding: 1px 7px; border: 1.5px solid var(--ink); border-radius: 999px; background: #FFE27A; font-family: var(--head); font-weight: 600; font-size: 11.5px; letter-spacing: .02em; vertical-align: 2px; white-space: nowrap; }

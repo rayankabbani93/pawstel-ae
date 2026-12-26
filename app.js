@@ -670,7 +670,7 @@ function renderPopup() {
           </div>
           <button type="button" class="btn btn-blue btn-lg" id="popAdd">Add to Bag <span id="popTotal"></span></button>
         </div>
-        <p class="pop-ship">${icon("truck")}Free shipping above 150 AED in UAE (3 to 5 business days)</p>
+        <p class="pop-ship">${icon("truck")}UAE delivery AED 20, free from AED 150 (3 to 5 business days)</p>
       </div>
     </div>`;
   const nameInput = $("#popPetName", popBody);
@@ -1274,7 +1274,7 @@ window.PawstelShop = { get bag() { return bag; }, bagMath, orderText, openPopup,
     const step = t => {
       if (!last) last = t;
       const dt = Math.min(64, t - last); last = t;
-      if (!paused && !reduced.matches) {
+      if (!paused && !reduced.matches && !rail.classList.contains("is-paused")) {
         x -= speed * dt / 1000;
         const w = first.getBoundingClientRect().width;
         if (w > 0 && -x >= w) x += w;
