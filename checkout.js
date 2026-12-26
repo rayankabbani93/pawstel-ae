@@ -11,7 +11,7 @@ const POPUP_KEY = "pawstel.first5.popup.v1";
 const DETAILS_KEY = "pawstel.checkout.details.v1";
 const PENDING_KEY = "pawstel.checkout.pending.v1";
 const LAST_ORDER_KEY = "pawstel.checkout.lastorder.v1";
-const confirmMsg = id => "Thank you! Your order #" + id + " is logged. Complete payment on Ziina now. Once paid, we'll confirm your order on WhatsApp (and by email if you entered one) with your delivery update.";
+const confirmMsg = id => "Thank you! Your order #" + id + " is logged. Complete payment on Ziina now. Once paid, we'll confirm your order on WhatsApp and by email with your delivery update.";
 const PR = window.PawstelPricing;
 const LETTER = PR.LETTER;
 
@@ -121,8 +121,8 @@ function validate() {
     ph.classList.add("invalid"); missing.push("a valid UAE mobile number (e.g. 05X XXX XXXX)"); if (!focus) focus = ph;
   }
   const em = $("#coEmail");
-  if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) { em.classList.add("invalid"); missing.push("a valid email (or leave it empty)"); if (!focus) focus = em; }
-  else em.classList.remove("invalid");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email || "")) { em.classList.add("invalid"); em.setAttribute("aria-invalid", "true"); missing.push("a valid email address"); if (!focus) focus = em; }
+  else { em.classList.remove("invalid"); em.setAttribute("aria-invalid", "false"); }
   const err = $("#coError");
   if (missing.length) {
     err.hidden = false; err.textContent = "Please fill in: " + missing.join(", ") + ".";
@@ -130,12 +130,26 @@ function validate() {
     return null;
   }
   err.hidden = true;
-  ls.set(DETAILS_KEY, JSON.stringify(d));
+  saveDetails(d);
   return d;
+}
+/* Delivery details stay in this tab only (sessionStorage), so the form survives the trip to Ziina and back.
+   They are kept for the next visit (localStorage) only when the customer ticks "Remember these details on this device". */
+const ss = {
+  get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} },
+  del(k) { try { sessionStorage.removeItem(k); } catch (e) {} }
+};
+function saveDetails(d) {
+  const box = $("#coRemember"), json = JSON.stringify(d);
+  if (box && box.checked) { ls.set(DETAILS_KEY, json); ss.del(DETAILS_KEY); }
+  else { ls.del(DETAILS_KEY); ss.set(DETAILS_KEY, json); }
 }
 function restoreDetails() {
   try {
-    const d = JSON.parse(ls.get(DETAILS_KEY) || "null"); if (!d) return;
+    const kept = ls.get(DETAILS_KEY), box = $("#coRemember");
+    if (box) { box.checked = !!kept; box.addEventListener("change", () => { if (!box.checked) ls.del(DETAILS_KEY); }); }
+    const d = JSON.parse(kept || ss.get(DETAILS_KEY) || "null"); if (!d) return;
     const map = { coName: "name", coPhone: "phone", coEmail: "email", coEmirate: "emirate", coArea: "area", coStreet: "street", coBuilding: "building", coUnit: "unit", coNote: "note" };
     Object.keys(map).forEach(id => { const el = $("#" + id); if (el && !el.value && d[map[id]]) el.value = d[map[id]]; });
   } catch (e) {}
@@ -291,16 +305,41 @@ async function postBackend(payload) {
 }
 
 /* ------------------------------------------------------------------ confirmation overlay */
+/* keyboard: keep Tab inside an open overlay, and give focus back to where it was when the overlay closes */
+const lastFocus = new WeakMap();
+const tabbables = root => $$('a[href], button:not([disabled]), input:not([disabled]):not([tabindex="-1"]), select, textarea', root).filter(n => n.offsetParent !== null || n === document.activeElement);
+function holdFocus(root) {
+  root.addEventListener("keydown", e => {
+    if (e.key !== "Tab" || root.hidden) return;
+    const f = tabbables(root); if (!f.length) { e.preventDefault(); return; }
+    const first = f[0], last = f[f.length - 1], a = document.activeElement;
+    if (e.shiftKey && (a === first || f.indexOf(a) < 0)) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && (a === last || f.indexOf(a) < 0)) { e.preventDefault(); first.focus(); }
+  });
+}
+function releaseFocus(root) {
+  const o = lastFocus.get(root); lastFocus.delete(root);
+  if (o && o.isConnected && o.focus && o !== document.body) { try { o.focus({ preventScroll: true }); } catch (e) {} }
+}
+
 function overlay() {
   let el = $("#coOverlay");
   if (el) return el;
   el = document.createElement("div"); el.id = "coOverlay"; el.className = "co-overlay"; el.hidden = true;
   el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-labelledby", "coOvTitle");
   document.body.append(el);
+  holdFocus(el);
   return el;
 }
-function showOverlay(html) { const el = overlay(); el.innerHTML = '<div class="co-card">' + html + '</div>'; el.hidden = false; document.documentElement.classList.add("lock"); return el; }
-function hideOverlay() { const el = $("#coOverlay"); if (el) el.hidden = true; if (!$("dialog[open]")) document.documentElement.classList.remove("lock"); }
+function showOverlay(html) {
+  const el = overlay(), host = $$("dialog[open]").pop() || document.body;
+  if (el.parentNode !== host) host.append(el);                       // stay reachable above an open modal
+  if (el.hidden) lastFocus.set(el, document.activeElement);
+  el.innerHTML = '<div class="co-card" tabindex="-1">' + html + '</div>'; el.hidden = false; document.documentElement.classList.add("lock");
+  const card = $(".co-card", el); if (card) card.focus({ preventScroll: true });
+  return el;
+}
+function hideOverlay() { const el = $("#coOverlay"); if (el) { el.hidden = true; releaseFocus(el); } if (!$("dialog[open]")) document.documentElement.classList.remove("lock"); }
 
 function showSaved(o, url) {
   showOverlay('<div class="co-paw">🐾</div><h2 id="coOvTitle">Order ' + o.orderId + ' saved!</h2>' +
@@ -334,7 +373,7 @@ async function payWithZiina() {
     if (o.website) throw new Error("spam");
     const r = await postBackend(apiPayload(o));
     if (r.orderId) o.orderId = r.orderId;
-    ls.set(LAST_ORDER_KEY, JSON.stringify({ orderId: o.orderId, sig: bagSig(), details: JSON.stringify(d) }));
+    ls.set(LAST_ORDER_KEY, JSON.stringify({ orderId: o.orderId, sig: bagSig(), at: Date.now() }));
     const url = ziinaUrl(o.pricing.grandTotal);
     ls.set(PENDING_KEY, JSON.stringify({ orderId: o.orderId, total: o.pricing.grandTotal, at: Date.now(), order: o }));
     showSaved(o, url);
@@ -349,7 +388,9 @@ async function payWithZiina() {
 /* returning from Ziina (browser Back): show the saved order instead of an empty confirmation */
 function checkReturn() {
   let p = null; try { p = JSON.parse(ls.get(PENDING_KEY) || "null"); } catch (e) {}
-  if (!p || Date.now() - p.at > 6 * 3600e3) return;
+  if (p && !(Date.now() - p.at < 6 * 3600e3)) { ls.del(PENDING_KEY); p = null; }      // an order in progress is not kept on the device for more than 6 hours
+  try { const lo = JSON.parse(ls.get(LAST_ORDER_KEY) || "null"); if (lo && !(Date.now() - lo.at < 6 * 3600e3)) ls.del(LAST_ORDER_KEY); } catch (e) {}
+  if (!p) return;
   const nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
   if (!nav || nav.type !== "back_forward") return;
   showSaved(p.order, ziinaUrl(p.total));
@@ -364,7 +405,7 @@ function anyModalOpen() {
 function buildPopup() {
   const el = document.createElement("div");
   el.id = "first5Popup"; el.className = "f5-backdrop"; el.hidden = true;
-  el.innerHTML = '<div class="f5-card" role="dialog" aria-modal="true" aria-labelledby="f5Title">' +
+  el.innerHTML = '<div class="f5-card" role="dialog" aria-modal="true" aria-labelledby="f5Title" tabindex="-1">' +
     '<button type="button" class="f5-x" id="f5Close" aria-label="Close">&times;</button>' +
     '<div class="f5-paw">🐾</div>' +
     '<p class="f5-kicker">Welcome to Pawstel</p>' +
@@ -373,14 +414,18 @@ function buildPopup() {
     '<form id="f5Form" novalidate><label class="sr-only" for="f5Email" style="position:absolute;left:-9999px">Email address</label>' +
     '<input id="f5Email" type="email" inputmode="email" autocomplete="email" placeholder="Your email address" maxlength="120" required>' +
     '<button type="submit" class="btn btn-butter btn-block" id="f5Submit">Unlock 5% Off</button>' +
-    '<p class="f5-msg" id="f5Msg" role="alert"></p></form>' +
+    '<p class="f5-msg" id="f5Msg" role="alert"></p>' +
+    '<p class="f5-legal">By joining you agree to get Pawstel emails about new drops and offers. You can unsubscribe at any time. <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a></p>' +
+    '<button type="button" class="f5-no" id="f5No">No thanks</button></form>' +
     '<div class="f5-done" id="f5Done" hidden><p>Your code:</p><div class="f5-code"><b id="f5Code">FIRST5</b><button type="button" class="btn btn-white btn-sm" id="f5Copy">Copy</button></div>' +
     '<button type="button" class="btn btn-blue btn-block" id="f5Apply">Apply FIRST5 to my bag</button>' +
     '<p class="f5-small">5% off gear. Letter charms stay AED 5 each.</p></div>' +
     '</div>';
   document.body.append(el);
-  const close = () => { el.hidden = true; ls.set(POPUP_KEY, "closed"); };
+  const close = () => { el.hidden = true; ls.set(POPUP_KEY, "closed"); releaseFocus(el); };
   $("#f5Close", el).addEventListener("click", close);
+  $("#f5No", el).addEventListener("click", close);
+  holdFocus(el);
   el.addEventListener("click", e => { if (e.target === el) close(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !el.hidden) close(); });
   $("#f5Form", el).addEventListener("submit", async e => {
@@ -403,7 +448,7 @@ function buildPopup() {
   });
   $("#f5Apply", el).addEventListener("click", () => {
     promo = "FIRST5"; ls.set(PROMO_KEY, "FIRST5");
-    el.hidden = true;
+    el.hidden = true; releaseFocus(el);
     if (onShop) { renderTotals(); if (window.PawstelShop.bag.length) bagDialog.showModal ? (!bagDialog.open && bagDialog.showModal()) : null; }
   });
   return el;
@@ -414,8 +459,10 @@ function schedulePopup() {
   const attempt = () => {
     if (popupSeen()) return;
     if (anyModalOpen()) { setTimeout(attempt, 2500); return; }      // never interrupt the bag or a product modal: wait until it closes
+    lastFocus.set(el, document.activeElement);
     el.hidden = false; ls.set(POPUP_KEY, "shown");
-    const i = $("#f5Email", el); if (i && window.matchMedia("(min-width: 861px)").matches) i.focus({ preventScroll: true });
+    const i = $("#f5Email", el), card = $(".f5-card", el);
+    if (i && window.matchMedia("(min-width: 861px)").matches) i.focus({ preventScroll: true }); else if (card) card.focus({ preventScroll: true });
   };
   setTimeout(attempt, 8000);
 }
@@ -439,7 +486,7 @@ function initShop() {
     waBusy = Date.now();
     let o = buildOrder(d, "WhatsApp");
     try { const last = JSON.parse(ls.get(LAST_ORDER_KEY) || "null"); if (false) o.orderId = last.orderId; /* every Pay tap is a new order with its own ID */ } catch (err) {}
-    ls.set(LAST_ORDER_KEY, JSON.stringify({ orderId: o.orderId, sig: bagSig(), details: JSON.stringify(d) }));
+    ls.set(LAST_ORDER_KEY, JSON.stringify({ orderId: o.orderId, sig: bagSig(), at: Date.now() }));
     wa.href = "https://wa.me/" + WHATSAPP_PHONE + "?text=" + encodeURIComponent(orderSummaryText(o));
     if (!o.website) postBackend(apiPayload(o)).catch(() => {});
   });

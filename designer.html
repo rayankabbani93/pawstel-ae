@@ -46,7 +46,7 @@ body{
   line-height:1.4;min-height:100vh;min-height:100dvh;overflow-x:hidden;
 }
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
-button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--cornflower);outline-offset:3px}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #5468B8;outline-offset:3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 svg.i{width:1em;height:1em;display:inline-block;vertical-align:-.12em;fill:currentColor;flex:none}
 
@@ -244,6 +244,8 @@ footer{margin-top:24px;text-align:center}
 .links a{display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border-radius:999px;background:#fff;border:2px solid var(--lav);color:var(--ink);font-weight:800;font-size:18px;text-decoration:none}
 .links a svg{font-size:23.5px;color:var(--ink2)}
 footer p{font-size:16px;color:var(--ink-soft);font-weight:700;margin:14px 0 0}
+footer .legal-links{line-height:1.9}
+footer .legal-links a{color:var(--ink);font-weight:800;text-underline-offset:3px}
 
 /* ---------- sticky order bar ---------- */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:0 8px;pointer-events:none}
@@ -531,6 +533,7 @@ window.PAWSTEL_LOGO="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAjAAAAC6CAMAA
       <a href="https://www.instagram.com/pawstel.ae/" target="_blank" rel="noopener"><svg class="i"><use href="#i-insta"/></svg>@pawstel.ae</a>
       <a href="https://pawstel.ae/" target="_blank" rel="noopener"><svg class="i"><use href="#i-globe"/></svg>Website</a>
     </div>
+    <p class="legal-links"><a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="terms.html" target="_blank" rel="noopener">Terms of Sale</a> · <a href="returns.html" target="_blank" rel="noopener">Refunds and returns</a> · <a href="cookies.html" target="_blank" rel="noopener">Cookies</a> · <a href="your-data.html" target="_blank" rel="noopener">Your data</a></p>
     <p>Colorful, waterproof, personalised dog gear · UAE</p>
   </footer>
 </main>
