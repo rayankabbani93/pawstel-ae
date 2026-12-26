@@ -15,7 +15,8 @@ const DIR = "assets/studio3d/";
 const U = 1 / 37.1;                                   // millimetres -> scene units for a size M collar
 const SMALL = 0.62;                                   // leash and holder are drawn a bit smaller, so the whole set fits the stage
 const SIZE_SCALE = { XS: 0.86, S: 0.93, M: 1, L: 1.07, XL: 1.14 };
-const GAP = 0.15, MAXC = 12, LONG_NAME = 158;         // mm between charms; names wider than this use the longer collar
+const LETTER = 0.86, LIFT = 0.8;                      // charm size on the strap (about 26 mm tall on a 20 mm strap), and a touch up so they sit centred to the eye
+const GAP = 1.1, MAXC = 12, LONG_NAME = 158;         // mm between charms; names wider than this use the longer collar
 const CLIP_DROP = (65.5 + 36) * U * SMALL;            // from the D-ring down to where the plain leash strap starts
 const LEASH_W = 20 * U * SMALL, LEASH_T = 2.6 * U * SMALL, LEASH_MIN = 0.7;
 const HARN_K = 0.0125, HARN_TOP = -0.85, HARN_Z = 0.45, HARN_DROP = 244 * HARN_K;
@@ -175,7 +176,7 @@ function init() {
   const leash = new THREE.Group(); leash.visible = false; collar.add(leash);
   const leashEnd = new THREE.Group(), leashClip = new THREE.Group(); leashEnd.scale.setScalar(U * SMALL); leashClip.scale.setScalar(U * SMALL); leash.add(leashEnd, leashClip);
   const leashStrap = mesh(new THREE.BufferGeometry(), strapMat), leashHandle = mesh(new THREE.BufferGeometry(), strapMat); leash.add(leashStrap, leashHandle);
-  let leashL = LEASH_MIN, leashDir = -1, leashKey = "", leashBottom = -3;
+  let leashL = LEASH_MIN, leashDir = -1, leashKey = "", leashBottom = -3, wide = false;     // wide: on a low, wide stage (phones) the set is laid out side by side
   function setLeashLength(L, d) {
     const k = L.toFixed(3) + d; if (k === leashKey) return;
     leashKey = k; leashL = L; leashDir = d;
@@ -212,7 +213,7 @@ function init() {
   const allCharms = sets.collar.concat(sets.leash, sets.harness);
   const charmId = c => c.shape || c.ch, charmFile = c => "charm-" + charmId(c);
   const charmPart = c => got(charmFile(c)).parts[charmId(c)];
-  function span(p) { if (!p.span) { let a = 1e9, b = -1e9; for (let i = 0; i < p.pos.length; i += 3) { a = Math.min(a, p.pos[i]); b = Math.max(b, p.pos[i]); } p.span = [a, b]; } return p.span; }
+  function span(p) { if (!p.span) { let a = 1e9, b = -1e9; for (let i = 0; i < p.pos.length; i += 3) { a = Math.min(a, p.pos[i]); b = Math.max(b, p.pos[i]); } p.span = [a * LETTER, b * LETTER]; } return p.span; }
   const flip = p => { if (!p.flip) { p.flip = p.idx.slice(); for (let i = 0; i < p.flip.length; i += 3) { p.flip[i] = p.idx[i + 2]; p.flip[i + 2] = p.idx[i]; } } return p.flip; };
   const flatGeo = {};
   function charmFlat(c) {                                // x along the strap, y up, z towards the viewer
@@ -223,9 +224,9 @@ function init() {
   function charmBent(c, s0, k) {
     const p = charmPart(c), f = ringAt(s0), pos = new Float32Array(p.pos.length), nor = new Float32Array(p.nor.length);
     for (let i = 0; i < pos.length; i += 3) {
-      const r = ringAt(s0 + p.pos[i] * k), o = p.pos[i + 1], x = r.x + r.nx * o - f.x, z = r.z + r.nz * o - f.z;
+      const r = ringAt(s0 + p.pos[i] * LETTER * k), o = p.pos[i + 1], x = r.x + r.nx * o - f.x, z = r.z + r.nz * o - f.z;
       const a = p.nor[i], b = p.nor[i + 1], nx = r.tx * a + r.nx * b, nz = r.tz * a + r.nz * b;
-      pos[i] = x * f.tx + z * f.tz; pos[i + 1] = p.pos[i + 2]; pos[i + 2] = x * f.nx + z * f.nz;
+      pos[i] = x * f.tx + z * f.tz; pos[i + 1] = p.pos[i + 2] * LETTER + LIFT; pos[i + 2] = x * f.nx + z * f.nz;
       nor[i] = nx * f.tx + nz * f.tz; nor[i + 1] = p.nor[i + 2]; nor[i + 2] = nx * f.nx + nz * f.nz;
     }
     const g = toGeo(pos, nor, p.col, flip(p)); g.userData.own = true; return g;
@@ -254,14 +255,14 @@ function init() {
       if (rebend) { if (m.geometry.userData.own) m.geometry.dispose(); m.geometry = charmBent(c, nameAt + at * sq, sq); }
       const f = ringAt(nameAt + at * sq); m.position.set(f.x, 0, f.z); m.rotation.y = Math.atan2(f.nx, f.nz); m.userData.s = 1;
     });
-    let L = LEASH_MIN; const ls = U * SMALL;
-    const lt = on("leash").length ? rowOf(seq).total * ls : 0, sc = lt > 2.8 ? 2.8 / lt : 1; if (lt) L = Math.max(LEASH_MIN, lt * sc + 0.24);
+    let L = wide ? 0.25 : LEASH_MIN; const ls = U * SMALL;
+    const lt = on("leash").length ? rowOf(seq).total * ls : 0, sc = lt > 2.8 ? 2.8 / lt : 1; if (lt) L = Math.max(L, lt * sc + 0.24);
     fillSet(sets.leash, on("leash"), now, (m, at, c) => {          // letters turned a quarter, shapes upright, as on the real leash
-      m.geometry = charmFlat(c); m.userData.s = ls * sc; m.position.set(0, -CLIP_DROP - 0.1 - lt * sc / 2 - at * ls * sc, 0); m.rotation.z = c.shape ? 0 : Math.PI / 2;
+      m.geometry = charmFlat(c); m.userData.s = ls * sc * LETTER; m.position.set(0, -CLIP_DROP - 0.1 - lt * sc / 2 - at * ls * sc, 0); m.rotation.z = c.shape ? 0 : Math.PI / 2;
     });
-    setLeashLength(L, s.harness ? 1 : -1);
+    setLeashLength(L, s.harness || wide ? 1 : -1);
     fillSet(sets.harness, on("harness"), now, (m, at, c, i, total) => {   // only for old order links that put the name on the harness
-      const q = Math.min(HARN_K, 1.5 / total); m.geometry = charmFlat(c); m.userData.s = q; m.position.set(at * q, -HARN_DROP * 0.9, 0.75);
+      const q = Math.min(HARN_K, 1.5 / total); m.geometry = charmFlat(c); m.userData.s = q * LETTER; m.position.set(at * q, -HARN_DROP * 0.9, 0.75);
     });
   }
 
@@ -278,15 +279,20 @@ function init() {
     holderAt.x = holder.position.x; holderAt.y = holder.position.y;
   }
   const tanF = Math.tan(THREE.MathUtils.degToRad(FOV / 2));
+  let midX = 0;                                          // middle of everything on show; the set is moved so this sits in the middle of the stage
+  function extent(s) {
+    const e = { x0: -halfX, x1: halfX, y0: -0.6 };
+    const add = (x0, x1, y) => { e.x0 = Math.min(e.x0, x0); e.x1 = Math.max(e.x1, x1); e.y0 = Math.min(e.y0, y); };
+    if (s.leash) { const x = leash.position.x, h = x + 3.75 * leashDir; add(Math.min(x - 0.2, h), Math.max(x + 0.2, h), leash.position.y + leashBottom); }
+    if (s.harness) add(harness.position.x - 1.05, harness.position.x + 1.05, harness.position.y - HARN_DROP);
+    if (s.holder) add(holderAt.x - 0.75, holderAt.x + 0.75, holderAt.y - HOLD_DROP);
+    return e;
+  }
   function frameGoal(s, aspect) {
-    let halfW = halfX + 0.22, ty = -0.03, halfH = 0.86, near = halfZ * 0.8;
+    let halfW = halfX + 0.22, ty = -0.13, halfH = 0.62, near = halfZ * 0.8;
     if (s.leash || s.harness || s.holder) {
-      let yMin = -0.6; const yMax = 0.72; near = 0.6; halfW = halfX + 0.3;
-      if (s.leash) { yMin = Math.min(yMin, leashBottom); const lx = leash.position.x; halfW = Math.max(halfW, Math.abs(lx + 3.75 * leashDir) + 0.2, Math.abs(lx) + 0.4); }
-      if (s.harness) { yMin = Math.min(yMin, HARN_TOP - HARN_DROP); halfW = Math.max(halfW, Math.abs(harness.position.x) + 1.35); }
-      if (s.holder) { yMin = Math.min(yMin, holderAt.y - HOLD_DROP); halfW = Math.max(halfW, Math.abs(holderAt.x) + 0.95); }
-      yMin -= 0.3;                                                   // room for the labels at the bottom of the stage
-      ty = (yMin + yMax) / 2; halfH = (yMax - yMin) / 2 + 0.12;
+      const e = extent(s), yMax = 0.62, yMin = e.y0 - (s.leash ? (s.holder ? 0.8 : 0.45) : 0.3);           // a little room for the labels at the bottom of the stage
+      near = 0.5; halfW = (e.x1 - e.x0) / 2 + 0.25; ty = (yMin + yMax) / 2; halfH = (yMax - yMin) / 2 + 0.06;
     }
     return { ty, dist: Math.max(halfW / (tanF * aspect), halfH / tanF) + near };
   }
@@ -296,7 +302,7 @@ function init() {
     controls.minDistance = controls.maxDistance = dist; view.ty = ty; view.dist = dist;
   }
   function placeShadow(s) {
-    const solo = !s.leash && !s.harness && !s.holder, r = solo ? halfX * 1.35 : 4.2, y = solo ? 0 : -2;
+    const solo = !s.leash && !s.harness && !s.holder, r = solo ? halfX * 1.35 : 5.4, y = solo ? 0 : -1.8;
     floor.visible = solo; floor.position.y = floorY;
     key.target.position.set(0, y, 0); key.position.set(-3.8, 7 + y, 3.5);
     Object.assign(key.shadow.camera, { left: -r, right: r, top: r, bottom: -r, near: 0.5, far: 18 }); key.shadow.camera.updateProjectionMatrix();
@@ -329,13 +335,15 @@ function init() {
     if (s.leash && !leashEnd.children.length) { const p = got("leash").parts; Object.keys(p).forEach(n => { (n === "clip" ? leashClip : leashEnd).add(mesh(partGeo(p[n]), matFor(n))); }); }
     if (s.harness) add(harnessBody, "harness");
     if (s.holder) add(bone, "holder");
+    stage.classList.toggle("set", !!(s.leash || s.harness || s.holder));      // the page gives a set a little more height
     leash.visible = !!s.leash; harness.visible = !!s.harness;
     if (!!s.holder !== holder.visible) { holder.visible = !!s.holder; if (holder.visible) holderBorn = now; }
-    harness.position.set(s.leash ? -0.75 : 0.35, HARN_TOP, HARN_Z);
+    if (wide) harness.position.set(-(1.7 * (SIZE_SCALE[s.size] || 1) + 1.35), 0.5, 0); else harness.position.set(s.leash ? -0.75 : 0.35, HARN_TOP, HARN_Z);
     const seq = P.charmSeq(s); poseCollar(s, seq.length ? rowOf(seq).total : 0);
     const k = [s.name, s.letters.join(","), s.sStart, s.sStartCol, s.sEnd, s.sEndCol, P.placeItems(s).join("+"), s.leash, s.harness].join("|");
     if (k !== curKey) { if (curKey !== null && !dragging) { returning = true; holdUntil = now + 4200; } curKey = k; }   // bring the name back to the front while editing
-    layoutCharms(s, now); placeHolder(s); placeShadow(s); settleUntil = now + 700;
+    layoutCharms(s, now); placeHolder(s); placeShadow(s);
+    const ext = extent(s); midX = s.leash || s.harness || s.holder ? (ext.x0 + ext.x1) / 2 : 0; collar.position.x = -midX; settleUntil = now + 700;
     view.goal = frameGoal(s, camera.aspect);
     if (!started) {
       started = true; applyView(view.goal.ty, view.goal.dist); homePose(view.goal.dist, view.goal.ty);
@@ -360,7 +368,8 @@ function init() {
   function resize() {
     const w = Math.max(1, stage.clientWidth), h = Math.max(1, stage.clientHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); renderer.setSize(w, h, false);
-    camera.aspect = w / h; camera.updateProjectionMatrix(); view.goal = frameGoal(P.state, camera.aspect);
+    camera.aspect = w / h; camera.updateProjectionMatrix(); if (wide !== (camera.aspect > 1.82)) { wide = !wide; if (started) sync(P.state); }
+    view.goal = frameGoal(P.state, camera.aspect);
   }
   controls.target.set(0, view.ty, 0); homePose(view.dist, view.ty);
   resize();

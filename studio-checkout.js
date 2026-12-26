@@ -103,8 +103,9 @@ const CSS = `
 .bar-in.sz-bar .sz-pay{flex:1.35 1 0;font-size:19px}
 .bar-in.sz-bar #orderBtn{flex:1 1 0;font-size:17px}
 .bar-in.sz-bar #orderBtn svg{font-size:24px}
-@media (max-width:520px){.bar-in.sz-bar .sz-pay{flex:1.3 1 0;font-size:16.5px;gap:5px}.bar-in.sz-bar #orderBtn{flex:1 1 0;font-size:15px;gap:5px}.bar-in.sz-bar #orderBtn svg{font-size:20px}}
-@media (max-width:380px){.bar-in.sz-bar .sz-pay{flex:1 1 100%;font-size:18px;height:48px}.bar-in.sz-bar #orderBtn{flex:1 1 100%;font-size:16px;height:44px}}
+@media (max-width:520px){.bar-in.sz-bar{gap:6px 8px}.bar-in.sz-bar .btn,.bar-in.sz-bar .sz-btn{height:44px;width:auto;padding:0 6px}
+  .bar-in.sz-bar .sz-pay{flex:1 1 auto;font-size:15px;gap:4px}.bar-in.sz-bar #orderBtn{flex:1 1 auto;font-size:13.5px;gap:4px}.bar-in.sz-bar #orderBtn svg{font-size:19px}}
+@media (max-width:389px){.bar-in.sz-bar #orderBtn .wa-long{display:none}}
 .summary .sz-summary-pay{width:100%;height:56px;margin-top:14px;font-size:21px}
 .sz-note{margin:8px 0 0;text-align:center;font-size:14.5px;font-weight:700;color:var(--ink-soft)}
 #sheetZiina.sz-sheet{background:#3F66E3;color:#fff;border-color:#3B2822}
