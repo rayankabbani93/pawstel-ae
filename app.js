@@ -1037,16 +1037,30 @@ window.addEventListener("message", e => {
 window.addEventListener("resize", () => { if (frameH) { const h = frameH; frameH = 0; setFrameHeight(Math.max(h, frameCap())); } });
 
 /* ------------------------------------------------------------------ hero video */
-const video = $("#heroVideo"), vToggle = $("#heroToggle");
-function setVideoUi() {
-  vToggle.setAttribute("aria-label", video.paused ? "Play video" : "Pause video");
-  $("use", vToggle).setAttribute("href", video.paused ? "#i-play" : "#i-pause");
+/* Always plays by itself, with no button. When the browser refuses (iPhone Low Power Mode, for one),
+   a light moving picture of the same clip stands in until a tap lets the real video start. */
+const video = $("#heroVideo");
+let heroStandIn = null;
+function showHeroStandIn() {
+  if (heroStandIn) return;
+  const img = heroStandIn = new Image();
+  img.className = "hero-video"; img.alt = ""; img.setAttribute("aria-hidden", "true");
+  img.onload = () => { if (heroStandIn === img && video.paused) video.after(img); };
+  img.onerror = () => { if (heroStandIn === img) heroStandIn = null; };
+  img.src = video.clientWidth < video.clientHeight ? "assets/brand/hero-loop-phone.webp" : "assets/brand/hero-loop-wide.webp";
 }
-if (reducedMotion.matches) { video.removeAttribute("autoplay"); video.pause(); }
-else { const pr = video.play(); if (pr && pr.catch) pr.catch(() => {}); }
-vToggle.addEventListener("click", () => { if (video.paused) { const pr = video.play(); if (pr && pr.catch) pr.catch(() => {}); } else video.pause(); });
-video.addEventListener("play", setVideoUi); video.addEventListener("pause", setVideoUi);
-setVideoUi();
+function playHero() {
+  if (!video.paused || document.hidden) return;
+  video.muted = true;
+  const pr = video.play();
+  if (pr && pr.catch) pr.catch(err => { if (err && err.name === "NotAllowedError") showHeroStandIn(); });
+}
+video.addEventListener("playing", () => { if (heroStandIn) { heroStandIn.remove(); heroStandIn = null; } });
+video.addEventListener("canplay", playHero);
+["touchend", "pointerup", "click", "keydown"].forEach(t => window.addEventListener(t, playHero, { passive: true, capture: true }));
+document.addEventListener("visibilitychange", playHero);
+window.addEventListener("pageshow", playHero);
+playHero();
 
 /* ------------------------------------------------------------------ why choose us */
 const CMP = [

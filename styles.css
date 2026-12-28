@@ -101,6 +101,8 @@ s { color: var(--ink-soft); text-decoration-thickness: 2px; }
 /* ------------------------------------------------------------ hero: full-bleed video */
 .hero { position: relative; isolation: isolate; height: min(calc(100svh - var(--bar-h)), 56.25vw); min-height: 520px; overflow: hidden; background: var(--sky); }
 .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; z-index: -2; }
+/* Safari draws its own play button over a video it has not started: never show it here */
+.hero-video::-webkit-media-controls, .hero-video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
 .hero-scrim { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(59, 40, 34, .62) 0%, rgba(59, 40, 34, .38) 26%, rgba(59, 40, 34, 0) 50%), linear-gradient(0deg, rgba(59, 40, 34, .3), rgba(59, 40, 34, 0) 30%); }
 .hero-in { position: relative; display: flex; align-items: center; height: 100%; width: min(1320px, 100% - 40px); margin-inline: auto; padding-bottom: 40px; }
 .hero-copy { max-width: 600px; color: var(--cream); }
@@ -109,8 +111,6 @@ s { color: var(--ink-soft); text-decoration-thickness: 2px; }
 .hero-copy h1 { margin-top: 18px; color: var(--cream); font-weight: 700; font-size: clamp(2.7rem, 5.6vw, 5rem); line-height: 1; letter-spacing: -.01em; text-shadow: 0 4px 0 var(--ink), 0 10px 30px rgba(59, 40, 34, .45); }
 .hero-sub { max-width: 30em; margin-top: 18px; font-size: clamp(1.05rem, 1.5vw, 1.28rem); font-weight: 700; text-shadow: 0 2px 12px rgba(59, 40, 34, .7), 0 1px 0 rgba(59, 40, 34, .6); }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
-.hero-toggle { position: absolute; right: 0; bottom: 58px; background: var(--cream); }
-.hero-toggle .ic { width: 18px; height: 18px; }
 .scallops { position: absolute; left: 0; right: 0; bottom: -1px; height: 24px; background: radial-gradient(circle at 50% 100%, var(--cream) 23px, transparent 24px) 50% 100% / 48px 24px repeat-x; pointer-events: none; }
 
 /* ------------------------------------------------------------ section heads */
@@ -598,7 +598,6 @@ dialog::backdrop { background: rgba(59, 40, 34, .5); }
   .hero-sub { margin-top: 10px; font-size: 1rem; line-height: 1.4; }
   .hero-cta { gap: 10px; margin-top: 16px; }
   .hero-cta .btn { flex: 1 1 100%; min-height: 50px; font-size: 17.5px; }
-  .hero-toggle { top: 14px; bottom: auto; right: 0; width: 40px; height: 40px; }
   .shop-intro { padding: 54px 0 22px; }
   .stage-nav-in { justify-content: flex-start; gap: 8px; padding: 0 16px; }
   .stage-nav a { height: 38px; padding: 0 13px 0 10px; font-size: 15px; }
