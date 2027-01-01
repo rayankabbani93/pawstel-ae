@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/brand/hero-poster.jpg" fetchpriority="high">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 <link rel="stylesheet" href="legal.css">
 <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -423,6 +423,94 @@
   </div>
 </section>
 
+<!-- ============================================================ customer reviews -->
+<section class="reviews" id="reviews" aria-labelledby="reviewsTitle">
+  <div class="wrap">
+    <div class="rv-box">
+      <div class="rv-head">
+        <h2 id="reviewsTitle">Latest customer reviews</h2>
+      </div>
+      <ul class="rv-rail" id="rvRail" tabindex="0" aria-label="Customer reviews, swipe or scroll sideways">
+        <li class="rv-card">
+          <div class="rv-top">
+            <span class="rv-badge" aria-hidden="true"><svg class="doodle"><use href="#d-paw"/></svg></span>
+            <p class="rv-who"><b translate="no">S****r</b><span>Pawstel customer</span></p>
+            <p class="rv-date">Dec 2026</p>
+          </div>
+          <div class="rv-body">
+            <blockquote><p>Arrived right in time to be the first gift under the tree! Wonderful service from start to finish. Can't wait to see Moni in her new gear.</p></blockquote>
+          </div>
+        </li>
+        <li class="rv-card">
+          <div class="rv-top">
+            <span class="rv-badge" aria-hidden="true"><svg class="doodle"><use href="#d-bone"/></svg></span>
+            <p class="rv-who"><b translate="no">M****d</b><span>Pawstel customer</span></p>
+            <p class="rv-date">Dec 2026</p>
+          </div>
+          <div class="rv-body">
+            <blockquote><p>Ordered collars for both Biscuit and Kiki and they look great! Thank you so much for the lovely service.</p></blockquote>
+          </div>
+        </li>
+        <li class="rv-card">
+          <div class="rv-top">
+            <span class="rv-badge" aria-hidden="true"><svg class="doodle"><use href="#d-collar"/></svg></span>
+            <p class="rv-who"><b translate="no">F****n</b><span>Pawstel customer</span></p>
+            <p class="rv-date">Dec 2026</p>
+          </div>
+          <div class="rv-body">
+            <blockquote><p>The quality is seriously 10000/10! So impressed with the collar. Can't wait to snap and share a picture of Bonnie wearing it once mum travels home.</p></blockquote>
+          </div>
+        </li>
+        <li class="rv-card">
+          <div class="rv-top">
+            <span class="rv-badge" aria-hidden="true"><svg class="doodle"><use href="#d-dog"/></svg></span>
+            <p class="rv-who"><b translate="no">W****i</b><span>Pawstel customer</span></p>
+            <p class="rv-date">Dec 2026</p>
+          </div>
+          <div class="rv-body">
+            <blockquote><p>We love the collar! He got so many compliments today and tons of people asked where it’s from. Already shared your page with everyone!</p></blockquote>
+          </div>
+        </li>
+        <li class="rv-card">
+          <div class="rv-top">
+            <span class="rv-badge" aria-hidden="true"><svg class="doodle"><use href="#d-paw"/></svg></span>
+            <p class="rv-who"><b translate="no">B****i</b><span>Pawstel customer</span></p>
+            <p class="rv-date">Dec 2026</p>
+          </div>
+          <div class="rv-body">
+            <blockquote><p>Such a smooth delivery and I was so excited to open it! Loved the packaging and the sweet handwritten note, everything is absolutely adorable.</p></blockquote>
+          </div>
+        </li>
+        <li class="rv-card">
+          <div class="rv-top">
+            <span class="rv-badge" aria-hidden="true"><svg class="doodle"><use href="#d-bone"/></svg></span>
+            <p class="rv-who"><b translate="no">S****a</b><span>Pawstel customer</span></p>
+            <p class="rv-date">Dec 2026</p>
+          </div>
+          <div class="rv-body">
+            <blockquote><p>The perfect gift for my girl. My whole family and friends loved it! Thank you so much for taking such care with my order and delivering it right on time.</p></blockquote>
+          </div>
+        </li>
+        <li class="rv-card">
+          <div class="rv-top">
+            <span class="rv-badge" aria-hidden="true"><svg class="doodle"><use href="#d-collar"/></svg></span>
+            <p class="rv-who"><b translate="no">E**e</b><span>Pawstel customer</span></p>
+            <p class="rv-date">Dec 2026</p>
+          </div>
+          <div class="rv-body">
+            <blockquote><p>Just received the set, it's super cute and fits perfectly! Thank you so much!</p></blockquote>
+          </div>
+        </li>
+      </ul>
+      <div class="rv-nav" id="rvNav" hidden>
+        <button class="rv-arrow" type="button" data-rv="-1" aria-label="Previous review"><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button>
+        <div class="rv-dots" id="rvDots"></div>
+        <button class="rv-arrow rv-next" type="button" data-rv="1" aria-label="Next review"><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============================================================ FAQ -->
 <section class="qa" id="faq" aria-labelledby="faqTitle">
   <div class="wrap wrap-narrow">
@@ -667,7 +755,7 @@
 
 <script src="pricing.js"></script>
 <script src="glyphs.js"></script>
-<script src="app.js?v=4" defer></script>
+<script src="app.js?v=5" defer></script>
 <script src="checkout.js" defer></script>
 <script src="legal.js" defer></script>
 </body>
