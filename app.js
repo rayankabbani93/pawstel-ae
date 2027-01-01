@@ -1292,4 +1292,36 @@ window.PawstelShop = { get bag() { return bag; }, bagMath, orderText, openPopup,
     requestAnimationFrame(step);
   });
 })();
+
+/* customer reviews: swipe on a phone, arrows and dots elsewhere. It moves on by itself every 7 seconds while nobody
+   points at it, and stops for good at the first touch, click, scroll or key, so no review moves away while it is read. */
+(() => {
+  const rail = $("#rvRail"), nav = $("#rvNav"), dots = $("#rvDots"); if (!rail || !nav || !dots) return;
+  const cards = $$(".rv-card", rail); let at = 0, auto = !reducedMotion.matches, seen = false, over = false;
+  const left = i => cards[i].offsetLeft - cards[0].offsetLeft;
+  const stops = () => { const max = rail.scrollWidth - rail.clientWidth; let n = cards.findIndex((c, i) => left(i) >= max - 4); return n < 0 ? cards.length : n + 1; };
+  const go = i => { const n = stops(); at = Math.min(Math.max(i, 0), n - 1); rail.scrollTo({ left: left(at), behavior: reducedMotion.matches ? "auto" : "smooth" }); };
+  const paint = () => {
+    const n = stops(), x = rail.scrollLeft; at = 0;
+    for (let i = 1; i < n; i++) if (Math.abs(left(i) - x) < Math.abs(left(at) - x)) at = i;
+    if (x >= rail.scrollWidth - rail.clientWidth - 4) at = n - 1;
+    if (dots.childElementCount !== n) dots.innerHTML = Array.from({ length: n }, (_, i) => `<button type="button" data-dot="${i}" aria-label="Show review ${i + 1}"></button>`).join("");
+    [...dots.children].forEach((b, i) => b.setAttribute("aria-current", String(i === at)));
+    $("[data-rv='-1']", nav).disabled = at === 0; $("[data-rv='1']", nav).disabled = at === n - 1;
+    nav.hidden = n < 2;
+  };
+  const stop = () => { auto = false; };
+  nav.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return; stop();
+    go(b.dataset.rv ? at + Number(b.dataset.rv) : Number(b.dataset.dot));
+  });
+  rail.addEventListener("keydown", e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); stop(); go(at + (e.key === "ArrowRight" ? 1 : -1)); } });
+  ["pointerdown", "touchstart", "wheel", "focusin"].forEach(t => rail.addEventListener(t, stop, { passive: true }));
+  const box = rail.closest(".rv-box");
+  box.addEventListener("pointerenter", () => { over = true; }); box.addEventListener("pointerleave", () => { over = false; });
+  let raf = 0; rail.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(paint); }, { passive: true });
+  window.addEventListener("resize", paint); paint();
+  if ("IntersectionObserver" in window) new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; }, { threshold: .6 }).observe(rail);
+  setInterval(() => { if (auto && seen && !over && !document.hidden && !$("dialog[open]")) go(at === stops() - 1 ? 0 : at + 1); }, 7000);
+})();
 })();
