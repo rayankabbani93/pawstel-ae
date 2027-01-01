@@ -209,18 +209,12 @@ s { color: var(--ink-soft); text-decoration-thickness: 2px; }
 .pcard-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 6px; }
 .pcard-actions .btn { flex: 1 1 auto; padding-inline: 10px; white-space: nowrap; }
 
-/* single-product stages: the card, a real photo and a little note */
-.filler { position: relative; grid-column: span 2; min-height: 300px; overflow: hidden; border: 3px solid var(--stroke); border-radius: var(--r-card); background: var(--stroke); }
+/* single-product stages: the card and a real photo */
+.stage-solo { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+.filler { position: relative; min-height: 300px; overflow: hidden; border: 3px solid var(--stroke); border-radius: var(--r-card); background: var(--stroke); }
 .filler img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
 .filler figcaption { position: absolute; left: 14px; bottom: 14px; max-width: calc(100% - 28px); padding: 7px 15px; border: 2px solid var(--ink); border-radius: 999px; background: var(--cream); font-family: var(--head); font-weight: 600; font-size: 15px; line-height: 1.2; }
-.stage-note { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 24px 22px; border: 2.5px solid var(--ink); border-radius: var(--r-card); background: var(--fill); box-shadow: 5px 6px 0 var(--ink); }
-.stage-note h4 { font-weight: 700; font-size: 1.5rem; }
-.stage-note ul { display: grid; gap: 10px; }
-.stage-note li { display: flex; gap: 9px; font-weight: 700; font-size: 15.5px; line-height: 1.35; }
-.stage-note li .ic { width: 22px; height: 22px; padding: 3px; margin-top: 1px; border: 2px solid var(--ink); border-radius: 50%; background: var(--white); stroke-width: 3; }
-.stage-note .btn { margin-top: auto; }
 .pin { display: grid; place-items: center; width: 56px; height: 56px; flex: none; border: 2.5px solid var(--ink); border-radius: 50%; background: var(--fill, var(--white)); }
-.stage-note .pin { background: var(--white); }
 .pin .doodle { width: 32px; height: 32px; }
 .noscript { padding: 30px 0; text-align: center; }
 
@@ -561,7 +555,7 @@ dialog::backdrop { background: rgba(59, 40, 34, .5); }
 }
 @media (max-width: 1080px) {
   .stage-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .stage-solo .filler { grid-column: span 1; }
+  .stage-solo { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
   .foot-top { grid-template-columns: 1fr 1fr; }
   .studio-notes { grid-template-columns: 1fr; }
 }
@@ -606,12 +600,9 @@ dialog::backdrop { background: rgba(59, 40, 34, .5); }
   .stage-head p { flex-basis: 100%; font-size: 15px; }
   .stage-num { width: 36px; height: 36px; font-size: 18px; }
   .stage-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .stage-solo .stage-note { grid-column: 1 / -1; }
+  .stage-solo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .filler { min-height: 0; border-radius: 22px; }
   .filler figcaption { left: 8px; bottom: 8px; max-width: calc(100% - 16px); padding: 5px 11px; font-size: 13px; border-radius: 16px; }
-  .stage-note { padding: 16px; gap: 10px; border-radius: 22px; box-shadow: 4px 5px 0 var(--ink); }
-  .stage-note .pin { display: none; }
-  .stage-note h4 { font-size: 1.3rem; }
   .stage-bundles { padding: 60px 0 46px; }
   .stage-bundles .stage-head { padding: 12px 14px; border-radius: 22px; box-shadow: 4px 5px 0 var(--ink); }
   .bundle-tip { align-items: flex-start; padding: 12px 16px; font-size: 14.5px; }
