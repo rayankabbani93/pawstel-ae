@@ -328,30 +328,20 @@ function cardHtml(p) {
   </article>`;
 }
 
-const duo = PR.BUNDLES.find(b => b.id === "duo"), hduo = PR.BUNDLES.find(b => b.id === "harness-duo");
 const STAGE_EXTRAS = {
   collars: {
-    photo: { src: "assets/gallery/maeve-collar.jpg", w: 832, h: 1176, alt: "A golden retriever wearing a Cornflower Blue Pawstel collar that spells MAEVE in Blush Pink letter charms", cap: "MAEVE, wearing Cornflower Blue with Blush Pink letters" },
-    note: { fill: "c-sky", doodle: "d-collar", title: "Made to be named", list: ["Sizes XS to XL, for necks 22 to 66 cm", "Three strap colors, colour-matched buckle", `Letter charms AED ${LETTER_PRICE} each, up to 10`], cta: `<button type="button" class="btn btn-white btn-sm" data-pop="classic-collars">Add Their Name</button>` }
+    photo: { src: "assets/gallery/maeve-collar.jpg", w: 832, h: 1176, alt: "A golden retriever wearing a Cornflower Blue Pawstel collar that spells MAEVE in Blush Pink letter charms", cap: "MAEVE, wearing Cornflower Blue with Blush Pink letters" }
   },
   leashes: {
-    photo: { src: "assets/gallery/leashes-maxmochitedy.jpg", w: 864, h: 1152, alt: "A hand holding three Pawstel leashes in yellow, lilac and blue with the names MAX, MOCHI and TEDY in letter charms", cap: "MAX, MOCHI & TEDY leashes" },
-    note: { fill: "c-butter", doodle: "d-leash", title: "Better with a collar", list: ["Rinses clean after beach and pool days", "Matches every collar colour", `Collar + leash is ${aed(duo.price)} as a Duo, you save ${aed(duo.save)}`], cta: `<a class="btn btn-white btn-sm" href="#bundles">See Bundle Offers</a>` }
+    photo: { src: "assets/gallery/leashes-maxmochitedy.jpg", w: 864, h: 1152, alt: "A hand holding three Pawstel leashes in yellow, lilac and blue with the names MAX, MOCHI and TEDY in letter charms", cap: "MAX, MOCHI & TEDY leashes" }
   },
   harnesses: {
-    photo: { src: "assets/gallery/husky-full-set-hd.jpg", w: 1024, h: 768, alt: "A husky on a lilac striped cushion wearing a yellow Pawstel collar, harness and leash with lilac MAX letters and a lilac poop bag holder", cap: "MAX in the full Sunshine Yellow set" },
-    note: { fill: "c-lav", doodle: "d-harness", title: "Walk-ready comfort", list: ["Strong nylon core inside the waterproof coat", "Sizes XS to L in every color, XL in Cornflower Blue", `Harness + leash is ${aed(hduo.price)} as a Duo, you save ${aed(hduo.save)}`], cta: `<a class="btn btn-white btn-sm" href="#bundles">See Bundle Offers</a>` }
+    photo: { src: "assets/gallery/husky-full-set-hd.jpg", w: 1024, h: 768, alt: "A husky on a lilac striped cushion wearing a yellow Pawstel collar, harness and leash with lilac MAX letters and a lilac poop bag holder", cap: "MAX in the full Sunshine Yellow set" }
   }
 };
 function extrasHtml(key) {
   const x = STAGE_EXTRAS[key]; if (!x) return "";
-  return `<figure class="filler"><img src="${x.photo.src}" alt="${esc(x.photo.alt)}" width="${x.photo.w}" height="${x.photo.h}" loading="lazy" decoding="async"><figcaption>${esc(x.photo.cap)}</figcaption></figure>
-    <aside class="stage-note ${x.note.fill}">
-      <span class="pin" aria-hidden="true"><svg class="doodle"><use href="#${x.note.doodle}"/></svg></span>
-      <h4>${esc(x.note.title)}</h4>
-      <ul>${x.note.list.map(t => `<li>${icon("check")}<span>${esc(t)}</span></li>`).join("")}</ul>
-      ${x.note.cta}
-    </aside>`;
+  return `<figure class="filler"><img src="${x.photo.src}" alt="${esc(x.photo.alt)}" width="${x.photo.w}" height="${x.photo.h}" loading="lazy" decoding="async"><figcaption>${esc(x.photo.cap)}</figcaption></figure>`;
 }
 function renderShop() {
   $$("[data-stage-grid]").forEach(grid => {
@@ -981,7 +971,7 @@ if (ZIINA_URL) {
 const frame = $("#studioFrame");
 let frameH = 0, frameT = 0;
 const frameCap = () => window.matchMedia("(max-width: 860px)").matches
-  ? Math.max(520, Math.min(window.innerHeight - 150, 760))      // leaves room for the header and the bottom nav
+  ? Math.max(520, Math.min(window.innerHeight - 92, 760))       // leaves room for the header (the bottom nav steps aside while the studio is on screen)
   : Math.max(600, Math.min(window.innerHeight - 140, 860));     // the whole studio, with its Add to Bag bar, fits one screen
 function setFrameHeight(h) {
   const next = Math.max(520, Math.min(Math.round(h) || 0, frameCap()));

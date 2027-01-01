@@ -34,12 +34,25 @@ function design() {
   const P = window.Pawstel;
   return P && P.studioExport ? P.studioExport() : null;
 }
+/* a design starts with a collar or with a leash; the rest are add-ons */
+const hasCollar = S => S.hasCollar !== false;
+const lead = S => S.start === "leash" ? "leash" : "collar";
+const Lead = S => lead(S) === "leash" ? "Leash" : "Collar";
+function addOns(S) {
+  const a = [];
+  if (lead(S) === "leash" && hasCollar(S)) a.push("matching collar");
+  if (lead(S) !== "leash" && S.leash) a.push("matching leash");
+  if (S.harness) a.push("matching harness");
+  if (S.holder) a.push("poop bag holder (" + S.holderCol + ")");
+  return a;
+}
 function designItem() {
   const X = design();
   if (!X) return null;
   const S = X.state, pr = X.price, where = pr.charms ? X.where : [];
   const charmsOn = k => where.indexOf(k) >= 0 ? pr.charms : 0;
-  const parts = [{ kind: "collar", charms: charmsOn("collar") }];
+  const parts = [];
+  if (hasCollar(S)) parts.push({ kind: "collar", charms: charmsOn("collar") });
   if (S.leash) parts.push({ kind: "leash", charms: charmsOn("leash") });
   if (S.harness) parts.push({ kind: "harness", charms: charmsOn("harness") });
   if (S.holder) parts.push({ kind: "holder", color: S.holderCol, charms: 0 });
@@ -247,13 +260,13 @@ function renderSummary() {
   const p = priceNow(); if (!p || !modal) return;
   const S = p.S, pr = p.pr, HEX = window.Pawstel.HEX || {};
   const rows = [];
-  rows.push(["Collar color", S.collar]);
+  rows.push([Lead(S) + " color", S.collar]);
   rows.push(["Size", S.size === "XS" ? "XS (also fits cats)" : S.size]);
-  rows.push(["Pet name", S.name || (pr.shapes ? "(no name, charms only)" : "(no name, plain collar)")]);
+  rows.push(["Pet name", S.name || (pr.shapes ? "(no name, charms only)" : "(no name, plain " + lead(S) + ")")]);
   if (pr.letters) rows.push(["Letter style", letterStyleOf(S)]);
-  const adds = []; if (S.leash) adds.push("matching leash"); if (S.harness) adds.push("matching harness"); if (S.holder) adds.push("poop bag holder (" + S.holderCol + ")");
+  const adds = addOns(S);
   if (adds.length) rows.push(["Add-ons", adds.join(", ")]);
-  if (pr.charms && (S.leash || p.X.where.some(x => x !== "collar"))) rows.push(["Charms go on", p.X.where.join(" + ")]);
+  if (pr.charms && ((S.leash && hasCollar(S)) || p.X.where.some(x => x !== lead(S)))) rows.push(["Charms go on", p.X.where.join(" + ")]);
   $("#szDesign").innerHTML = rows.map(([k, v]) => "<dt>" + esc(k) + "</dt><dd>" + esc(v) + "</dd>").join("");
   const charms = charmDetails(S, pr);
   const letters = $("#szLetters");
@@ -359,17 +372,17 @@ function charmTextPlain(S, pr) {
 }
 function buildPayload(d, orderId) {
   const p = priceNow(), S = p.S, pr = p.pr;
-  const adds = []; if (S.leash) adds.push("matching leash"); if (S.harness) adds.push("matching harness"); if (S.holder) adds.push("poop bag holder (" + S.holderCol + ")");
-  const product = "Custom 3D Studio Design: Classic Collar" + (adds.length ? " + " + adds.join(" + ") : "");
+  const adds = addOns(S);
+  const product = "Custom 3D Studio Design: Classic " + Lead(S) + (adds.length ? " + " + adds.join(" + ") : "");
   const charmsTxt = charmTextPlain(S, pr);
   const link = designLink();
   const item = {
     product, qty: 1, size: S.size, color: S.collar, style: "",
     petName: S.name || "", letterStyle: pr.letters ? letterStyleOf(S) : "", letters: p.charmCount,
-    charms: charmsTxt, details: ["Collar color: " + S.collar, "Size: " + S.size, S.name ? "Pet name: " + S.name : "", charmsTxt ? "Charms: " + charmsTxt : "", "Design: " + link].filter(Boolean).join("; "),
+    charms: charmsTxt, details: [Lead(S) + " color: " + S.collar, "Size: " + S.size, S.name ? "Pet name: " + S.name : "", charmsTxt ? "Charms: " + charmsTxt : "", "Design: " + link].filter(Boolean).join("; "),
     cardMessage: "", occasion: "", isGiftWrap: false, designedIn3D: true, unitPrice: r2(pr.total), lineTotal: r2(pr.total)
   };
-  const lines = ["1) " + [product, "Collar color: " + S.collar, "Size: " + S.size,
+  const lines = ["1) " + [product, Lead(S) + " color: " + S.collar, "Size: " + S.size,
     S.name ? "Pet name: " + S.name + (pr.letters ? " (" + letterStyleOf(S) + " letters)" : "") : "",
     p.charmCount ? "Charms: " + p.charmCount + " x AED " + LETTER + (charmsTxt ? " (" + charmsTxt + ")" : "") : "",
     pr.charms && p.X.where.length ? "Charms on: " + p.X.where.join(" + ") : "",
@@ -379,7 +392,7 @@ function buildPayload(d, orderId) {
   if (p.shipping > 0) lines.push("Subtotal: AED " + p.final);
   lines.push(shipText(p.shipping));
   lines.push("Total: AED " + p.grand);
-  const units = { collars: 1, leashes: S.leash ? 1 : 0, harnesses: S.harness ? 1 : 0, holders: S.holder ? 1 : 0, charms: p.charmCount };
+  const units = { collars: hasCollar(S) ? 1 : 0, leashes: S.leash ? 1 : 0, harnesses: S.harness ? 1 : 0, holders: S.holder ? 1 : 0, charms: p.charmCount };
   const phoneN = normPhone(d.phone);
   return {
     action: "order", orderId, name: d.name, phone: /^971\d{9}$/.test(phoneN) ? "+" + phoneN : d.phone, email: d.email,
@@ -397,13 +410,13 @@ function buildPayload(d, orderId) {
 function waText(o, d) {
   const p = priceNow(), S = p.S;
   const L = ["Hi Pawstel! " + (o ? "Order " + o : "My 3D Studio design"), ""];
-  L.push("Collar color: " + S.collar, "Size: " + S.size);
+  L.push("Design: " + [lead(S)].concat(addOns(S)).join(" + "), Lead(S) + " color: " + S.collar, "Size: " + S.size);
   if (S.name) L.push("Pet name: " + S.name + " (" + letterStyleOf(S) + " letters)");
   const ct = charmTextPlain(S, p.pr); if (ct) L.push("Charms: " + ct);
   if (promo === "FIRST5") L.push("Promo FIRST5: -" + aed(p.promoDiscount));
   if (p.shipping > 0) L.push("Subtotal: " + aed(p.final));
   L.push(shipText(p.shipping));
-  L.push("Total: " + aed(p.grand), "Design: " + designLink());
+  L.push("Total: " + aed(p.grand), "Design link: " + designLink());
   if (d && d.name) {
     L.push("", "Name: " + d.name, "Mobile/WhatsApp: " + d.phone);
     if (d.email) L.push("Email: " + d.email);
