@@ -124,10 +124,7 @@ s { color: var(--ink-soft); text-decoration-thickness: 2px; }
 .price small { font-family: var(--body); font-weight: 800; font-size: 13.5px; color: var(--ink-soft); }
 .price-deal span:not(.sr) { color: #2F56D8; font-weight: 700; }
 .price-lg { font-size: 1.5rem; }
-.unlock { display: flex; align-items: flex-start; gap: 7px; margin-top: 8px; padding: 7px 11px; border: 2px solid var(--ink); border-radius: 16px; background: var(--butter); font-size: 13.5px; font-weight: 700; line-height: 1.3; animation: unlock .5s cubic-bezier(.3, 1.5, .5, 1) both; }
-.unlock .ic { width: 18px; height: 18px; margin-top: 1px; }
-.unlock b { font-family: var(--head); font-weight: 600; }
-@keyframes unlock { from { transform: scale(.9); opacity: 0; } }
+.unlock { margin-top: 4px; font-size: 15px; font-weight: 700; }
 .swatches { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .sw { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; border: 2px solid transparent; transition: border-color .15s ease; }
 .sw i { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--ink); }
@@ -164,7 +161,7 @@ s { color: var(--ink-soft); text-decoration-thickness: 2px; }
 .stage-num { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border: 2.5px solid var(--ink); border-radius: 50%; background: var(--fill); font-family: var(--head); font-weight: 700; font-size: 22px; box-shadow: 0 3px 0 var(--ink); }
 .stage-head h3 { font-weight: 700; font-size: clamp(1.7rem, 3.4vw, 2.5rem); }
 .stage-head p { flex: 1 1 320px; color: var(--ink-soft); font-weight: 700; }
-.stage-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+.stage-grid { --card-h: 498px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
 
 /* the bundle stage: baby-blue and cream striped curtain with a scalloped valance */
 .stage-bundles { position: relative; margin-top: 30px; padding: 84px 0 80px; background: repeating-linear-gradient(90deg, #D9EEFB 0 46px, var(--cream) 46px 92px); border-block: 2.5px solid var(--ink); }
@@ -173,12 +170,12 @@ s { color: var(--ink-soft); text-decoration-thickness: 2px; }
 .bundle-tip { display: flex; align-items: center; justify-content: center; gap: 10px; width: fit-content; max-width: 100%; margin: 34px auto 0; padding: 12px 22px; border: 2.5px solid var(--ink); border-radius: 22px; background: var(--butter); font-weight: 800; font-size: 15.5px; line-height: 1.35; box-shadow: var(--pop); }
 
 /* product card */
-.pcard { position: relative; display: flex; flex-direction: column; min-width: 0; border: 3px solid var(--stroke); border-radius: var(--r-card); background: var(--white); scroll-margin-top: calc(var(--bar-h) + var(--pills-h) + 24px); transition: box-shadow .2s ease, transform .2s ease, border-color .2s ease; }
+.pcard { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: var(--card-h); border: 3px solid var(--stroke); border-radius: var(--r-card); background: var(--white); scroll-margin-top: calc(var(--bar-h) + var(--pills-h) + 24px); transition: box-shadow .2s ease, transform .2s ease, border-color .2s ease; }
 .pcard:hover { box-shadow: var(--shadow-soft); transform: translateY(-3px); }
 .pcard.has-deal { border-color: var(--blue); box-shadow: 0 0 0 4px var(--butter); }
 .tag { position: absolute; top: 14px; left: 14px; z-index: 3; padding: 5px 13px; border: 2px solid var(--ink); border-radius: 999px; background: var(--fill, var(--butter)); font-family: var(--head); font-weight: 600; font-size: 13.5px; line-height: 1.2; }
 .tag-right { left: auto; right: 14px; }
-.pcard-media { position: relative; display: block; width: 100%; aspect-ratio: 1 / 1; padding: 0; border-radius: 25px 25px 0 0; overflow: hidden; background: var(--cream); cursor: pointer; }
+.pcard-media { position: relative; display: block; width: 100%; flex: 1 1 auto; min-height: 140px;      /* every card is the same height and the picture takes the room the text leaves */ padding: 0; border-radius: 25px 25px 0 0; overflow: hidden; background: var(--cream); cursor: pointer; }
 .pcard-media .m-cloud-a { width: 62%; height: 46%; left: -9%; bottom: -7%; color: var(--stroke); }
 .pcard-media .m-cloud-b { width: 52%; height: 40%; right: -11%; bottom: 3%; color: var(--butter); }
 .stage[data-stroke="butter"] .m-cloud-b { color: var(--sky); }
@@ -201,7 +198,7 @@ s { color: var(--ink-soft); text-decoration-thickness: 2px; }
 .dots i:first-child { background: var(--ink); }
 .pcard.flip .dots i:first-child { background: var(--white); }
 .pcard.flip .dots i:last-child { background: var(--ink); }
-.pcard-body { display: flex; flex-direction: column; gap: 9px; flex: 1; padding: 16px 16px 18px; }
+.pcard-body { display: flex; flex-direction: column; gap: 9px; flex: none; padding: 16px 16px 18px; }
 .pcard h4 { font-size: 1.22rem; }
 .pcard h4 button { font: inherit; text-align: left; padding-block: 4px; }
 .pcard h4 button:hover { text-decoration: underline; text-decoration-color: var(--blue); text-decoration-thickness: 2.5px; text-underline-offset: 4px; }
@@ -210,9 +207,10 @@ s { color: var(--ink-soft); text-decoration-thickness: 2px; }
 .pcard-actions .btn { flex: 1 1 auto; padding-inline: 10px; white-space: nowrap; }
 
 /* single-product stages: the card and a real photo */
-.stage-solo { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+.stage-solo .filler { grid-column: span 3; }
 .filler { position: relative; min-height: 300px; overflow: hidden; border: 3px solid var(--stroke); border-radius: var(--r-card); background: var(--stroke); }
 .filler img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.filler img[src*="leashes-max"] { object-position: 50% 52%; } .filler img[src*="maeve-collar"] { object-position: 50% 19%; }      /* keep the three names in the picture */
 .filler figcaption { position: absolute; left: 14px; bottom: 14px; max-width: calc(100% - 28px); padding: 7px 15px; border: 2px solid var(--ink); border-radius: 999px; background: var(--cream); font-family: var(--head); font-weight: 600; font-size: 15px; line-height: 1.2; }
 .pin { display: grid; place-items: center; width: 56px; height: 56px; flex: none; border: 2.5px solid var(--ink); border-radius: 50%; background: var(--fill, var(--white)); }
 .pin .doodle { width: 32px; height: 32px; }
@@ -452,7 +450,7 @@ dialog::backdrop { background: rgba(59, 40, 34, .5); }
 .pop-info .opt legend .text-link { margin-left: 4px; }
 .pop-info h2 { font-weight: 700; font-size: clamp(1.6rem, 3vw, 2.1rem); padding-right: 54px; }
 .pop-price { margin-top: 8px; }
-.pop-price .unlock { width: fit-content; font-size: 14.5px; }
+.pop-price .unlock { font-size: 16px; }
 .save { padding: 3px 11px; border: 2px solid var(--ink); border-radius: 999px; background: var(--butter); font-family: var(--head); font-size: 13.5px; font-style: normal; font-weight: 600; }
 .pop-blurb { margin-top: 12px; font-weight: 700; }
 .pop-includes { display: flex; flex-wrap: wrap; gap: 6px 8px; margin-top: 12px; }
@@ -554,8 +552,8 @@ dialog::backdrop { background: rgba(59, 40, 34, .5); }
   .studio-foot { grid-template-columns: 1fr; justify-items: center; }
 }
 @media (max-width: 1080px) {
-  .stage-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .stage-solo { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
+  .stage-grid { --card-h: 462px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .stage-solo .filler { grid-column: span 2; }
   .foot-top { grid-template-columns: 1fr 1fr; }
   .studio-notes { grid-template-columns: 1fr; }
 }
@@ -599,8 +597,8 @@ dialog::backdrop { background: rgba(59, 40, 34, .5); }
   .stage-head { gap: 6px 10px; margin-bottom: 16px; }
   .stage-head p { flex-basis: 100%; font-size: 15px; }
   .stage-num { width: 36px; height: 36px; font-size: 18px; }
-  .stage-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .stage-solo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stage-grid { --card-h: 372px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .stage-solo .filler { grid-column: auto; }
   .filler { min-height: 0; border-radius: 22px; }
   .filler figcaption { left: 8px; bottom: 8px; max-width: calc(100% - 16px); padding: 5px 11px; font-size: 13px; border-radius: 16px; }
   .stage-bundles { padding: 60px 0 46px; }
@@ -616,8 +614,6 @@ dialog::backdrop { background: rgba(59, 40, 34, .5); }
   .pcard h4 { font-size: 1.04rem; line-height: 1.15; }
   .pcard .price { font-size: 16.5px; }
   .pcard-note { font-size: 13px; }
-  .unlock { padding: 6px 8px; font-size: 12.5px; border-radius: 13px; }
-  .unlock .ic { display: none; }
   .sw { width: 28px; height: 28px; }
   .sw i { width: 20px; height: 20px; }
   .sw-name { flex-basis: 100%; margin: 0; font-size: 12.5px; }

@@ -283,7 +283,7 @@ function dealFor(p) {
 function priceHtml(p, big) {
   const d = dealFor(p);
   if (d) return `<p class="price${big ? " price-lg" : ""} price-deal"><s><span class="sr">was </span>${aed(d.single)}</s> <span>${aed(d.price)}</span></p>
-    <p class="unlock" data-unlock><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg><span><b>Bundle price unlocked!</b> Add now &amp; save ${aed(d.saving)}</span></p>`;
+    <p class="unlock" data-unlock>Save ${aed(d.saving)}</p>`;
   return `<p class="price${big ? " price-lg" : ""}"><span>${aed(p.price)}</span>${p.was ? ` <s><span class="sr">was </span>${aed(p.was)}</s>` : ""}${p.unit ? ` <small>${esc(p.unit)}</small>` : ""}${big && p.was ? ` <em class="save">Save ${aed(saving(p))}</em>` : ""}</p>`;
 }
 function refreshPrices() {
@@ -299,7 +299,8 @@ const buyLabel = p => p.nameOnly ? "Spell It" : "Buy";
 function cardHtml(p) {
   const colours = coloursOf(p), picked = cardColour[p.id] || "";
   const a = primaryFor(p, picked), b = hoverFor(p, picked), da = dim(a), db = dim(b), tag = tagOf(p);
-  const note = p.includes ? p.includes.filter(x => !/free charms/.test(x)).join(" + ") : "";
+  const parts = p.includes ? p.includes.filter(x => !/free charms/.test(x)) : [];
+  const note = parts.length > 1 ? parts.map((x, i) => { const w = x.replace(/^Classic /, "").replace(/^Poop bag /, "").replace(i ? /^Charmed / : /^$/, ""); return i ? w.toLowerCase() : w[0].toUpperCase() + w.slice(1); }).join(" + ") : "";
   return `<article class="pcard" data-id="${p.id}" data-primary="${a}" data-hover="${b}">
     ${tag ? `<span class="tag ${tag.fill}">${esc(tag.text)}</span>` : ""}
     ${p.stage === "bundles" && p.was ? `<span class="tag tag-right c-sky">Bundle</span>` : ""}

@@ -20,8 +20,9 @@ const LETTER = 0.86, LIFT = 0.8;                      // charm size on the strap
 const GAP = 1.1, MAXC = 12, LONG_NAME = 158;         // mm between charms; names wider than this use the longer collar
 /* leash, in millimetres, measured on Pawstel's photo of the MAX, MOCHI and TEDY leashes */
 const CLIP_DROP = 65.5 + 36;                          // from the tip of the snap hook up to where the plain strap starts
-const STRAP_W = 20, STRAP_T = 2.8, NAME_UP = 27, NAME_TOP = [50, 26], NO_NAME = [150, 84];      // strap, plain strap under the name, over it (leash alone, in a set), and with no name at all
-const TIGHT = 0.35, ROD = 14;                         // the letters sit side by side on the leash, and the strap hangs over something this thick
+const STRAP_W = 20, STRAP_T = 2.6, STRAP_Z = -1.4;    // the strap, in line with the folded end that holds the hook
+const TAIL = 36, LEAD = 5, NO_NAME = 92;              // plain strap under the name, strap between the buckle and the first letter, and the whole strap when there is no name on it
+const TIGHT = 0.35, BUCKLE = 44;                      // the letters sit side by side on the leash, right after the buckle of the handle
 const TURN = 0.8, SLIDE = 26;                         // with something on the D-ring: turn the collar so the ring comes to the side, and slide the name back towards the front (mm)
 const HARN_K = 0.0125;
 /* matte silicone colours, matched to the product photos under the studio lights below */
@@ -174,26 +175,49 @@ function init() {
     return { geo: g, curve };
   }
 
-  /* ---------- leash: hangs straight down as in the photo, snap hook at the bottom, the name running down the strap, the handle loop behind it at the top ---------- */
+  /* ---------- leash: one straight line. From the top: the handle loop, its buckle, the name, the plain strap with the stitched patch, and the snap hook dangling at the end ---------- */
   const leash = new THREE.Group(); leash.visible = false; collar.add(leash);                                   // in millimetres
   const leashEnd = new THREE.Group(), leashClip = new THREE.Group(); leash.add(leashEnd, leashClip);
   leashEnd.position.y = -CLIP_DROP; leashEnd.rotation.z = Math.PI;
-  const leashStrap = mesh(new THREE.BufferGeometry(), strapMat); leash.add(leashStrap);
-  let leashKey = "", leashPts = []; const loopLow = new THREE.Vector3();
-  function shapeLeash(T, side) {                               // T = how far the strap runs up from the stitched box before it goes over the top
-    const k = T.toFixed(1) + side; if (k === leashKey) return;
-    leashKey = k;
-    const pts = [], across = [], put = (x, y, z, w) => { pts.push([x, y, z]); across.push(w); }, X = [1, 0, 0];
-    for (let i = 0; i <= 8; i++) put(0, T * i / 8, 0, X);
-    for (let i = 1; i <= 6; i++) { const a = Math.PI * i / 6; put(0.5 * i * side, T + ROD * Math.sin(a), -ROD + ROD * Math.cos(a), X); }        // over the top
-    const b = 0.72 * side, h = [Math.sin(b), 0, Math.cos(b)], w = [Math.cos(b), 0, -Math.sin(b)], deep = 46, tall = 43, C = [(side < 0 ? 44 : 31) * side, T + ROD - tall, -ROD];      // the handle loop, seen a little from the side
-    for (let i = 0; i <= 26; i++) { const a = Math.PI * (1 + 1.86 * i / 26); put(C[0] + h[0] * deep * Math.cos(a), C[1] + tall * Math.sin(a), C[2] + h[2] * deep * Math.cos(a) + (i > 22 ? (i - 22) * 0.9 : 0), w); }
-    loopLow.set(C[0] - h[0] * deep * 0.5 * side, C[1] - tall * 0.87, C[2] - h[2] * deep * 0.5 * side);
-    leashStrap.geometry.dispose(); const st = strapAlong(pts, across, STRAP_W, STRAP_T, 420); leashStrap.geometry = st.geo;
-    const end = st.curve.getPointAt(0.985), tan = st.curve.getTangentAt(0.985);                                   // the connector that closes the loop, same colour as the strap
-    leashClip.position.copy(end); leashClip.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(tan, new THREE.Vector3(...w), new THREE.Vector3().crossVectors(tan, new THREE.Vector3(...w))));
-    leashPts = []; const P0 = st.geo.attributes.position; for (let i = 0; i < P0.count; i += 37) leashPts.push([P0.getX(i), P0.getY(i), P0.getZ(i)]);
-    [-16, 16].forEach(x => leashPts.push([x, -CLIP_DROP - 1, 0], [x, 20, 6]));
+  leashClip.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(1, 0, 0)));      // the buckle lies flat, in line with the strap
+  const leashStrap = mesh(new THREE.BufferGeometry(), strapMat), leashLoop = mesh(new THREE.BufferGeometry(), strapMat); leash.add(leashStrap, leashLoop); let leashT = [0, 0];
+  const LOOP = { turn: 1.15, mid: 45, r: 35, tall: 37 };                                                        // the handle stands above the buckle, turned a little so its opening shows
+  const loopSide = new THREE.Vector3();                                                                         // where the holder hangs on the handle
+  (() => {
+    const c = Math.cos(LOOP.turn), n = Math.sin(LOOP.turn), pts = [], across = [], X = [1, 0, 0], W = [c, 0, -n];
+    const put = (u, v, z, w) => { pts.push([u * n, v, u * c + z]); across.push(w); };
+    put(0, 0, 1.5, X); put(1.5, 5, 1.3, X);
+    for (let i = 0; i <= 24; i++) { const a = -1.12 + (Math.PI + 2.24) * i / 24; put(LOOP.r * Math.cos(a), LOOP.mid + LOOP.tall * Math.sin(a), 0, W); }
+    put(-1.5, 5, -1.3, X); put(0, 0, -1.5, X);
+    leashLoop.geometry = strapAlong(pts, across, STRAP_W, STRAP_T, 260).geo;
+  })();
+  const loopAlone = leashLoop.geometry, loopLow = new THREE.Vector3();
+  const LYING = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, -1, 0))), UPRIGHT = leashClip.quaternion.clone();
+  const inPlane = pts => pts.map((p, i) => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], x = b[0] - a[0], y = b[1] - a[1], l = Math.hypot(x, y) || 1; return [-y / l, x / l, 0]; });      // across the strap when it lies flat to the viewer
+  let leashKey = "", leashPts = [], onCollar = false, leashDir = 1;
+  /* On its own, or with a harness or holder, the leash is one straight line; T = where the strap goes into the buckle, measured up from the stitched patch.
+     With a collar the hook holds the D-ring, the strap hangs from it and sweeps along to the handle on the side d, as the studio showed a set from the start; T = the straight part under the stitched patch */
+  function shapeLeash(T, d) {
+    const k = T.toFixed(1) + "|" + d; if (k === leashKey) return;
+    leashKey = k; onCollar = d !== 0; const X = [1, 0, 0], sweep = P0 => { for (let i = 0; i < P0.count; i += 37) leashPts.push([P0.getX(i), P0.getY(i), P0.getZ(i)]); };
+    leashStrap.geometry.dispose(); if (leashLoop.geometry !== loopAlone) leashLoop.geometry.dispose();
+    leashEnd.position.y = onCollar ? 0 : -CLIP_DROP; leashEnd.rotation.z = onCollar ? 0 : Math.PI;
+    if (!onCollar) {
+      const top = T + BUCKLE - 6;
+      leashStrap.geometry = strapAlong([[0, 1, STRAP_Z], [0, T / 2, STRAP_Z], [0, T + 6, STRAP_Z]], [X, X, X], STRAP_W, STRAP_T, 24).geo;
+      leashClip.quaternion.copy(UPRIGHT); leashClip.position.set(0, T + BUCKLE / 2 - 3, STRAP_Z); leashLoop.geometry = loopAlone; leashLoop.position.set(0, top, STRAP_Z);
+      loopSide.set(-LOOP.r * Math.sin(LOOP.turn) - 5.5, top + LOOP.mid + 4, -LOOP.r * Math.cos(LOOP.turn) + 20 * Math.sin(LOOP.turn) + STRAP_Z);      // on the front edge of the strap, clear of the buckle
+      leashPts = [[-16, -CLIP_DROP - 1, 0], [16, -CLIP_DROP - 1, 0], [-16, 20, 6], [16, 20, 6], [-15, T, 6], [15, T, 6]];
+      const n = leashPts.length; sweep(loopAlone.attributes.position); for (let i = n; i < leashPts.length; i++) { leashPts[i][1] += top; leashPts[i][2] += STRAP_Z; }
+    } else {
+      const y0 = -CLIP_DROP, yS = y0 - T, hx = 150, hy = yS - 45;
+      const pts = [[0, y0 - 1, 0], [0, y0 - T / 2, 0], [0, yS, 0], [3, yS - 27, 1], [27, yS - 49, 3], [69, yS - 57, 4], [112, yS - 53, 3], [hx - 11, hy - 1, 2]].map(p => [p[0] * d, p[1], p[2] + STRAP_Z]);
+      leashStrap.geometry = strapAlong(pts, inPlane(pts), STRAP_W, STRAP_T, 160).geo;
+      const loop = [[14, 0.5], [34, 17], [62, 23], [87, 13], [92, 0], [87, -13], [62, -23], [34, -17], [14, -0.5]].map((p, i) => [(hx + p[0]) * d, hy + p[1], (i < 4 ? 2.6 : 1.4) + STRAP_Z]);
+      leashLoop.geometry = strapAlong(loop, inPlane(loop), STRAP_W * 0.9, STRAP_T, 160).geo; leashLoop.position.set(0, 0, 0);
+      leashClip.quaternion.copy(LYING); leashClip.position.set((hx + 4) * d, hy, 2 + STRAP_Z); loopLow.set((hx + 60) * d, hy - 23, 2);
+      leashPts = [[-14, 0, 0], [14, 0, 0], [-16, yS, 6], [16, yS, 6]]; sweep(leashStrap.geometry.attributes.position); sweep(leashLoop.geometry.attributes.position);
+    }
   }
 
   const harness = new THREE.Group(); harness.visible = false; collar.add(harness);
@@ -261,10 +285,9 @@ function init() {
       if (rebend) { if (m.geometry.userData.own) m.geometry.dispose(); m.geometry = charmBent(c, nameAt + at * sq, sq); }
       const f = ringAt(nameAt + at * sq); m.position.set(f.x, 0, f.z); m.rotation.y = Math.atan2(f.nx, f.nz); m.userData.s = 1;
     });
-    const lt = on("leash").length ? rowOf(seq, 1 / LETTER, TIGHT).total : 0, mid = NAME_UP + lt / 2;
-    fillSet(sets.leash, on("leash"), now, (m, at, c) => { m.geometry = charmFlat(c); m.userData.s = 1; m.position.set(0, mid - at, 0); m.rotation.z = -Math.PI / 2; }, 1 / LETTER, TIGHT);      // first letter nearest the handle, each turned a quarter, as on the real leash
-    const set = P.hasCollar(s) || s.holder || s.harness ? 1 : 0;
-    shapeLeash(lt ? NAME_UP + lt + NAME_TOP[set] : NO_NAME[set], set ? -1 : 1);      // in a set the handle hangs over the collar, so everything stays close together
+    const lt = on("leash").length ? rowOf(seq, 1 / LETTER, TIGHT).total : 0, hung = P.hasCollar(s), mid = hung ? -CLIP_DROP - 6 - lt / 2 : TAIL + lt / 2, way = hung ? 1 : -1;
+    fillSet(sets.leash, on("leash"), now, (m, at, c) => { m.geometry = charmFlat(c); m.userData.s = 1; m.position.set(0, mid + at * way, STRAP_Z); m.rotation.z = way * Math.PI / 2; }, 1 / LETTER, TIGHT);      // each letter turned a quarter and the first one nearest the handle, as on the real leash
+    leashT = [lt ? TAIL + lt + LEAD : NO_NAME, lt ? lt + 14 : 60];
     fillSet(sets.harness, on("harness"), now, (m, at, c, i, total) => {   // only for old order links that put the name on the harness
       const q = Math.min(HARN_K, 1.5 / total); m.geometry = charmFlat(c); m.userData.s = q * LETTER; m.position.set(at * q, -2.7, 0.75);
     });
@@ -274,7 +297,7 @@ function init() {
   const tanF = Math.tan(THREE.MathUtils.degToRad(FOV / 2)), SPACE = 0.3;
   let setR = 2;
   const box = new THREE.Box3(), V = new THREE.Vector3();
-  const restAt = () => !leash.visible ? HOME : ring.visible || harness.visible ? { az: 0.12, el: 0.13 } : { az: 0.16, el: 0.05 };
+  const restAt = () => leash.visible && !ring.visible ? { az: 0.16, el: 0.05 } : HOME, PREFER = 0.97;
   let harnPts = [], harnTop = [0, 0, 0];
   function harnessPoints() {                             // a thin sample of the harness, and the middle of the loop at its top
     if (harnPts.length || !harnessBody.children.length) return;
@@ -282,24 +305,29 @@ function init() {
     const hi = Math.max.apply(null, pts.map(p => p[1])), tip = pts.filter(p => p[1] > hi - 14), mid = k => tip.reduce((a, p) => a + p[k], 0) / tip.length;
     harnTop = [mid(0), hi - 5, mid(2)]; harnPts = pts;
   }
-  function join(tilt) {                                  // puts every piece in its place and returns the points the camera has to show
+  const SMALL = 0.62;                                    // next to a collar the leash is drawn a bit smaller, so the whole set fits
+  function join(d, under) {                              // puts every piece in its place and returns the points the camera has to show. d = side the leash sweeps to, under = harness below the collar or beside it
     const pts = [], add = (g, list) => { g.updateMatrixWorld(true); list.forEach(p => { V.set(p[0], p[1], p[2]).applyMatrix4(g.matrixWorld); collar.worldToLocal(V); pts.push([V.x, V.y, V.z]); }); };
-    const hook = new THREE.Vector3(0, 0, 0);             // the point everything is joined at
+    const hook = new THREE.Vector3(0, 0, 0), set = ring.visible && leash.visible;      // the point everything is joined at
     collar.updateMatrixWorld(true); ring.position.set(0, 0, 0);
     if (ring.visible) {
       hook.copy(ringHole); const solo = !leash.visible && !harness.visible && !holder.visible, r = solo ? [halfX * 1.02, halfX * 0.9] : [halfX, halfZ];
       for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2; [-0.33, 0.33].forEach(y => pts.push([r[0] * Math.cos(a), y, r[1] * Math.sin(a)])); }
       if (!solo) pts.push([hook.x, -0.3, hook.z], [hook.x, 0.3, hook.z]);
     }
-    if (leash.visible) { leash.scale.setScalar(U); leash.position.set(hook.x, hook.y + (CLIP_DROP - 6) * U, hook.z); add(leash, leashPts); }
+    if (leash.visible) {
+      shapeLeash(leashT[set ? 1 : 0], set ? d : 0); leash.scale.setScalar(set ? U * SMALL : U);
+      leash.position.set(hook.x, set ? hook.y : (CLIP_DROP - 6) * U, hook.z); add(leash, leashPts);
+    }
     if (harness.visible) {
-      harnessPoints(); harness.scale.setScalar(1); harness.rotation.z = leash.visible ? tilt : 0; V.set(harnTop[0], harnTop[1], harnTop[2]); harness.position.set(0, 0, 0); harness.updateMatrixWorld(true); harnessBody.localToWorld(V); collar.worldToLocal(V);
-      if (leash.visible) harness.position.set(hook.x - V.x, hook.y - V.y, hook.z - V.z);
-      else if (ring.visible) harness.position.set(tilt ? halfX + SPACE + 1.1 + (holder.visible ? 1.5 : 0) : -V.x, tilt ? 1 - V.y : -0.55 - V.y, 0);
+      harnessPoints(); V.set(harnTop[0], harnTop[1], harnTop[2]); harness.position.set(0, 0, 0); harness.updateMatrixWorld(true); harnessBody.localToWorld(V); collar.worldToLocal(V);
+      if (!ring.visible) harness.position.set(hook.x - V.x, hook.y - V.y, hook.z - V.z);                                  // held by the hook
+      else if (!leash.visible) harness.position.set(-V.x, -0.55 - V.y, 0);
+      else harness.position.set((under ? -0.55 : -halfX - 1.25) - V.x, (under ? -0.7 : 0.3) - V.y, 0.3);               // below the collar, or next to it
       harness.updateMatrixWorld(true); add(harnessBody, harnPts);
     }
     if (holder.visible) {
-      if (leash.visible) { V.copy(loopLow).multiplyScalar(U).add(leash.position); holder.position.set(V.x, V.y, V.z); } else holder.position.copy(ring.visible ? hook : V.set(0, 0, 0));
+      if (leash.visible) { V.copy(set ? loopLow : loopSide).multiplyScalar(leash.scale.x).add(leash.position); holder.position.copy(V); holder.position.y += set ? 0.12 : 0; holder.scale.setScalar(set ? HOLD_S : HOLD_S * 0.85); holderClip.rotation.y = set ? 0.55 : 1.95; holderClip.scale.set(set ? 1 : 1.7, 1, 1); } else { holder.position.copy(ring.visible ? hook : V.set(0, 0, 0)); holder.scale.setScalar(HOLD_S); holderClip.rotation.y = 0.55; holderClip.scale.set(1, 1, 1); }
       const x = holder.position.x, y = holder.position.y, z = holder.position.z; [-0.95, 0.95].forEach(a => [0.1, -1.55].forEach(b => pts.push([x + a, y + b, z + 0.2])));
     }
     let lo = 1e9, hi = -1e9; pts.forEach(p => { lo = Math.min(lo, p[0]); hi = Math.max(hi, p[0]); }); const dx = -(lo + hi) / 2; setR = 0;
@@ -309,9 +337,9 @@ function init() {
   function arrange(aspect) {                             // returns where the camera should be
     if (!model) return view;
     const solo = ring.visible && !leash.visible && !harness.visible && !holder.visible;
-    if (!harness.visible || !leash.visible && !ring.visible) return fit(join(0), aspect, !solo);
-    let best = null; (leash.visible ? [0, 0.6, 1.2] : [0, 1]).forEach(t => { const v = fit(join(t), aspect, true); if (!best || v.dist < best.dist * 0.97) best = Object.assign(v, { t }); });      // let the harness hang straight down, or swing it out to the side when the stage is wide
-    join(best.t); return best;
+    if (!(ring.visible && leash.visible)) return fit(join(1, true), aspect, !solo);
+    let best = null; (harness.visible ? [[1, true], [1, false]] : [[1, true], [-1, true]]).forEach(w => { const v = fit(join(w[0], w[1]), aspect, true); if (!best || v.dist < best.dist * PREFER) best = Object.assign(v, { w }); });
+    join(best.w[0], best.w[1]); return best;
   }
   function fit(pts, aspect, flat) {                            // the closest camera that still shows every point
     const H = Math.max(1, stage.clientHeight), top = Math.min(0.22, (14) / H), low = Math.min(0.14, (flat && hint.offsetParent && !hint.classList.contains("gone") ? 38 : 12) / H), side = Math.min(0.09, (flat ? 34 : 12) / Math.max(1, stage.clientWidth));      // a flat set also keeps clear of the zoom buttons, see shiftX
@@ -519,7 +547,7 @@ function init() {
   canvas.addEventListener("webglcontextlost", e => { e.preventDefault(); stage.classList.remove("is3d"); P.scene = null; });
   canvas.addEventListener("webglcontextrestored", () => { renderer.shadowMap.needsUpdate = true; stage.classList.add("is3d"); P.scene = api; });
 
-  const api = { snapshot, camera, collar, letters: sets.collar, sets, leash, harness, holder, renderer, scene, strapMat, ready: false, zoom: Z, refit() { if (started) view.goal = arrange(camera.aspect); } };
-  shapeLeash(NO_NAME[0], 1);
+  const api = { snapshot, camera, collar, letters: sets.collar, sets, leash, harness, holder, renderer, scene, view, ready: false, zoom: Z, refit() { if (started) view.goal = arrange(camera.aspect); } };
+  shapeLeash(NO_NAME, 0);
   P.subscribe(sync);
 }
